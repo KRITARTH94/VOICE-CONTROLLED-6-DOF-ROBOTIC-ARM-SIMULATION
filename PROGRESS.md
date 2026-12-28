@@ -92,6 +92,14 @@ Problems found on the way:
 Open: the live microphone, dragging the handle with a real mouse, and whether the spoken replies can be
 heard. Nobody has looked at the windows yet either.
 
+## Publishing on GitHub (2026-12-28)
+
+- Private repository `voice-controlled-robotic-arm`. Left out: the project plan, the original zip, `export.log`,
+  learned movements, and everything the scripts create.
+- New: `requirements.txt`, `docs/how_to_change.md`, `docs/troubleshooting.md`, a picture of the arm.
+- The change guides were tried in a copy: a new command, a new pose, a new cube and lower speed limits, with
+  unit tests and the motion and pick-and-place checks passing. Swapping the gripper or the robot was not tried.
+
 ## Differences from the original plan
 - The address of the Lyrical install page in the plan returned 404 on 2026-12-28, because the page has
   moved. It was not needed, as the apt sources were already set up. The README has the new address.

@@ -90,7 +90,8 @@ refuses and says why.
 ## Add or move an object
 
 **Move a cube:** in `src/voice_arm/voice_arm/objects.py`, change the first two numbers (x and y, in metres) of its line
-in `CUBES`. x points away from the arm, y to its left. Keep at least 10 cm between cubes.
+in `CUBES`. x points away from the arm, y to its left. Keep at least 10 cm between cubes. The plate ends 60 cm from
+the middle: a cube closer than about 3 cm to the edge falls off.
 
 **Change the size of the cubes:** `CUBE_SIZE` in the same file. The gripper opens to 76 mm. If the height changes
 much, adapt `GRASP_Z` and `HOVER_Z` in `src/voice_arm/voice_arm/pick_place.py`.
@@ -99,13 +100,12 @@ much, adapt `GRASP_Z` and `HOVER_Z` in `src/voice_arm/voice_arm/pick_place.py`.
 
 1. `src/voice_arm/voice_arm/objects.py`, in `CUBES` (x, y and the colour as red, green, blue, opacity):
    ```python
-   'purple_cube': (0.60, 0.10, '0.55 0.15 0.75 1'),
+   'purple_cube': (0.35, -0.10, '0.55 0.15 0.75 1'),
    ```
 2. `src/voice_arm_sim/worlds/table.sdf`: add `<object>purple_cube</object>` below the other `<object>` lines. Without
    it the arm can't see the cube.
 3. `src/voice_arm/voice_arm/commands.py`, in `PATTERNS`: change `red|green|blue` to `red|green|blue|purple` in all
-   three places. Also change the sentence `Which cube? Red, green or blue?` in `explain`, and the same sentence
-   in `checks/check_voice_robot.py`.
+   three places. Also change the sentence `Which cube? Red, green or blue?` in `explain`.
 4. `src/voice_arm/voice_arm/grammar.py`: add `'purple'` to `COLOURS`.
 5. `src/voice_arm/test/phrase_table.py`, in `PHRASES`:
    ```python
