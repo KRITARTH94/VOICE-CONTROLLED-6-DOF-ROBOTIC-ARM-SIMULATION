@@ -10,7 +10,7 @@
 | RAM | 13 GB, no swap |
 | Free disk | 81 GB |
 | Graphics | VMware SVGA II adapter; renderer llvmpipe (software only, no 3D acceleration) |
-| Microphone | capture device present (Intel ICH, card 0 device 0); not yet tested with sound |
+| Microphone | capture device listed (Intel ICH, card 0 device 0), but it does not work in this VM |
 | Gazebo | 10.7.0 |
 
 Check result: `gz sim --versions` prints 10.7.0; `moveit_py`, `gz_ros2_control` and `ros_gz_sim` are found;
@@ -40,7 +40,7 @@ the venv Python 3.14 imports `rclpy`, `moveit`, `vosk` and `sounddevice` togethe
 - Pick and place: 5 of 5, largest error 0.28 mm (limit 10 mm).
 - Stop: at rest after 0.18 s (limit 0.5 s).
 
-## Phase 5: Voice control (waiting for the live microphone test)
+## Phase 5: Voice control (PASSED, except the live microphone test: NOT TESTED)
 
 - Parser: 95 phrases, including 43 pieces of nonsense and near-misses, all give the right result (target 95%).
 - WAV files made with espeak-ng (45 commands, 3 voices): the US model understands 129 of 135 (96%, target
@@ -49,8 +49,10 @@ the venv Python 3.14 imports `rclpy`, `moveit`, `vosk` and `sounddevice` togethe
 - With the simulated arm: 12 of 12 end-to-end checks pass, including refusals with a reason,
   "pick up the red cube then put it down on the left" (0.21 mm off) and "stop" (at rest after 0.23 s,
   waiting commands cleared).
-- Still open: the live microphone test, `python checks/live_microphone.py`.
-  Under 8 out of 10, add faster-whisper as a second engine.
+- **Live microphone test: not tested.** The microphone does not work in this VM, so on 2026-12-28 it was
+  decided to go on with typed commands. How well a real voice is understood is therefore unknown, and
+  faster-whisper was not added, because there is no live score to compare. If a microphone works later:
+  `python checks/live_microphone.py`.
 
 ## Differences from PROMPT.md
 - The Lyrical install page address in PROMPT.md returned 404 on 2026-12-28. It was not needed,
