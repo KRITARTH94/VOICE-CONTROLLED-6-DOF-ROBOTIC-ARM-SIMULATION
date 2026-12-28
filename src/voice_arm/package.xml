@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>voice_arm</name>
+  <version>1.0.0</version>
+  <description>Motion, voice control and motion learning for the 6-DOF arm.</description>
+  <maintainer email="user@example.com">voice_arm</maintainer>
+  <license>BSD-3-Clause</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>voice_arm_description</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

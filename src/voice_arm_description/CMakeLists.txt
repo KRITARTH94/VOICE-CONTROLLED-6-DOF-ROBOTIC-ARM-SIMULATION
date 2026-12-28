@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(voice_arm_description NONE)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY urdf meshes launch rviz DESTINATION share/${PROJECT_NAME})
+ament_package()

@@ -1,0 +1,41 @@
+"""The things on the table: sizes, start places and their Gazebo models."""
+TABLE_TOP = 0.040
+
+CUBE_SIZE, CUBE_MASS = 0.04, 0.08
+CUBE_REST_Z = TABLE_TOP + CUBE_SIZE / 2
+CUBES = {  # name: (x, y, colour)
+    'red_cube': (0.45, 0.20, '0.85 0.10 0.10 1'),
+    'green_cube': (0.45, 0.00, '0.10 0.65 0.15 1'),
+    'blue_cube': (0.45, -0.20, '0.10 0.25 0.85 1'),
+}
+
+# The loose box for the obstacle test in Phase 6. It is only spawned when needed.
+OBSTACLE = 'obstacle'
+OBSTACLE_SIZE, OBSTACLE_MASS = (0.08, 0.08, 0.30), 0.5
+
+ALL_OBJECTS = [*CUBES, OBSTACLE]
+
+
+def box_sdf(name, size, mass, colour, friction=1.5):
+    """Gazebo model of a solid box."""
+    sx, sy, sz = size
+    ixx, iyy, izz = (mass * (a * a + b * b) / 12 for a, b in ((sy, sz), (sx, sz), (sx, sy)))
+    shape = f'<geometry><box><size>{sx} {sy} {sz}</size></box></geometry>'
+    return f'''<sdf version="1.10"><model name="{name}">
+      <link name="link">
+        <inertial><mass>{mass}</mass>
+          <inertia><ixx>{ixx}</ixx><iyy>{iyy}</iyy><izz>{izz}</izz></inertia></inertial>
+        <collision name="collision">{shape}
+          <surface><friction><ode><mu>{friction}</mu><mu2>{friction}</mu2></ode></friction></surface></collision>
+        <visual name="visual">{shape}
+          <material><ambient>{colour}</ambient><diffuse>{colour}</diffuse></material></visual>
+      </link>
+    </model></sdf>'''
+
+
+def cube_sdf(name):
+    return box_sdf(name, (CUBE_SIZE,) * 3, CUBE_MASS, CUBES[name][2])
+
+
+def obstacle_sdf():
+    return box_sdf(OBSTACLE, OBSTACLE_SIZE, OBSTACLE_MASS, '0.90 0.75 0.10 1', friction=0.8)

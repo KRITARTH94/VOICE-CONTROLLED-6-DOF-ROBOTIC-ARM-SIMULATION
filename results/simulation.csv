@@ -1,0 +1,11 @@
+measure,value
+hold_error_rad,2.548294908422122e-12
+real_time_factor,0.8942258072046911
+joint_1_error_rad,2.5378212025056746e-06
+joint_2_error_rad,3.868038813567565e-06
+joint_3_error_rad,4.775356273745146e-06
+joint_4_error_rad,7.278402086863256e-06
+joint_5_error_rad,5.8955052328890645e-06
+joint_6_error_rad,3.133219322437597e-06
+gripper_close_error_m,5.68238744660947e-07
+gripper_open_error_m,5.723023320039489e-07

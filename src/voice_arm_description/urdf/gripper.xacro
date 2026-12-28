@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!-- Simple two-finger gripper made of boxes, because the CAD hand was not exported. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <material name="gripper_dark"><color rgba="0.25 0.27 0.30 1"/></material>
+  <material name="finger_orange"><color rgba="0.95 0.50 0.10 1"/></material>
+
+  <!-- Solid box standing on its own frame, with the inertia of a uniform box. -->
+  <xacro:macro name="box_link" params="name sx sy sz mass material">
+    <link name="${name}">
+      <inertial>
+        <origin xyz="0 0 ${sz/2}"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${mass*(sy*sy+sz*sz)/12}" iyy="${mass*(sx*sx+sz*sz)/12}" izz="${mass*(sx*sx+sy*sy)/12}"
+                 ixy="0" ixz="0" iyz="0"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 ${sz/2}"/>
+        <geometry><box size="${sx} ${sy} ${sz}"/></geometry>
+        <material name="${material}"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${sz/2}"/>
+        <geometry><box size="${sx} ${sy} ${sz}"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <!-- side is +1 for left and -1 for right; the finger opens away from the middle. -->
+  <xacro:macro name="finger" params="name side">
+    <xacro:box_link name="${name}" sx="0.03" sy="0.012" sz="0.08" mass="0.08" material="finger_orange"/>
+    <joint name="${name}_joint" type="prismatic">
+      <origin xyz="0 ${side*0.006} 0.05"/>
+      <parent link="gripper_base"/>
+      <child link="${name}"/>
+      <axis xyz="0 ${side} 0"/>
+      <limit lower="0" upper="0.04" effort="40" velocity="0.2"/>
+      <dynamics damping="5" friction="2.0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:box_link name="tool_flange" sx="0.07" sy="0.07" sz="0.012" mass="0.15" material="gripper_dark"/>
+  <xacro:box_link name="gripper_base" sx="0.05" sy="0.13" sz="0.05" mass="0.35" material="gripper_dark"/>
+  <xacro:fixed_joint name="flange_to_gripper" parent="tool_flange" child="gripper_base" xyz="0 0 0.012"/>
+  <xacro:finger name="left_finger" side="1"/>
+  <xacro:finger name="right_finger" side="-1"/>
+
+  <!-- Tool centre point: the spot between the fingertips that all targets refer to. -->
+  <link name="tcp"/>
+  <xacro:fixed_joint name="gripper_to_tcp" parent="gripper_base" child="tcp" xyz="0 0 0.105"/>
+</robot>

@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!-- Everything Gazebo needs on top of the plain model: motor commands and contact friction. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="position_joint" params="name start">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${start}</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <ros2_control name="gazebo" type="system">
+    <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
+    <!-- start in the "home" pose with the gripper open -->
+    <xacro:position_joint name="joint_1" start="-0.491"/>
+    <xacro:position_joint name="joint_2" start="-0.334"/>
+    <xacro:position_joint name="joint_3" start="0.840"/>
+    <xacro:position_joint name="joint_4" start="0.0"/>
+    <xacro:position_joint name="joint_5" start="2.635"/>
+    <xacro:position_joint name="joint_6" start="-2.062"/>
+    <xacro:position_joint name="left_finger_joint" start="0.035"/>
+    <xacro:position_joint name="right_finger_joint" start="0.035"/>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(arg controllers_file)</parameters>
+    </plugin>
+  </gazebo>
+
+  <xacro:macro name="friction" params="link mu">
+    <gazebo reference="${link}"><mu1>${mu}</mu1><mu2>${mu}</mu2></gazebo>
+  </xacro:macro>
+  <xacro:friction link="left_finger" mu="1.5"/>
+  <xacro:friction link="right_finger" mu="1.5"/>
+</robot>

@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<!-- The arm itself. Masses, inertias and meshes are the SolidWorks export; the joints were rebuilt
+     from the six 30 mm shaft holes in the meshes, one per motor. See docs/how_it_works.md. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <material name="plate_brown"><color rgba="0.65098 0.61961 0.58824 1"/></material>
+  <material name="motor_blue"><color rgba="0.86667 0.9098 1 1"/></material>
+  <material name="arm_grey"><color rgba="0.92941 0.92941 0.92941 1"/></material>
+
+  <!-- A link drawn with its exported mesh. mesh_z shifts the mesh along z (only link8 needs it). -->
+  <xacro:macro name="mesh_link" params="name material mass com mesh_z ixx ixy ixz iyy iyz izz">
+    <link name="${name}">
+      <inertial>
+        <origin xyz="${com}" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${ixx}" ixy="${ixy}" ixz="${ixz}" iyy="${iyy}" iyz="${iyz}" izz="${izz}"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 ${mesh_z}" rpy="0 0 0"/>
+        <geometry><mesh filename="file://$(find voice_arm_description)/meshes/${name}.STL"/></geometry>
+        <material name="${material}"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${mesh_z}" rpy="0 0 0"/>
+        <geometry><mesh filename="file://$(find voice_arm_description)/meshes/${name}.STL"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="fixed_joint" params="name parent child xyz rpy:='0 0 0'">
+    <joint name="${name}" type="fixed">
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="motor_joint" params="name parent child xyz rpy axis lower upper effort velocity">
+    <joint name="${name}" type="revolute">
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <axis xyz="${axis}"/>
+      <limit lower="${lower}" upper="${upper}" effort="${effort}" velocity="${velocity}"/>
+      <dynamics damping="1.0"/>
+    </joint>
+  </xacro:macro>
+
+  <link name="world"/>
+  <xacro:mesh_link name="Base" material="plate_brown" mass="452.71" com="0.72064 -1.3574 1.0457" mesh_z="0"
+    ixx="54.375" ixy="-2.5604E-17" ixz="-1.1865E-14" iyy="108.63" iyz="-1.1792E-16" izz="54.375"/>
+  <xacro:mesh_link name="link1" material="motor_blue" mass="1.5358" com="0 -2.2204E-16 0.095121" mesh_z="0"
+    ixx="0.011001" ixy="-2.1684E-18" ixz="-1.6036E-18" iyy="0.011001" iyz="-3.0922E-19" izz="0.00755"/>
+  <xacro:mesh_link name="link2" material="motor_blue" mass="2.3169" com="2.2204E-15 -0.065104 0.00045717" mesh_z="0"
+    ixx="0.019501" ixy="-9.2103E-17" ixz="-8.0583E-15" iyy="0.022272" iyz="-1.4516E-05" izz="0.013786"/>
+  <xacro:mesh_link name="link3" material="arm_grey" mass="3.3111" com="0.15837 -0.014145 0" mesh_z="0"
+    ixx="0.0083119" ixy="0.00044835" ixz="3.2468E-19" iyy="0.0755" iyz="-2.3949E-18" izz="0.067461"/>
+  <xacro:mesh_link name="link4" material="motor_blue" mass="2.2807" com="4.4409E-16 -3.3307E-16 0.10754" mesh_z="0"
+    ixx="0.02204" ixy="0" ixz="-5.7347E-18" iyy="0.02204" iyz="-1.1083E-18" izz="0.015066"/>
+  <xacro:mesh_link name="link5" material="arm_grey" mass="3.2472" com="0.15312 -0.0090813 0" mesh_z="0"
+    ixx="0.0084422" ixy="0.00039607" ixz="-1.8028E-17" iyy="0.071031" iyz="-8.9273E-19" izz="0.062856"/>
+  <xacro:mesh_link name="link6" material="motor_blue" mass="1.701" com="-0.0065431 0.10862 -1.5266E-16" mesh_z="0"
+    ixx="0.014119" ixy="-6.8994E-06" ixz="6.2997E-18" iyy="0.0071694" iyz="4.6581E-18" izz="0.01319"/>
+  <xacro:mesh_link name="link7" material="motor_blue" mass="4.6806" com="-0.0059644 -0.16418 4.1633E-17" mesh_z="0"
+    ixx="0.030976" ixy="-0.0010001" ixz="-4.719E-18" iyy="0.026193" iyz="-2.0619E-18" izz="0.03853"/>
+  <xacro:mesh_link name="link8" material="motor_blue" mass="2.1744" com="-0.00082143 0 -0.11821" mesh_z="-0.255"
+    ixx="0.022608" ixy="-1.5418E-18" ixz="0.0032359" iyy="0.020378" iyz="3.2952E-18" izz="0.0076327"/>
+
+  <xacro:fixed_joint name="world_to_base" parent="world" child="Base" xyz="-1.3574 0.72064 1.0657" rpy="3.14159265 0 -1.57079633"/>
+  <xacro:fixed_joint name="base_to_link1" parent="Base" child="link1" xyz="0.72064 -1.3574 0.80313" rpy="0 0 -2.136"/>
+  <xacro:motor_joint name="joint_1" parent="link1" child="link2" xyz="0 0 0" rpy="1.5708 0 0.56519" axis="0 -1 0"
+    lower="-3.10" upper="3.10" effort="150" velocity="1.5"/>
+  <xacro:motor_joint name="joint_2" parent="link2" child="link3" xyz="0 -0.0514 -0.1145" rpy="1.5708 0 -1.5708" axis="0 1 0"
+    lower="-1.80" upper="1.55" effort="250" velocity="1.2"/>
+  <xacro:fixed_joint name="link3_to_link4" parent="link3" child="link4" xyz="0.34 0 0" rpy="1.5708 0.81434 3.1416"/>
+  <xacro:motor_joint name="joint_3" parent="link4" child="link5" xyz="0 0 0.227" rpy="-1.5708 0 -2.3273" axis="0 -1 0"
+    lower="-2.50" upper="1.90" effort="150" velocity="1.5"/>
+  <xacro:fixed_joint name="link5_to_link6" parent="link5" child="link6" xyz="0.3491 0.05 0.131" rpy="-1.5708 0 -1.5708"/>
+  <xacro:motor_joint name="joint_4" parent="link6" child="link7" xyz="0 -0.006 0" rpy="-3.1416 0 3.1416" axis="0 -1 0"
+    lower="-3.10" upper="3.10" effort="50" velocity="2.0"/>
+  <xacro:motor_joint name="joint_5" parent="link7" child="link8" xyz="-0.14126 -0.20009 0" rpy="0 0 0" axis="-1 0 0"
+    lower="-0.90" upper="3.00" effort="50" velocity="2.0"/>
+  <xacro:motor_joint name="joint_6" parent="link8" child="tool_flange" xyz="0.015 0 -0.26" rpy="3.14159265 0 0" axis="0 0 1"
+    lower="-3.10" upper="3.10" effort="30" velocity="2.5"/>
+</robot>

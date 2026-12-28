@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- Top-level model. sim:=true adds the Gazebo parts and needs controllers_file. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="voice_arm">
+  <xacro:arg name="sim" default="false"/>
+  <xacro:arg name="controllers_file" default=""/>
+  <xacro:include filename="arm.xacro"/>
+  <xacro:include filename="gripper.xacro"/>
+  <xacro:if value="$(arg sim)">
+    <xacro:include filename="simulation.xacro"/>
+  </xacro:if>
+</robot>
