@@ -162,3 +162,4 @@ scripts/run_checks.sh demo             # the scripted demo 3 times in a row, abo
 ```
 
 `run_checks.sh` writes its measurements to `results/`, so git shows these files as changed afterwards.
+The table it prints also counts saved results of checks that did not run this time.

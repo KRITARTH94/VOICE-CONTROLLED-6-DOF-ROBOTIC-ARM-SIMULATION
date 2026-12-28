@@ -99,6 +99,10 @@ heard. Nobody has looked at the windows yet either.
 - New: `requirements.txt`, `docs/how_to_change.md`, `docs/troubleshooting.md`, a picture of the arm.
 - The change guides were tried in a copy: a new command, a new pose, a new cube and lower speed limits, with
   unit tests and the motion and pick-and-place checks passing. Swapping the gripper or the robot was not tried.
+- Fresh copy from GitHub, following the README without the root script: installed and built, 124 of 124 unit
+  tests passed, the speech and learning checks passed (96.3% of commands, 5 of 5 seeds), and the scripted demo
+  without windows got 27 of 27 steps right in 127 s. The longer simulation checks were not repeated there.
+- After each finished phase from now on: update the README and this file, commit and push.
 
 ## Differences from the original plan
 - The address of the Lyrical install page in the plan returned 404 on 2026-12-28, because the page has
