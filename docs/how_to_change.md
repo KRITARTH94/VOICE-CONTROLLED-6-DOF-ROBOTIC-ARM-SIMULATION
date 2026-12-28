@@ -1,0 +1,269 @@
+# How to change things
+
+Short guides. Each names the file and the setting, and ends with the test to run.
+
+**Before you start**
+- Make a branch first (see [Save your change](#save-your-change)), so that you can always go back.
+- In every new terminal: `source env.sh`.
+- Restart the program after a change. You only need `bash scripts/build.sh` after adding a new file or after
+  changing C++ (`.cpp`), a `CMakeLists.txt`, a `package.xml`, `setup.py` or an `.action` file. Running it when it
+  is not needed does no harm.
+
+**How to run one check with the simulated arm.** Several guides end with this. Replace the name in the
+middle line.
+
+```bash
+scripts/sim.sh start voice_arm arm.launch.py gui:=false skills:=false && scripts/wait_ready.sh
+python checks/check_motion_accuracy.py
+scripts/sim.sh stop
+```
+
+`check_simulation.py` is the exception: it needs `scripts/sim.sh start voice_arm_sim sim.launch.py gui:=false`
+in the first line instead, and about 20 seconds to start.
+
+**Contents**
+1. [Add a voice command](#add-a-voice-command)
+2. [Add a named pose](#add-a-named-pose)
+3. [Add or move an object](#add-or-move-an-object)
+4. [Change speeds and joint limits](#change-speeds-and-joint-limits)
+5. [Swap the gripper](#swap-the-gripper)
+6. [Swap the robot model](#swap-the-robot-model)
+7. [Teach or remove a learned movement](#teach-or-remove-a-learned-movement)
+8. [Save your change](#save-your-change)
+
+## Add a voice command
+
+Example: "let go" opens the gripper.
+
+1. **What it means.** In `src/voice_arm/voice_arm/commands.py`, add a line to the list `PATTERNS`:
+   ```python
+   (r'let go', lambda m: Command('gripper', 'open')),
+   ```
+   The first text is the sentence, in small letters. `Command` holds the action and its target. All
+   actions are listed at the top of `motion_node.py` and `skill_node.py` in the same folder.
+2. **What the microphone listens for.** In `src/voice_arm/voice_arm/grammar.py`, function
+   `single_commands`, add `'let go'` to the first list (`out = [...]`). Without this it only works when typed.
+3. **The test.** In `src/voice_arm/test/phrase_table.py`, add a line to `PHRASES`:
+   ```python
+   ('let go', [OPEN]),
+   ```
+
+For something the arm can't do yet, also write a new method in the class `MotionNode` in `motion_node.py`, and add
+it to `self.commands` there. Return a short sentence to say, or raise `MotionError('reason')` to refuse. The
+name in `self.commands` is the action to use in step 1.
+
+**Test:** `scripts/run_tests.sh`. Then try it: `./run_demo.sh --no-mic`.
+
+The speech model knows only common English words. When the microphone starts, the program lists the words that
+the model does not know; choose another word for those.
+
+## Add a named pose
+
+Example: "go to rest".
+
+1. **Find the joint angles.** Start `./run_demo.sh --no-mic` and move the arm where you want it. In a second
+   terminal:
+   ```bash
+   source env.sh
+   ros2 topic echo --once /joint_states
+   ```
+   The list `position` has the same order as the list `name`. Write down `joint_1` to `joint_6`. They are in
+   radians.
+2. **Save the pose.** In `src/voice_arm/voice_arm/planner.py`, add it to `NAMED_POSES`:
+   ```python
+   NAMED_POSES = {'home': HOME, 'upright': np.zeros(6),
+                  'rest': np.array([0.0, -0.6, 1.2, 0.0, 2.2, -1.5])}
+   ```
+3. **Give it a sentence**, as in [Add a voice command](#add-a-voice-command):
+   - `commands.py`, in `PATTERNS`: `(r'(?:go )?to rest', lambda m: Command('go_to_pose', 'rest')),`
+   - `grammar.py`, in `single_commands`: `'go to rest'`
+   - `phrase_table.py`, in `PHRASES`: `('go to rest', [C('go_to_pose', 'rest')]),`
+
+If you change `home` itself, change it in all of these, because the arm starts there: `HOME` in `planner.py`, the
+`start` values in `src/voice_arm_description/urdf/simulation.xacro`, `HOME` in `checks/check_simulation.py`, and the
+second line of `POSES` in `src/voice_arm/test/test_robot_model.py`. Keep the gripper pointing straight down, because
+picking uses that direction.
+
+**Test:** `scripts/run_tests.sh`. Then type the command in `./run_demo.sh --no-mic`. If the pose is not safe, the arm
+refuses and says why.
+
+## Add or move an object
+
+**Move a cube:** in `src/voice_arm/voice_arm/objects.py`, change the first two numbers (x and y, in metres) of its line
+in `CUBES`. x points away from the arm, y to its left. Keep at least 10 cm between cubes.
+
+**Change the size of the cubes:** `CUBE_SIZE` in the same file. The gripper opens to 76 mm. If the height changes
+much, adapt `GRASP_Z` and `HOVER_Z` in `src/voice_arm/voice_arm/pick_place.py`.
+
+**Add a cube**, for example a purple one:
+
+1. `src/voice_arm/voice_arm/objects.py`, in `CUBES` (x, y and the colour as red, green, blue, opacity):
+   ```python
+   'purple_cube': (0.60, 0.10, '0.55 0.15 0.75 1'),
+   ```
+2. `src/voice_arm_sim/worlds/table.sdf`: add `<object>purple_cube</object>` below the other `<object>` lines. Without
+   it the arm can't see the cube.
+3. `src/voice_arm/voice_arm/commands.py`, in `PATTERNS`: change `red|green|blue` to `red|green|blue|purple` in all
+   three places. Also change the sentence `Which cube? Red, green or blue?` in `explain`, and the same sentence
+   in `checks/check_voice_robot.py`.
+4. `src/voice_arm/voice_arm/grammar.py`: add `'purple'` to `COLOURS`.
+5. `src/voice_arm/test/phrase_table.py`, in `PHRASES`:
+   ```python
+   ('pick up the purple cube', [C('pick', 'purple_cube')]),
+   ```
+
+Don't use yellow without changing the tests: they use "the yellow cube" as an example of a cube that does not exist.
+
+**Change the loose box** that stands in the way: `OBSTACLE_SIZE` and `OBSTACLE_MASS` in `objects.py`. Its place is
+given when you add it: `python demo/box.py add 0.5 0.1`.
+
+**Test:** `scripts/run_tests.sh`, then `checks/check_pick_and_stop.py` with the simulated arm (see the top of this
+page). It uses the red, green and blue cubes. For a new cube, type "pick up the purple cube" in
+`./run_demo.sh --no-mic`.
+
+## Change speeds and joint limits
+
+| To change | File | Setting |
+|---|---|---|
+| Speed after start-up (0.5 = half of the limits) | `src/voice_arm/voice_arm/planner.py` | `self.speed` |
+| How much "faster" and "slower" change it | `src/voice_arm/voice_arm/motion_node.py` | `1.5` in `set_speed` |
+| Highest speed and acceleration of each joint | `src/voice_arm_moveit/config/moveit.yaml` | `max_velocity`, `max_acceleration` |
+| Highest speed the model allows | `src/voice_arm_description/urdf/arm.xacro` | `velocity` of each `motor_joint` |
+| Highest speed of the tool in a straight line | `src/voice_arm_moveit/config/moveit.yaml` | `cartesian_limits` |
+| How far each joint may turn (rad) | `src/voice_arm_description/urdf/arm.xacro` | `lower`, `upper` of each `motor_joint` |
+| Strength of each motor (Nm) | `src/voice_arm_description/urdf/arm.xacro` | `effort` of each `motor_joint` |
+
+- **Speed is in two files.** Change `max_velocity` in `moveit.yaml` and `velocity` in `arm.xacro` to the same value.
+  If `moveit.yaml` is higher, learned movements can be refused with "That path is too fast for my joints."
+- **Limits that are too wide** let the arm turn further than it was tested for. MoveIt still checks for
+  collisions.
+- Learned movements were taught inside the old limits. If you make the limits narrower, some may be refused.
+
+**Test:** `scripts/run_tests.sh`, then `checks/check_motion_accuracy.py` and `checks/check_pick_and_stop.py` with the
+simulated arm.
+
+## Swap the gripper
+
+*This guide lists every place that knows the gripper. It has not been tried with another gripper yet.*
+
+The least work: keep the names `tool_flange`, `gripper_base`, `left_finger`, `right_finger`, `left_finger_joint`,
+`right_finger_joint` and `tcp`, and change only shapes and sizes.
+
+1. **The model:** `src/voice_arm_description/urdf/gripper.xacro`. Meshes go into
+   `src/voice_arm_description/meshes/`. Set the joint `gripper_to_tcp` so that `tcp` lies between the fingertips.
+2. **The sizes used for gripping:** `OPEN`, `CLOSED`, `GRIP`, `GRASP_Z` and `HOVER_Z` in
+   `src/voice_arm/voice_arm/pick_place.py`, and `FINGERTIP` in `src/voice_arm/voice_arm/planner.py` (how far the
+   fingers reach past `tcp`).
+3. **The finger position for practising:** the line with `0.006 + OPEN` in `src/voice_arm/voice_arm/clearance.py`.
+   It repeats the position of the finger joints in `gripper.xacro`.
+4. **Friction and starting position:** `src/voice_arm_description/urdf/simulation.xacro`.
+5. **Only if you change names or the number of fingers:** `src/voice_arm_moveit/config/voice_arm.srdf`,
+   `src/voice_arm_moveit/config/moveit.yaml`, `src/voice_arm_sim/config/controllers.yaml`, `FINGER_JOINTS` in
+   `driver.py`, `FINGERS` in `planner.py`, and `FINGERS` in `checks/probe.py`.
+6. **The expected tool positions:** if `tcp` moved, `POSES` in `src/voice_arm/test/test_robot_model.py`. Work them out
+   from your drawing. Don't copy what the program prints, or the test proves nothing.
+
+**Test:** `bash scripts/build.sh`, `scripts/run_tests.sh`, then `checks/check_pick_and_stop.py` with the simulated arm.
+
+## Swap the robot model
+
+*This guide has not been tried with another robot yet. Expect a few days of work, not an hour.*
+
+Easiest with another 6-joint arm whose joints are called `joint_1` to `joint_6`.
+
+1. **The model:** replace `src/voice_arm_description/urdf/arm.xacro` and the meshes. The first link is called
+   `world`, and the link that carries the gripper `tool_flange`. All meshes must be binary STL files. Look at it
+   with `ros2 launch voice_arm_description view.launch.py`, move the sliders, and close the window again.
+2. **The table:** here the arm's base plate is the table. Its height is `TABLE_TOP` in
+   `src/voice_arm/voice_arm/objects.py`. If your arm has no plate, add a table to
+   `src/voice_arm_sim/worlds/table.sdf` and also to MoveIt with `set_box` (see `planner.py`).
+3. **MoveIt:** in `src/voice_arm_moveit/config/voice_arm.srdf` the first link of the chain (`Base`) and the pairs of
+   neighbouring links that always touch; in `moveit.yaml` the joint limits.
+4. **The simulation:** starting angles in `src/voice_arm_description/urdf/simulation.xacro`; joint names in
+   `src/voice_arm_sim/config/controllers.yaml`.
+5. **The poses:** `HOME`, `NAMED_POSES` and `IK_SEEDS` in `src/voice_arm/voice_arm/planner.py`. In `home` the gripper
+   must point straight down.
+6. **The words:** `JOINTS` in `src/voice_arm/voice_arm/commands.py` says which word moves which joint, and which way
+   is "left" or "up".
+7. **Links that never move:** the list `('world', 'Base', 'link1', 'tcp')` in `src/voice_arm/voice_arm/clearance.py`.
+8. **The expected values:** `POSES` and the axis directions in `src/voice_arm/test/test_robot_model.py`, and `HOME` in
+   `checks/check_simulation.py`.
+
+Learned movements are joint angles, so they do not fit another arm. Teach them again.
+
+**Test:** `bash scripts/build.sh`, `scripts/run_tests.sh`, then everything: `scripts/run_checks.sh sim`.
+
+## Teach or remove a learned movement
+
+**Teach:** start `./run_demo.sh --no-mic` and type, for example:
+
+```
+go home
+learn wave
+move left ten centimetres
+move right twenty centimetres
+move left ten centimetres
+save it
+go home
+do wave
+```
+
+Use `forget it` instead of `save it` to throw the lesson away. If you teach the same name again, the arm learns the
+average of all demonstrations.
+
+**See what it knows:** `ls skills`. Each movement is one file, for example `skills/wave.json`.
+
+**Remove one:** `rm skills/wave.json`. This also deletes its demonstrations. To keep a copy, move the file somewhere
+else instead.
+
+**Go back to the version before the last practice or lesson:**
+
+```bash
+source env.sh
+python - <<'END'
+from voice_arm.skill_store import SkillStore
+store = SkillStore()
+skill = store.load('wave')
+print('versions:', [v.made_by for v in skill.versions])
+if len(skill.versions) > 1:
+    skill.versions.pop()
+    store.save(skill)
+END
+```
+
+**Add a new name:** add one word to `SKILL_NAMES` in `src/voice_arm/voice_arm/commands.py`. Choose a word that sounds
+unlike the commands. A test allows 14 to 16 names, because a longer list is harder to tell apart by ear; there are 15
+now.
+
+`skills/` is not on GitHub. To use a movement on another computer, copy its file into `skills/` there.
+
+**Test:** `scripts/run_tests.sh`, then `checks/check_voice_learning.py` with the simulated arm. The checks use an
+empty skills folder of their own, so they don't touch yours.
+
+## Save your change
+
+```bash
+git switch main
+git pull                               # start from the newest version
+git switch -c add-let-go               # 1. a new branch, with a name for your change
+
+# ... change the files ...
+
+scripts/run_tests.sh                   # 2. test, plus the test at the end of the guide
+git status                             # 3. look at what changed
+git diff
+git add -A
+git commit -m "Add the command let go"
+git push -u origin add-let-go          # 4. a copy of the branch on GitHub
+
+git switch main                        # 5. merge it when it works
+git merge add-let-go
+git push
+git branch -d add-let-go               # the branch is no longer needed
+git push origin --delete add-let-go
+```
+
+- `scripts/run_checks.sh` writes new measurements into `results/`. If you don't want to save them:
+  `git restore results`.
+- To throw away changes you have not committed: `git restore .` (this can't be undone).
+- To look at the first published version: `git switch --detach v0.1`. To return: `git switch main`.

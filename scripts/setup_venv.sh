@@ -9,6 +9,6 @@ cd "$(dirname "$0")/.."
 # Pin numpy to the system version, because ROS was compiled against it.
 constraints=$(mktemp); trap 'rm -f "$constraints"' EXIT
 /usr/bin/python3 -c 'import numpy; print(f"numpy=={numpy.__version__}")' > "$constraints"
-.venv/bin/pip install -c "$constraints" vosk==0.3.45 sounddevice
+.venv/bin/pip install -c "$constraints" -r requirements.txt
 
 touch .venv/COLCON_IGNORE   # colcon must not search the venv for packages

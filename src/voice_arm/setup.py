@@ -15,7 +15,6 @@ setup(
     maintainer='voice_arm',
     maintainer_email='user@example.com',
     description='Motion, voice control and motion learning for the 6-DOF arm.',
-    license='BSD-3-Clause',
     entry_points={'console_scripts': [
         'motion_node = voice_arm.motion_node:main',
         'skill_node = voice_arm.skill_node:main',

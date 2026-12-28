@@ -1,3 +1,4 @@
+# made on each computer by the scripts
 .venv/
 build/
 install/
@@ -7,4 +8,14 @@ models/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# personal: learned movements, sound recordings, editor and assistant settings
 skills/
+recordings/
+*.wav
+.claude/
+
+# originals that stay on my computer
+/PROMPT.md
+/*.zip
+export.log

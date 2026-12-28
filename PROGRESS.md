@@ -25,7 +25,7 @@ the venv Python 3.14 imports `rclpy`, `moveit`, `vosk` and `sounddevice` togethe
 ## Phase 3: Gazebo simulation (PASSED)
 
 - Holding `home` for 10 s: drift below 0.00001 rad. Every joint alone ends within 0.00001 rad.
-- Gripper opens and closes within 0.01 mm. Cubes rest at z = 0.0600.
+- Gripper opens and closes within 0.04 mm. Cubes rest at z = 0.0600.
 - Simulation speed without the window: 1.00 and 0.89 of real time in two runs (limit 0.8).
   With the Gazebo window about 0.78; with the window and RViz about 0.4 (no 3D acceleration in this VM).
 - A camera picture shows the arm standing correctly on its plate.
@@ -34,20 +34,20 @@ the venv Python 3.14 imports `rclpy`, `moveit`, `vosk` and `sounddevice` togethe
 
 `motion_node` is the only program that moves the arm. Others send it `ArmCommand` requests.
 
-- Random targets: 30 of 30 within 5 mm, largest error 0.24 mm.
-- Straight moves: at most 0.35 mm from the line (limit 2 mm).
+- Random targets: 30 of 30 within 5 mm, largest error 0.32 mm.
+- Straight moves: at most 0.36 mm from the line (limit 2 mm).
 - A target inside the table is refused: "That is too low, I would hit the table."
-- Pick and place: 5 of 5, largest error 0.28 mm (limit 10 mm).
+- Pick and place: 5 of 5, largest error 1.59 mm (limit 10 mm).
 - Stop: at rest after 0.18 s (limit 0.5 s).
 
 ## Phase 5: Voice control (PASSED, except the live microphone test: NOT TESTED)
 
 - Parser: 95 phrases, including 43 pieces of nonsense and near-misses, all give the right result (target 95%).
-- WAV files made with espeak-ng (45 commands, 3 voices): the US model understands 129 of 135 (96%, target
+- WAV files made with espeak-ng (45 commands, 3 voices): the US model understands 130 of 135 (96%, target
   90%), the Indian model 62 of 135 (46%). With the US model there were no wrong actions, and none of the
   45 nonsense recordings moved the arm. The US model is the default.
 - With the simulated arm: 12 of 12 end-to-end checks pass, including refusals with a reason,
-  "pick up the red cube then put it down on the left" (0.21 mm off) and "stop" (at rest after 0.23 s,
+  "pick up the red cube then put it down on the left" (0.48 mm off) and "stop" (at rest after 0.24 s,
   waiting commands cleared).
 - **Live microphone test: not tested.** The microphone does not work in this VM, so on 2026-12-28 it was
   decided to go on with typed commands. How well a real voice is understood is therefore unknown, and
@@ -59,7 +59,7 @@ the venv Python 3.14 imports `rclpy`, `moveit`, `vosk` and `sounddevice` togethe
 Checked with typed commands. `skill_node` records, copies (DMP), adapts and practises (PI2). Every path
 goes through the safety check of `motion_node`. All numbers: `results/summary.md`.
 
-- Copying error: at most 0.0003 rad for the DMP and 0.0008 rad for the moving arm (limit 0.01).
+- Copying error: at most 0.0002 rad for the DMP and 0.0008 rad for the moving arm (limit 0.01).
 - 10 of 10 new end points reached, all well below 5 mm.
 - Obstacle test in Gazebo: the taught path knocks the box more than 20 cm away; the practised path moves
   it by 0.001 mm at most (limit 2 mm).
@@ -70,7 +70,7 @@ goes through the safety check of `motion_node`. All numbers: `results/summary.md
 
 Problems found on the way:
 - Practising first shrank a 20 cm wave to 5 cm, because short paths are cheap. The cost now also contains
-  the distance from the taught shape (not in PROMPT.md), and the wave keeps about 17 cm.
+  the distance from the taught shape (my addition to the plan), and the wave keeps about 17 cm.
 - MoveIt's own detours could brush against a box and move it. Detours now plan around boxes that are
   15 mm bigger, and every plan is checked again in small steps.
 - A slider window left over from Phase 2 had been sending made-up joint angles since then. It is gone,
@@ -92,9 +92,9 @@ Problems found on the way:
 Open: the live microphone, dragging the handle with a real mouse, and whether the spoken replies can be
 heard. Nobody has looked at the windows yet either.
 
-## Differences from PROMPT.md
-- The Lyrical install page address in PROMPT.md returned 404 on 2026-12-28. It was not needed,
-  because the apt sources were already set up.
+## Differences from the original plan
+- The address of the Lyrical install page in the plan returned 404 on 2026-12-28, because the page has
+  moved. It was not needed, as the apt sources were already set up. The README has the new address.
 - `~/.bashrc` already sources ROS (line 118). Left alone.
 - **Speed.** At first the simulation ran at only 0.15 of real time. Waking a thread on another CPU core
   takes about 0.3 ms in this VM and Gazebo does that several times per 1 ms step. Fixes:

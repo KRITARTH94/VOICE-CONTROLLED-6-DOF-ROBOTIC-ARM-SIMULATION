@@ -2,6 +2,30 @@
 
 Each part in simple words, in the order in which a command passes through it.
 
+```mermaid
+flowchart LR
+  mic[Microphone, WAV<br>or keyboard] --> voice[voice_node<br>speech, parser, replies]
+  voice -->|/arm/command, /arm/stop| motion[motion_node<br>MoveIt, safety checks]
+  voice -->|/skills/command, /skills/stop| skill[skill_node<br>DMP and PI2]
+  skill -->|check or run a path| motion
+  rviz[Drag handle in RViz<br>drag_marker] -->|/arm/command| motion
+  motion -->|trajectories| gazebo[Gazebo<br>arm, cubes, controllers]
+  gazebo -->|/joint_states, /object_poses| motion
+  gazebo -->|/joint_states, /object_poses| skill
+  skill <--> files[(skills/*.json)]
+```
+
+| Program | Job | Main files in `src/voice_arm/voice_arm` |
+|---|---|---|
+| `voice_node` | sentences in, commands out, spoken replies | `voice_node.py`, `speech.py`, `grammar.py`, `commands.py`, `assistant.py`, `speaker.py` |
+| `motion_node` | plans, checks and runs every movement | `motion_node.py`, `planner.py`, `pick_place.py`, `driver.py`, `table.py`, `path_check.py` |
+| `skill_node` | learns, repeats and practises movements | `skill_node.py`, `recording.py`, `dmp.py`, `pi2.py`, `cost.py`, `clearance.py`, `playback.py`, `skill_store.py` |
+| `drag_marker` | the handle in RViz | `drag_marker.py` |
+
+All of them talk with one kind of message, `ArmCommand` (`src/voice_arm_interfaces/action/ArmCommand.action`):
+a command, a target and numbers go in; success and a sentence to say come out. **Only `motion_node` moves the
+arm**, so every movement passes the same safety checks.
+
 ## 1. The robot model, and what was wrong with it
 
 SolidWorks exported the arm as a URDF file. This file lists the solid parts (links) and how they are

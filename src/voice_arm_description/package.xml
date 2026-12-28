@@ -4,7 +4,7 @@
   <version>1.0.0</version>
   <description>Robot model of the 6-DOF arm: corrected URDF, meshes and an RViz viewer.</description>
   <maintainer email="user@example.com">voice_arm</maintainer>
-  <license>BSD-3-Clause</license>
+  <license>Not chosen yet</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <exec_depend>xacro</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>

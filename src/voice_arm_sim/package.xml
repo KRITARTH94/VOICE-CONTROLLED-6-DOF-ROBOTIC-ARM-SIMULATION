@@ -4,7 +4,7 @@
   <version>1.0.0</version>
   <description>Gazebo world, controllers and the launch file for the simulated arm.</description>
   <maintainer email="user@example.com">voice_arm</maintainer>
-  <license>BSD-3-Clause</license>
+  <license>Not chosen yet</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <depend>rclcpp</depend>
   <depend>geometry_msgs</depend>
