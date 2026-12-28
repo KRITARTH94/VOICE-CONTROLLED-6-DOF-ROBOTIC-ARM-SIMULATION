@@ -18,5 +18,6 @@ setup(
     license='BSD-3-Clause',
     entry_points={'console_scripts': [
         'motion_node = voice_arm.motion_node:main',
+        'voice_node = voice_arm.voice_node:main',
     ]},
 )

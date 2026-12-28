@@ -40,6 +40,18 @@ the venv Python 3.14 imports `rclpy`, `moveit`, `vosk` and `sounddevice` togethe
 - Pick and place: 5 of 5, largest error 0.28 mm (limit 10 mm).
 - Stop: at rest after 0.18 s (limit 0.5 s).
 
+## Phase 5: Voice control (waiting for the live microphone test)
+
+- Parser: 95 phrases, including 43 pieces of nonsense and near-misses, all give the right result (target 95%).
+- WAV files made with espeak-ng (45 commands, 3 voices): the US model understands 129 of 135 (96%, target
+  90%), the Indian model 62 of 135 (46%). With the US model there were no wrong actions, and none of the
+  45 nonsense recordings moved the arm. The US model is the default.
+- With the simulated arm: 12 of 12 end-to-end checks pass, including refusals with a reason,
+  "pick up the red cube then put it down on the left" (0.21 mm off) and "stop" (at rest after 0.23 s,
+  waiting commands cleared).
+- Still open: the live microphone test, `python checks/live_microphone.py`.
+  Under 8 out of 10, add faster-whisper as a second engine.
+
 ## Differences from PROMPT.md
 - The Lyrical install page address in PROMPT.md returned 404 on 2026-12-28. It was not needed,
   because the apt sources were already set up.
@@ -52,3 +64,6 @@ the venv Python 3.14 imports `rclpy`, `moveit`, `vosk` and `sounddevice` togethe
 - The fingers start at 0.035 m, not 0.04. Exactly on the limit they stayed stuck.
 - Gazebo's default contact solver let a gripped cube creep about 10 mm. The PGS solver holds it within 0.1 mm.
 - A finger commanded exactly to 0 or 0.04 m can stay stuck, so the gripper uses 0.001 to 0.038 m.
+- The Indian model does not know "gripper", "centimetre" or "metre", so the parser also accepts "hand" and
+  "claw", and the speech engine listens for the spelling "centimeters".
+- Skill names avoid "bow" and "stir", which were mistaken for "home" and "faster".

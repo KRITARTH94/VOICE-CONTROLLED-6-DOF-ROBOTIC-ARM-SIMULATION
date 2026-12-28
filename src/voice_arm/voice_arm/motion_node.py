@@ -11,7 +11,7 @@ pick             red_cube ...
 place            left / middle / right, or x y as values  put down the held object
 run_trajectory                        (trajectory field)  check a path, then follow it
 check_trajectory                      (trajectory field)  only check it
-set_speed                             0.1 to 1.0
+set_speed        faster / slower, or 0.1 to 1.0 as value
 
 A request is refused with a reason if it can't be done safely; then nothing moves.
 The service /arm/stop interrupts any motion at any time.
@@ -144,7 +144,9 @@ class MotionNode(Node):
         raise MotionError('The gripper can only open or close.')
 
     def set_speed(self, request):
-        self.planner.speed = float(np.clip(self.numbers(request, 1)[0], 0.1, 1.0))
+        change = {'faster': 1.5, 'slower': 1 / 1.5}.get(request.target)
+        wanted = self.planner.speed * change if change else self.numbers(request, 1)[0]
+        self.planner.speed = float(np.clip(wanted, 0.1, 1.0))
         return f'Speed {round(100 * self.planner.speed)} percent.'
 
     # --- learned paths -------------------------------------------------------------------------
