@@ -80,6 +80,18 @@ Problems found on the way:
 - The whole VM sometimes freezes for about 10 s (Ubuntu's own services log it too). The motion node now
   waits longer for an answer and cancels a motion that would start late.
 
+## Phase 7: Demo, results and documentation (PASSED)
+
+- From a clean clone: install of the Python parts and models, build, all tests and checks (50 passed,
+  0 failed, live microphone not tested), and the scripted demo without window 3 times in a row,
+  27 of 27 steps each time, about 2 minutes per run.
+- The scripted demo with the Gazebo window: 27 of 27 steps in 155 s.
+- Typing commands with Gazebo and RViz open works, and RViz connects to the drag handle.
+- `scripts/install_system.sh` was not run again for the clean clone, because it needs root.
+
+Open: the live microphone, dragging the handle with a real mouse, and whether the spoken replies can be
+heard. Nobody has looked at the windows yet either.
+
 ## Differences from PROMPT.md
 - The Lyrical install page address in PROMPT.md returned 404 on 2026-12-28. It was not needed,
   because the apt sources were already set up.

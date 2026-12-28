@@ -22,7 +22,7 @@ bash scripts/build.sh
 ```bash
 ./run_demo.sh                          # Gazebo window, microphone and keyboard
 ./run_demo.sh --no-mic                 # keyboard only
-./run_demo.sh --no-mic --scripted      # a demo of about 3 minutes that plays by itself
+./run_demo.sh --no-mic --scripted      # a demo of 2 to 3 minutes that plays by itself
 ./run_demo.sh --headless               # without the Gazebo window (faster)
 ./run_demo.sh --rviz                   # also RViz, to teach by dragging
 ```

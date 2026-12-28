@@ -1,6 +1,6 @@
 cube,x,y,success,error_mm
-red_cube,0.35,0.28,True,0.55
+red_cube,0.35,0.28,True,0.51
 blue_cube,0.35,-0.28,True,0.3
 green_cube,0.35,0.1,True,1.04
-red_cube,0.45,0.2,True,1.44
-blue_cube,0.45,-0.2,True,0.6
+red_cube,0.45,0.2,True,0.35
+blue_cube,0.45,-0.2,True,1.59

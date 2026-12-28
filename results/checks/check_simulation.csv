@@ -5,8 +5,8 @@ joint_1 alone,PASS,"error 0.00001 rad, other joints 0.00000"
 joint_2 alone,PASS,"error 0.00000 rad, other joints 0.00000"
 joint_3 alone,PASS,"error 0.00001 rad, other joints 0.00000"
 joint_4 alone,PASS,"error 0.00000 rad, other joints 0.00000"
-joint_5 alone,PASS,"error 0.00000 rad, other joints 0.00000"
-joint_6 alone,PASS,"error 0.00000 rad, other joints 0.00000"
+joint_5 alone,PASS,"error 0.00001 rad, other joints 0.00000"
+joint_6 alone,PASS,"error 0.00001 rad, other joints 0.00000"
 gripper close,PASS,error 0.04 mm
 gripper open,PASS,error 0.04 mm
 cubes rest on the table,PASS,"red_cube z=0.0600, green_cube z=0.0600, blue_cube z=0.0600"

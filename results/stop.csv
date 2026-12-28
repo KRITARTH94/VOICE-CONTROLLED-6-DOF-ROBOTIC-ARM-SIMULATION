@@ -1,4 +1,4 @@
 command,target,speed_when_stopped_rad_s,time_to_rest_s
 go_to_pose,upright,0.734,0.18
-go_to_pose,home,0.734,0.18
+go_to_pose,home,0.759,0.18
 move_joint,joint_1,0.755,0.18
