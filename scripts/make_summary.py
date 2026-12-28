@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Collects the results of all checks in one table: results/summary.csv and results/summary.md."""
+import csv
+import os
+
+RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results')
+ORDER = [('2 Robot model, 5 Parser, 6 Learning code', 'tests'), ('3 Simulation', 'check_simulation'),
+         ('4 Motion', 'check_motion_accuracy'), ('4 Motion', 'check_pick_and_stop'),
+         ('5 Voice', 'check_speech'), ('5 Voice', 'check_voice_robot'), ('5 Voice', 'live_microphone'),
+         ('6 Learning', 'check_learning'), ('6 Learning', 'check_obstacle'), ('6 Learning', 'learning_curves'),
+         ('6 Learning', 'check_voice_learning'), ('7 Demo', 'demo')]
+
+rows = []
+for phase, name in ORDER:
+    path = os.path.join(RESULTS, 'checks', f'{name}.csv')
+    if os.path.exists(path):
+        with open(path, newline='') as f:
+            rows += [[phase, r['check'], r['result'], r['measured']] for r in csv.DictReader(f)]
+    else:
+        rows.append([phase, name.replace('_', ' '), 'NOT TESTED', ''])
+
+with open(os.path.join(RESULTS, 'summary.csv'), 'w', newline='') as f:
+    csv.writer(f).writerows([['phase', 'check', 'result', 'measured'], *rows])
+with open(os.path.join(RESULTS, 'summary.md'), 'w') as f:
+    f.write('| Phase | Check | Result | Measured |\n|---|---|---|---|\n')
+    f.writelines('| ' + ' | '.join(str(c).replace('|', '/') for c in row) + ' |\n' for row in rows)
+failed = [r for r in rows if r[2] == 'FAIL']
+print(f'{sum(r[2] == "PASS" for r in rows)} passed, {len(failed)} failed, '
+      f'{sum(r[2] == "NOT TESTED" for r in rows)} not tested. Table: results/summary.md')
+raise SystemExit(1 if failed else 0)

@@ -4,6 +4,7 @@ command          target               values              what it does
 go_to_pose       home / upright                           move to a named pose
 move_by                               dx dy dz (m)        straight line by an offset
 move_to                               x y z (m)           tool to a point, gripper pointing down
+move_to_pose                          x y z and quaternion    tool to a full pose, straight if possible
 move_joint       joint_1 ... joint_6  angle (rad)         turn one joint by an angle
 go_to_joints                          six angles (rad)    move to joint angles
 gripper          open / close
@@ -16,6 +17,7 @@ set_speed        faster / slower, or 0.1 to 1.0 as value
 A request is refused with a reason if it can't be done safely; then nothing moves.
 The service /arm/stop interrupts any motion at any time.
 """
+import os
 import threading
 
 import numpy as np
@@ -24,13 +26,14 @@ from rclpy.action import ActionServer, CancelResponse, GoalResponse
 from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.executors import ExternalShutdownException, MultiThreadedExecutor
 from rclpy.node import Node
-from rclpy.parameter import Parameter
+from scipy.spatial.transform import Rotation
 from std_srvs.srv import Trigger
 from voice_arm_interfaces.action import ArmCommand
 
 from .driver import Driver
 from .errors import MotionError, Stopped
 from .kinematics import ARM_JOINTS
+from .listener import Listener
 from .path_check import check_trajectory
 from .pick_place import PickPlace
 from .planner import NAMED_POSES, Planner
@@ -39,15 +42,18 @@ from .table import Table
 
 class MotionNode(Node):
     def __init__(self):
-        super().__init__('motion', parameter_overrides=[Parameter('use_sim_time', value=True)])
+        super().__init__('motion')
         group = ReentrantCallbackGroup()
-        self.driver = Driver(self, group)
+        self.listener = Listener('motion_listener')
+        self.driver = Driver(self, group, self.listener)
         self.planner = Planner()
-        self.table = Table(self, self.planner, group)
+        self.table = Table(self.listener, self.planner)
+        self.listener.start()
         self.hand = PickPlace(self.driver, self.planner, self.table)
         self.busy = threading.Lock()
         self.commands = {
             'go_to_pose': self.go_to_pose, 'move_by': self.move_by, 'move_to': self.move_to,
+            'move_to_pose': self.move_to_pose,
             'move_joint': self.move_joint, 'go_to_joints': self.go_to_joints, 'gripper': self.gripper,
             'pick': lambda r: self.hand.pick(r.target),
             'place': lambda r: self.hand.place(r.target, list(r.values)),
@@ -124,6 +130,17 @@ class MotionNode(Node):
         self.driver.run(self.planner.plan_joints(start, goal))
         return 'I am there.'
 
+    def move_to_pose(self, request):
+        values = self.numbers(request, 7)
+        start = self.driver.q()
+        rotation = Rotation.from_quat(values[3:]).as_matrix()
+        try:
+            plan = self.planner.plan_line(start, values[:3], rotation)
+        except MotionError:             # a big turn or something in between: any safe way will do
+            plan = self.planner.plan_joints(start, self.planner.solve_ik(values[:3], rotation, start))
+        self.driver.run(plan)
+        return 'I am there.'
+
     def move_joint(self, request):
         if request.target not in ARM_JOINTS:
             raise MotionError(f'I do not have a joint called {request.target}.')
@@ -171,17 +188,22 @@ class MotionNode(Node):
         return values
 
 
+def announce(node):
+    node.driver.wait_ready()
+    if node.count_publishers('/joint_states') > 1:
+        # For example the slider window of view.launch.py, which sends made-up joint angles.
+        node.get_logger().error('Two programs publish /joint_states. Close the one that is not the simulation.')
+    node.get_logger().info('Ready to move.')
+
+
 def main():
     rclpy.init()
     node = MotionNode()
     executor = MultiThreadedExecutor(num_threads=6)
     executor.add_node(node)
-    # Joint states arrive only while spinning, so wait for them in a second thread.
-    threading.Thread(target=lambda: (node.driver.wait_ready(),
-                                     node.get_logger().info('Ready to move.')), daemon=True).start()
+    threading.Thread(target=announce, args=(node,), daemon=True).start()
     try:
         executor.spin()
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
-    finally:
-        node.planner.moveit.shutdown()
+    os._exit(0)         # MoveIt crashes while Python cleans it up, and there is nothing to save

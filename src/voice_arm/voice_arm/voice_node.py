@@ -9,6 +9,7 @@ import argparse
 import os
 import sys
 import threading
+import time
 
 import rclpy
 from rclpy.executors import ExternalShutdownException, SingleThreadedExecutor
@@ -117,7 +118,8 @@ def run(node, args):
     print('Type a command and press Enter (Ctrl+C to leave).', flush=True)
     for line in sys.stdin:
         node.typed(line)
-    threading.Event().wait()    # no keyboard, for example under ros2 launch: keep listening
+    while rclpy.ok():           # no keyboard, for example under ros2 launch: keep listening
+        time.sleep(0.2)
 
 
 def start_microphone(node, options):

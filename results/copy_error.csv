@@ -1,0 +1,4 @@
+skill,moves,seconds,dmp_rmse_rad,executed_rmse_rad,answer
+swing,2,3.04,0.0001,0.00068,That was swing.
+wave,4,4.16,0.00025,0.00075,That was wave.
+square,4,4.08,0.00023,0.00069,That was square.

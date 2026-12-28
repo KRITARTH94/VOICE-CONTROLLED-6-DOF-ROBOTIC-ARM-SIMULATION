@@ -54,14 +54,42 @@ the venv Python 3.14 imports `rclpy`, `moveit`, `vosk` and `sounddevice` togethe
   faster-whisper was not added, because there is no live score to compare. If a microphone works later:
   `python checks/live_microphone.py`.
 
+## Phase 6: Motion path learning (PASSED)
+
+Checked with typed commands. `skill_node` records, copies (DMP), adapts and practises (PI2). Every path
+goes through the safety check of `motion_node`. All numbers: `results/summary.md`.
+
+- Copying error: at most 0.0003 rad for the DMP and 0.0008 rad for the moving arm (limit 0.01).
+- 10 of 10 new end points reached, all well below 5 mm.
+- Obstacle test in Gazebo: the taught path knocks the box more than 20 cm away; the practised path moves
+  it by 0.001 mm at most (limit 2 mm).
+- 5 random seeds: 35 mm inside the box before practising, 58 to 69 mm clear of it afterwards, in seconds.
+- Skills work after a restart; teaching again adds a demonstration; older versions stay in the file.
+- Dragging was tested by sending the same message that RViz sends. The handle in the RViz window itself
+  has not been looked at or used with a mouse yet.
+
+Problems found on the way:
+- Practising first shrank a 20 cm wave to 5 cm, because short paths are cheap. The cost now also contains
+  the distance from the taught shape (not in PROMPT.md), and the wave keeps about 17 cm.
+- MoveIt's own detours could brush against a box and move it. Detours now plan around boxes that are
+  15 mm bigger, and every plan is checked again in small steps.
+- A slider window left over from Phase 2 had been sending made-up joint angles since then. It is gone,
+  the programs now warn about a second source, and all checks of Phases 3 to 5 were repeated without it.
+- One "stop" took 0.81 s in an early run. The motion node was using a whole CPU core for messages, and the
+  slider window was mixed into the measurement. After both were fixed: 0.18 to 0.22 s every time.
+- The whole VM sometimes freezes for about 10 s (Ubuntu's own services log it too). The motion node now
+  waits longer for an answer and cancels a motion that would start late.
+
 ## Differences from PROMPT.md
 - The Lyrical install page address in PROMPT.md returned 404 on 2026-12-28. It was not needed,
   because the apt sources were already set up.
 - `~/.bashrc` already sources ROS (line 118). Left alone.
 - **Speed.** At first the simulation ran at only 0.15 of real time. Waking a thread on another CPU core
   takes about 0.3 ms in this VM and Gazebo does that several times per 1 ms step. Fixes:
-  the server gets one core for itself (`voice_arm/cpu.py`), our plugin sends the clock at 100 Hz and
+  the server gets one core for itself (`voice_arm/cpu.py`), joint angles are sent at 50 Hz, our plugin sends the clock at 50 Hz and
   does the pacing (`ros_link.cpp`), and the window gets 30 updates a second (`scene_throttle.cpp`).
+- With the motion and skill nodes running as well, the speed was 0.64 to 0.82 of real time. It varies
+  with how busy the host computer is.
 - The ROS-Gazebo bridge drops object names, so `ros_link.cpp` also publishes the cube positions.
 - The fingers start at 0.035 m, not 0.04. Exactly on the limit they stayed stuck.
 - Gazebo's default contact solver let a gripped cube creep about 10 mm. The PGS solver holds it within 0.1 mm.

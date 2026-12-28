@@ -246,7 +246,7 @@ vosk-model-small-en-us-0.15,en-gb,command,slower,slower,right
 vosk-model-small-en-us-0.15,en-gb,command,stop,stop,right
 vosk-model-small-en-us-0.15,en-gb,command,move left,move left,right
 vosk-model-small-en-us-0.15,en-gb,command,move right ten centimeters,move right ten centimeters,right
-vosk-model-small-en-us-0.15,en-gb,command,move forward five centimeters,[unk] forward five centimeters,refused
+vosk-model-small-en-us-0.15,en-gb,command,move forward five centimeters,move forward five centimeters,right
 vosk-model-small-en-us-0.15,en-gb,command,move back twelve centimeters,move back twelve centimeters,right
 vosk-model-small-en-us-0.15,en-gb,command,move up twenty centimeters,move up twenty centimeters,right
 vosk-model-small-en-us-0.15,en-gb,command,move down three centimeters,move down three centimeters,right
@@ -286,19 +286,19 @@ vosk-model-small-en-us-0.15,en-gb,command,go home then open the hand,go home the
 vosk-model-small-en-us-0.15,en-gb,command,move up ten centimeters then move left,move up ten centimeters then move left,right
 vosk-model-small-en-us-0.15,en-gb,nonsense,what is the weather today,one [unk] [unk] turn eight,right
 vosk-model-small-en-us-0.15,en-gb,nonsense,the quick brown fox jumps over the lazy dog,move right forty [unk] seven [unk] [unk] on,right
-vosk-model-small-en-us-0.15,en-gb,nonsense,my name is robert,[unk],right
-vosk-model-small-en-us-0.15,en-gb,nonsense,can you make me some coffee,cube [unk] left twelve it,right
+vosk-model-small-en-us-0.15,en-gb,nonsense,my name is robert,move ninety forearm it,right
+vosk-model-small-en-us-0.15,en-gb,nonsense,can you make me some coffee,cube eight left twelve it,right
 vosk-model-small-en-us-0.15,en-gb,nonsense,bananas are yellow,go,right
 vosk-model-small-en-us-0.15,en-gb,nonsense,where did you put my keys,grab the do [unk] ninety,right
 vosk-model-small-en-us-0.15,en-gb,nonsense,i would like a train ticket to london,[unk],right
 vosk-model-small-en-us-0.15,en-gb,nonsense,who won the football game,the one left forty [unk],right
 vosk-model-small-en-us-0.15,en-gb,nonsense,happy birthday to you,[unk] move [unk] [unk],right
-vosk-model-small-en-us-0.15,en-gb,nonsense,the meeting starts at noon tomorrow,[unk] eighteen thirty two [unk] elbow,right
+vosk-model-small-en-us-0.15,en-gb,nonsense,the meeting starts at noon tomorrow,eighteen thirty two [unk] elbow,right
 vosk-model-small-en-us-0.15,en-gb,nonsense,please call my mother,please [unk] move,right
 vosk-model-small-en-us-0.15,en-gb,nonsense,seven green bottles,seven green close,right
-vosk-model-small-en-us-0.15,en-gb,nonsense,it is raining outside,it right up five,right
+vosk-model-small-en-us-0.15,en-gb,nonsense,it is raining outside,it right [unk] up five,right
 vosk-model-small-en-us-0.15,en-gb,nonsense,she sells sea shells,[unk],right
-vosk-model-small-en-us-0.15,en-gb,nonsense,tell me a story,elbow [unk],right
+vosk-model-small-en-us-0.15,en-gb,nonsense,tell me a story,elbow [unk] [unk],right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,go home,go home,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,stand up,stand up,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,faster,faster,right
@@ -345,17 +345,17 @@ vosk-model-small-en-us-0.15,en-gb-x-rp,command,pick up the red cube then put it 
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,go home then open the hand,go home then open the,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,move up ten centimeters then move left,move up ten centimeters then move left,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,what is the weather today,one do wave at the,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,the quick brown fox jumps over the lazy dog,[unk] down forty [unk] home [unk] the left on,right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,the quick brown fox jumps over the lazy dog,wave down forty [unk] home [unk] the left on,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,my name is robert,middle the forearm it,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,can you make me some coffee,[unk],right
 vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,bananas are yellow,[unk] the [unk],right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,where did you put my keys,[unk] the put nineteen,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,i would like a train ticket to london,[unk] move right twenty [unk] [unk] [unk],right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,where did you put my keys,grab the put nineteen,right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,i would like a train ticket to london,[unk],right
 vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,who won the football game,blue one left forty [unk],right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,happy birthday to you,[unk] eight [unk],right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,the meeting starts at noon tomorrow,[unk] eighteen [unk] [unk],right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,happy birthday to you,move eight,right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,the meeting starts at noon tomorrow,eighteen [unk] [unk] [unk],right
 vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,please call my mother,please [unk] move,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,seven green bottles,seven green close,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,it is raining outside,eighty three the up five,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,she sells sea shells,[unk],right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,tell me a story,[unk] degrees,right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,tell me a story,[unk] [unk],right

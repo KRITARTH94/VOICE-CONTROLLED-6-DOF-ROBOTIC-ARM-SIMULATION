@@ -21,7 +21,8 @@ class ArmClient:
         """Send one command and wait for its end. Returns (success, message)."""
         goal = ArmCommand.Goal(command=command, target=target, values=[float(v) for v in values],
                                trajectory=trajectory or JointTrajectory())
-        handle = wait_for(self.actions.send_goal_async(goal))
+        # The answer "accepted" comes at once. If not, the other node has just died.
+        handle = wait_for(self.actions.send_goal_async(goal), timeout=30)
         result = wait_for(handle.get_result_async()).result
         return result.success, result.message
 

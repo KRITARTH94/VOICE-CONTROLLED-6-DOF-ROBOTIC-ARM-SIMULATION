@@ -12,13 +12,13 @@ SIZES = {**{name: (CUBE_SIZE,) * 3 for name in CUBES}, OBSTACLE: OBSTACLE_SIZE}
 
 
 class Table:
-    def __init__(self, node, planner, callback_group):
+    """The planner is only needed for update(); other programs just look things up."""
+
+    def __init__(self, listener, planner=None):
         self.planner = planner
-        self.node = node
         self.lock = threading.Lock()
         self.poses, self.held = {}, None
-        node.create_subscription(TFMessage, '/object_poses', self._on_poses, 10,
-                                 callback_group=callback_group)
+        listener.create_subscription(TFMessage, '/object_poses', self._on_poses, 10)
 
     def _on_poses(self, msg):
         poses = {}
@@ -35,7 +35,7 @@ class Table:
         for name, (position, quaternion) in poses.items():
             if name in SIZES and name != self.held:
                 self.planner.set_box(name, position, quaternion, SIZES[name])
-        for name in list(self.planner.boxes - set(poses)):
+        for name in list(self.planner.boxes.keys() - set(poses)):
             self.planner.remove_box(name)
 
     def position(self, name):

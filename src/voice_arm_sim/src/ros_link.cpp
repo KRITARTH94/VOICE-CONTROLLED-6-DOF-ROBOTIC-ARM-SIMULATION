@@ -3,7 +3,7 @@
 //
 // Why not the standard ros_gz_bridge?
 //  - It repeats the clock at every 1 ms step. In this VM the messages between processes alone slowed
-//    the simulation below real time. Here the clock is sent 100 times a second, from inside Gazebo.
+//    the simulation below real time. Here the clock is sent 50 times a second, from inside Gazebo.
 //  - It drops the object names from Gazebo's pose message.
 //
 // Why not Gazebo's own speed control? It sleeps after every 1 ms step, and in this VM each sleep lasts
@@ -29,7 +29,8 @@
 
 namespace voice_arm_sim
 {
-constexpr int CLOCK_PERIOD_MS = 10;   // 100 Hz
+constexpr int PACE_PERIOD_MS = 10;
+constexpr int CLOCK_PERIOD_MS = 20;   // 50 Hz
 constexpr int POSE_PERIOD_MS = 50;    // 20 Hz
 
 // PreUpdate runs in Gazebo's main thread. PostUpdate would add a thread that wakes at every step.
@@ -57,14 +58,20 @@ public:
   void PreUpdate(const gz::sim::UpdateInfo & info, gz::sim::EntityComponentManager & ecm) override
   {
     const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(info.simTime).count();
-    if (info.paused || ms % CLOCK_PERIOD_MS != 0) {
+    if (info.paused || ms % PACE_PERIOD_MS != 0) {
       return;
     }
     hold_real_time(std::chrono::milliseconds(ms));
+    // Poses are sent on their own schedule, so they need the time stamp as well.
+    if (ms % CLOCK_PERIOD_MS != 0 && ms % POSE_PERIOD_MS != 0) {
+      return;
+    }
     rosgraph_msgs::msg::Clock now;
     now.clock.sec = static_cast<int32_t>(ms / 1000);
     now.clock.nanosec = static_cast<uint32_t>(ms % 1000) * 1000000u;
-    clock_->publish(now);
+    if (ms % CLOCK_PERIOD_MS == 0) {
+      clock_->publish(now);
+    }
     if (ms % POSE_PERIOD_MS == 0) {
       publish_poses(now, ecm);
     }

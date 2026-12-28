@@ -9,10 +9,11 @@ controller_manager:
     gripper_controller:
       type: joint_trajectory_controller/JointTrajectoryController
 
-# Fewer messages: every listener costs time on the CPU core that runs the physics.
+# Fewer messages: every listener costs time on the CPU core that runs the physics. The lessons are
+# recorded at 50 Hz, so more is not needed.
 joint_state_broadcaster:
   ros__parameters:
-    update_rate: 100
+    update_rate: 50
     publish_dynamic_joint_states: false
 
 arm_controller:

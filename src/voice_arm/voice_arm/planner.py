@@ -21,6 +21,7 @@ import yaml
 from .errors import MotionError
 from .kinematics import ARM_JOINTS, ArmKinematics, load_urdf
 from .objects import TABLE_TOP
+from .path_check import dense_path
 
 HOME = np.array([-0.491, -0.334, 0.840, 0.0, 2.635, -2.062])
 NAMED_POSES = {'home': HOME, 'upright': np.zeros(6)}
@@ -52,7 +53,7 @@ class Planner:
         self.model = self.moveit.get_robot_model()
         self.down = self.kinematics.tcp(HOME)[1]      # tool orientation: gripper straight down
         self.speed = 0.5
-        self.boxes = set()
+        self.boxes = {}             # name -> (position, quaternion, size)
 
     # --- joint targets -------------------------------------------------------------------------
 
@@ -107,10 +108,28 @@ class Planner:
     def plan_joints(self, start, goal):
         """A motion to joint angles: PTP if the way is free, otherwise around the obstacle."""
         self.check_goal(goal)
-        plan = self._plan('pilz', 'PTP', start, goal) or self._plan('ompl', 'RRTConnect', start, goal)
-        if plan is None:
-            raise MotionError('Something is in the way and I found no path around it.')
-        return plan
+        plan = self._plan('pilz', 'PTP', start, goal)
+        if plan is not None and self._is_free(plan):
+            return plan
+        # A detour likes to brush past the obstacle, so it is planned around bigger boxes. If the arm
+        # already stands close to one, that is impossible and the true size has to do.
+        for margin in (0.015, 0.0):
+            self._grow_boxes(margin)
+            try:
+                plan = self._plan('ompl', 'RRTConnect', start, goal)
+            finally:
+                self._grow_boxes(0.0)
+            if plan is not None and self._is_free(plan):
+                return plan
+        raise MotionError('Something is in the way and I found no path around it.')
+
+    def _is_free(self, plan):
+        """Check again in small steps: the planners look only at poses that can lie far apart."""
+        return self.first_collision(dense_path(np.array([p.positions for p in plan.points]))) is None
+
+    def _grow_boxes(self, margin):
+        for name, (position, quaternion, size) in list(self.boxes.items()):
+            self._apply_box(name, position, quaternion, [s + 2 * margin for s in size])
 
     def plan_line(self, start, position, rotation=None):
         """A straight line of the tool to a new position, keeping its orientation by default."""
@@ -123,7 +142,7 @@ class Planner:
         # A quick straight line can ask too much of one joint, so try again more slowly.
         for slower in (1.0, 0.5, 0.25):
             plan = self._plan('pilz', 'LIN', start, goal, self.speed * slower)
-            if plan is not None:
+            if plan is not None and self._is_free(plan):
                 return plan
         raise MotionError('I cannot go there in a straight line.')
 
@@ -142,6 +161,10 @@ class Planner:
     def set_box(self, name, position, quaternion, size):
         """Add or move a box. It is 2 mm smaller on each side, so that resting on the table or
         being held doesn't count as a collision."""
+        self._apply_box(name, position, quaternion, size)
+        self.boxes[name] = (position, quaternion, size)
+
+    def _apply_box(self, name, position, quaternion, size):
         box = CollisionObject(id=name, operation=CollisionObject.ADD)
         box.header.frame_id = 'world'
         box.primitives = [SolidPrimitive(type=SolidPrimitive.BOX, dimensions=[s - 0.004 for s in size])]
@@ -153,13 +176,12 @@ class Planner:
         with self.scene.read_write() as scene:
             scene.apply_collision_object(box)
             scene.current_state.update()
-        self.boxes.add(name)
 
     def remove_box(self, name):
         if name in self.boxes:
             with self.scene.read_write() as scene:
                 scene.apply_collision_object(CollisionObject(id=name, operation=CollisionObject.REMOVE))
-            self.boxes.discard(name)
+            del self.boxes[name]
 
     def allow_touch(self, name, allowed):
         """Let the fingers touch one object, for gripping it."""
@@ -170,11 +192,11 @@ class Planner:
     def attach(self, name):
         """From now on the box moves with the gripper and is checked against everything else."""
         self._attached(name, CollisionObject.ADD)
-        self.boxes.discard(name)
+        self.boxes.pop(name, None)
 
     def detach(self, name):
+        """Afterwards the box must be put back with set_box (Table.update does that)."""
         self._attached(name, CollisionObject.REMOVE)
-        self.boxes.add(name)
 
     def _attached(self, name, operation):
         message = AttachedCollisionObject(link_name='gripper_base', touch_links=[*FINGERS, 'gripper_base'])

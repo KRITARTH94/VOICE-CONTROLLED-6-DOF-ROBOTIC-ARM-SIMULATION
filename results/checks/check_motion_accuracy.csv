@@ -1,0 +1,4 @@
+check,result,measured
+random targets,PASS,"29 of 30 within 5 mm, largest error 0.51 mm"
+straight moves,PASS,"largest distance from the line 0.36 mm (limit 2), largest end error 0.12 mm"
+target inside the table,PASS,"refused with ""That is too low, I would hit the table."""

@@ -95,6 +95,6 @@ def generate_launch_description():
                                            on_exit=[spawn_controllers, *spawn_cubes])),
         RegisterEventHandler(OnProcessExit(target_action=spawn_controllers, on_exit=[pin_gazebo()])),
         Node(package='rviz2', executable='rviz2', parameters=[sim_time],
-             arguments=['-d', os.path.join(description, 'rviz', 'view.rviz')],
+             arguments=['-d', os.path.join(description, 'rviz', 'teach.rviz')],
              additional_env=DRAWING, condition=IfCondition(LaunchConfiguration('rviz'))),
     ])

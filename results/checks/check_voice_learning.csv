@@ -1,0 +1,7 @@
+check,result,measured
+teach and repeat by typed sentences,PASS,"0.29 mm from the taught end; ['Show me wave. Say save it when you are done.', 'Moved.', 'Moved.', 'I learned wave.', 'That was wave.']"
+"""do wave at the red cube""",PASS,"0.08 mm; ""That was wave."""
+"""practise wave"" keeps the wave",PASS,"""I got better at wave. The cost fell from 0.1 to 0.1."" after 3.0 s, still 17 cm wide (taught 20)"
+teach with the drag handle,PASS,"dragged to 0.01 mm, repeated to 0.34 mm"
+"stop during a skill, 5 times",PASS,"at rest after 0.18 to 0.18 s, then moved 0.0000 rad "
+ready again after stop,PASS,"""I am at home."""

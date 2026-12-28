@@ -40,6 +40,7 @@ def close_voice():
 
 
 atexit.register(close_voice)        # also after a crash: two voice nodes would both answer
+p.at_end.append(close_voice)
 while out.get_subscription_count() == 0 or p.count_publishers('/voice/reply') == 0:
     time.sleep(0.1)
 time.sleep(0.5)

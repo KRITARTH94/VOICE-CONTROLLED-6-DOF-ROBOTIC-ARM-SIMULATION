@@ -13,17 +13,17 @@ from .errors import MotionError, Stopped
 from .kinematics import ARM_JOINTS
 
 FINGER_JOINTS = ['left_finger_joint', 'right_finger_joint']
+ANSWER_TIME = 30        # seconds; the virtual machine itself sometimes freezes for about 10
 
 
 class Driver:
-    def __init__(self, node, callback_group):
-        self.node = node
+    def __init__(self, node, callback_group, listener):
+        self.clock = listener.get_clock()          # simulation time
         self.positions, self.velocities = {}, {}
         self.stop_requested = threading.Event()
         self.lock = threading.Lock()
         self.active = None              # the goal that is running now
-        node.create_subscription(JointState, '/joint_states', self._on_joints, 10,
-                                 callback_group=callback_group)
+        listener.create_subscription(JointState, '/joint_states', self._on_joints, 10)
         self.arm = ActionClient(node, FollowJointTrajectory, '/arm_controller/follow_joint_trajectory',
                                 callback_group=callback_group)
         self.gripper = ActionClient(node, FollowJointTrajectory,
@@ -68,9 +68,8 @@ class Driver:
 
     def pause(self, seconds):
         """Wait in simulation time, unless stopped."""
-        clock = self.node.get_clock()
-        end = clock.now() + Duration(seconds=seconds)
-        while clock.now() < end:
+        end = self.clock.now() + Duration(seconds=seconds)
+        while self.clock.now() < end:
             self.check_stop()
             time.sleep(0.005)
 
@@ -82,7 +81,12 @@ class Driver:
         self.check_stop()
         trajectory.header.stamp.sec = trajectory.header.stamp.nanosec = 0     # 0 means start now
         future = client.send_goal_async(FollowJointTrajectory.Goal(trajectory=trajectory))
-        handle = self._wait(future, 10)
+        try:
+            handle = self._wait(future, ANSWER_TIME)
+        except MotionError:
+            # We report a failure now, so a goal that arrives late must not move the arm any more.
+            future.add_done_callback(lambda late: late.result().accepted and late.result().cancel_goal_async())
+            raise
         if not handle.accepted:
             raise MotionError('The controller refused the motion.')
         with self.lock:
@@ -91,9 +95,14 @@ class Driver:
             handle.cancel_goal_async()
         last = trajectory.points[-1].time_from_start
         # Generous limit in real time, because the simulation can run slower than real time.
-        result = self._wait(handle.get_result_async(), 10 * (last.sec + 1) + 30)
-        with self.lock:
-            self.active = None
+        try:
+            result = self._wait(handle.get_result_async(), 10 * (last.sec + 1) + 30)
+        except MotionError:
+            handle.cancel_goal_async()
+            raise
+        finally:
+            with self.lock:
+                self.active = None
         self.check_stop()
         if result.result.error_code != 0:
             raise MotionError('The motion did not finish properly.')

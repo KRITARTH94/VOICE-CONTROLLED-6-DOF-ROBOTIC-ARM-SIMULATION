@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 
+from report import report
 from voice_arm.commands import parse, Unclear
 from voice_arm.speech import Recognizer
 
@@ -90,7 +91,13 @@ def main():
         for r in rows:
             if r[5] != 'right':
                 print(' | '.join(r[i][-10:] if i == 0 else r[i] for i in (0, 1, 3, 4, 5)))
+    # The US model is the one in use; the Indian one is only reported for comparison.
+    indian, us = (r for r in summary if r[1] == 'all')
+    return report([(f'recorded speech, {name} model', passed, f'{r[2]} of {r[3]} commands understood ({r[4]}%), '
+                    f'{r[5]} wrong actions, {r[6]} of {r[7]} nonsense sentences moved the arm')
+                   for name, r, passed in (('US', us, us[4] >= 90 and us[6] == 0),
+                                           ('Indian (not used)', indian, None))])
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

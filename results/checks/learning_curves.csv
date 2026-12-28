@@ -1,0 +1,2 @@
+check,result,measured
+"learning curves, 5 seeds",PASS,"cost 38.513 before, 0.621 to 0.865 after; clearance -35 mm before, 58 to 69 mm after; end point moved 0.000000 rad"
