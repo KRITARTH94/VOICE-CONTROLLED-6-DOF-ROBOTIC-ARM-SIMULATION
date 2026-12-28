@@ -39,7 +39,7 @@ for i, joint in enumerate(ARM):
     p.move_arm(HOME, 1.2)
 
 # 3. gripper
-for name, opening in (('close', 0.0), ('open', 0.04)):
+for name, opening in (('close', 0.001), ('open', 0.038)):
     p.move_gripper(opening)
     p.sleep(0.4)
     error = np.abs(p.q(FINGERS) - opening).max()

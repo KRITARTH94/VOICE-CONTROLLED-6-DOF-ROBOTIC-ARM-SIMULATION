@@ -4,6 +4,8 @@
 <sdf version="1.10">
   <world name="lab">
     <physics name="one_ms" type="ignored">
+      <!-- With the default solver a gripped cube crept 10 mm along the fingers; with PGS 0.1 mm. -->
+      <dart><solver><solver_type>pgs</solver_type></solver></dart>
       <max_step_size>0.001</max_step_size>
       <!-- 0 = as fast as possible. Our RosLink plugin below holds it to real time instead. -->
       <real_time_factor>0</real_time_factor>

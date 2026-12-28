@@ -30,13 +30,25 @@ the venv Python 3.14 imports `rclpy`, `moveit`, `vosk` and `sounddevice` togethe
   With the Gazebo window about 0.78; with the window and RViz about 0.4 (no 3D acceleration in this VM).
 - A camera picture shows the arm standing correctly on its plate.
 
+## Phase 4: Motion (PASSED)
+
+`motion_node` is the only program that moves the arm. Others send it `ArmCommand` requests.
+
+- Random targets: 30 of 30 within 5 mm, largest error 0.24 mm.
+- Straight moves: at most 0.35 mm from the line (limit 2 mm).
+- A target inside the table is refused: "That is too low, I would hit the table."
+- Pick and place: 5 of 5, largest error 0.28 mm (limit 10 mm).
+- Stop: at rest after 0.18 s (limit 0.5 s).
+
 ## Differences from PROMPT.md
 - The Lyrical install page address in PROMPT.md returned 404 on 2026-12-28. It was not needed,
   because the apt sources were already set up.
 - `~/.bashrc` already sources ROS (line 118). Left alone.
 - **Speed.** At first the simulation ran at only 0.15 of real time. Waking a thread on another CPU core
   takes about 0.3 ms in this VM and Gazebo does that several times per 1 ms step. Fixes:
-  the server gets one core for itself (`voice_arm/cpu.py`), our plugin sends the clock at 200 Hz and
+  the server gets one core for itself (`voice_arm/cpu.py`), our plugin sends the clock at 100 Hz and
   does the pacing (`ros_link.cpp`), and the window gets 30 updates a second (`scene_throttle.cpp`).
 - The ROS-Gazebo bridge drops object names, so `ros_link.cpp` also publishes the cube positions.
 - The fingers start at 0.035 m, not 0.04. Exactly on the limit they stayed stuck.
+- Gazebo's default contact solver let a gripped cube creep about 10 mm. The PGS solver holds it within 0.1 mm.
+- A finger commanded exactly to 0 or 0.04 m can stay stuck, so the gripper uses 0.001 to 0.038 m.

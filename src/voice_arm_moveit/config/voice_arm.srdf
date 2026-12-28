@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<robot name="voice_arm">
+  <group name="arm"><chain base_link="Base" tip_link="tcp"/></group>
+  <group name="gripper"><joint name="left_finger_joint"/><joint name="right_finger_joint"/></group>
+  <end_effector name="hand" parent_link="tool_flange" group="gripper"/>
+
+  <!-- Only parts that sit next to each other are excluded, because they always touch.
+       The Base stays checked against link3 and everything after it: it is also the table. -->
+  <disable_collisions link1="Base" link2="link1" reason="Adjacent"/>
+  <disable_collisions link1="Base" link2="link2" reason="Adjacent"/>
+  <disable_collisions link1="link1" link2="link2" reason="Adjacent"/>
+  <disable_collisions link1="link2" link2="link3" reason="Adjacent"/>
+  <disable_collisions link1="link2" link2="link4" reason="Adjacent"/>
+  <disable_collisions link1="link3" link2="link4" reason="Adjacent"/>
+  <disable_collisions link1="link3" link2="link5" reason="Adjacent"/>
+  <disable_collisions link1="link4" link2="link5" reason="Adjacent"/>
+  <disable_collisions link1="link5" link2="link6" reason="Adjacent"/>
+  <disable_collisions link1="link5" link2="link7" reason="Adjacent"/>
+  <disable_collisions link1="link6" link2="link7" reason="Adjacent"/>
+  <disable_collisions link1="link7" link2="link8" reason="Adjacent"/>
+  <disable_collisions link1="link8" link2="tool_flange" reason="Adjacent"/>
+  <disable_collisions link1="link8" link2="gripper_base" reason="Adjacent"/>
+  <disable_collisions link1="tool_flange" link2="gripper_base" reason="Adjacent"/>
+  <disable_collisions link1="gripper_base" link2="left_finger" reason="Adjacent"/>
+  <disable_collisions link1="gripper_base" link2="right_finger" reason="Adjacent"/>
+  <disable_collisions link1="left_finger" link2="right_finger" reason="Adjacent"/>
+</robot>

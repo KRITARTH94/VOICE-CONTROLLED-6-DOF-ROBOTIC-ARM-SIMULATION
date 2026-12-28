@@ -3,11 +3,11 @@
 //
 // Why not the standard ros_gz_bridge?
 //  - It repeats the clock at every 1 ms step. In this VM the messages between processes alone slowed
-//    the simulation below real time. Here the clock is sent 200 times a second, from inside Gazebo.
+//    the simulation below real time. Here the clock is sent 100 times a second, from inside Gazebo.
 //  - It drops the object names from Gazebo's pose message.
 //
 // Why not Gazebo's own speed control? It sleeps after every 1 ms step, and in this VM each sleep lasts
-// about 0.3 ms too long. Here we sleep once every 5 ms until a fixed schedule, so a late wake-up is
+// about 0.3 ms too long. Here we sleep once every 10 ms until a fixed schedule, so a late wake-up is
 // made up in the next steps.
 #include <chrono>
 #include <map>
@@ -29,8 +29,8 @@
 
 namespace voice_arm_sim
 {
-constexpr int CLOCK_PERIOD_MS = 5;    // 200 Hz, the same as the controllers
-constexpr int POSE_PERIOD_MS = 20;    // 50 Hz
+constexpr int CLOCK_PERIOD_MS = 10;   // 100 Hz
+constexpr int POSE_PERIOD_MS = 50;    // 20 Hz
 
 // PreUpdate runs in Gazebo's main thread. PostUpdate would add a thread that wakes at every step.
 class RosLink : public gz::sim::System,

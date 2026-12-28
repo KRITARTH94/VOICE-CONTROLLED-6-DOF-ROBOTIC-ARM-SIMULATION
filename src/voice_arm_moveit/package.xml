@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>voice_arm_moveit</name>
+  <version>1.0.0</version>
+  <description>MoveIt settings for the arm: planning group, limits and planners.</description>
+  <maintainer email="user@example.com">voice_arm</maintainer>
+  <license>BSD-3-Clause</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>moveit_py</exec_depend>
+  <exec_depend>moveit_kinematics</exec_depend>
+  <exec_depend>moveit_planners_ompl</exec_depend>
+  <exec_depend>pilz_industrial_motion_planner</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

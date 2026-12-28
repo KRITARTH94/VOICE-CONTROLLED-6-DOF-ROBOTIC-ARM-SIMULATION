@@ -1,3 +1,5 @@
+from glob import glob
+
 from setuptools import find_packages, setup
 
 setup(
@@ -7,6 +9,7 @@ setup(
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/voice_arm']),
         ('share/voice_arm', ['package.xml']),
+        ('share/voice_arm/launch', glob('launch/*.launch.py')),
     ],
     install_requires=['setuptools'],
     maintainer='voice_arm',
@@ -14,5 +17,6 @@ setup(
     description='Motion, voice control and motion learning for the 6-DOF arm.',
     license='BSD-3-Clause',
     entry_points={'console_scripts': [
+        'motion_node = voice_arm.motion_node:main',
     ]},
 )

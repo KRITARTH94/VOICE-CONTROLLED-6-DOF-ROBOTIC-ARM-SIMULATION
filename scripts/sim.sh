@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs a launch file in the background, one at a time.
-#   scripts/sim.sh start [package file] [args]   default: voice_arm_sim sim.launch.py gui:=false
+#   scripts/sim.sh start [package file] [args]   default: voice_arm arm.launch.py gui:=false
 #   scripts/sim.sh stop
 cd "$(dirname "$0")/.."
 pid_file=logs/sim.pid
@@ -25,7 +25,7 @@ case "$1" in
       echo "A Gazebo server that this script did not start is running (pid $(pgrep -x gz-sim-main | xargs)). Close it first." >&2
       exit 1
     fi
-    [ $# -gt 0 ] || set -- voice_arm_sim sim.launch.py gui:=false
+    [ $# -gt 0 ] || set -- voice_arm arm.launch.py gui:=false
     source env.sh
     setsid ros2 launch "$@" > logs/sim.log 2>&1 &
     echo $! > "$pid_file"

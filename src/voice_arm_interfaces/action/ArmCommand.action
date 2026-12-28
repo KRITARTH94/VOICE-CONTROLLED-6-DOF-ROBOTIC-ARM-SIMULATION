@@ -1,0 +1,10 @@
+# One request to the motion node. See voice_arm/motion_node.py for the list of commands.
+string command                                # for example "move_by", "pick", "run_trajectory"
+string target                                 # a pose, joint, object or place name
+float64[] values                              # an offset, angle or position
+trajectory_msgs/JointTrajectory trajectory    # only for "run_trajectory" and "check_trajectory"
+---
+bool success
+string message                                # what happened, or why nothing moved
+---
+string state
