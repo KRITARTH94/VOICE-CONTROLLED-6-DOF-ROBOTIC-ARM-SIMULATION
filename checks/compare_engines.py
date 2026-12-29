@@ -37,23 +37,13 @@ def try_engine(job):
 
 
 def listen_to_all(engines, folder, sentences):
-    """What each engine hears. The time doesn't count here, so several work side by side."""
-    jobs = [(name, {'threads': 2}, folder, sentences[part::2]) for name in engines for part in (0, 1)]
-    jobs.sort(key=lambda job: 'small' not in job[0])            # the slow ones first
-    with ProcessPoolExecutor(4) as pool:
-        rows = [row for result in pool.map(try_engine, jobs) for row in result]
-    order = {r['id']: i for i, r in enumerate(sentences)}
-    return sorted(rows, key=lambda row: (engines.index(row[0]), order[row[2]]))
-
-
-def measure_time(engines, folder, sentences):
-    """Seconds for every fifth sentence, one engine at a time, as in the live mode."""
-    times = {}
+    """One engine at a time, as in the live mode. Side by side their threads block each other."""
+    rows = []
     for name in engines:
-        with ProcessPoolExecutor(1) as pool:
-            rows = pool.submit(try_engine, (name, {}, folder, sentences[::5])).result()
-        times[name] = sorted(row[7] for row in rows)
-    return times
+        with ProcessPoolExecutor(1) as pool:            # a new process, so that the memory is free again
+            rows += pool.submit(try_engine, (name, {}, folder, sentences)).result()
+        print(f'{name}: done', flush=True)
+    return rows
 
 
 def try_stop(folder, sentences):
@@ -89,22 +79,21 @@ def main():
     engines = []
     for name in ENGINES:
         try:
-            engines += [name] if name == 'vosk' or model_path(name) else []
+            engines += [name] if name.startswith('vosk') or model_path(name) else []
         except FileNotFoundError:
             print(f'{name}: not downloaded, left out')
-    rows = [row[:7] for row in listen_to_all(engines, folder, sentences)]
-    seconds = measure_time(engines, folder, sentences)
+    rows = listen_to_all(engines, folder, sentences)
     found, false = try_stop(folder, sentences)
     prefix = 'computer_voice' if computer else 'my_voice'
     save_rows(f'{prefix}_engines_all.csv', ['engine', 'language', 'id', 'said', 'heard', 'outcome',
-                                            'understood'], rows)
+                                            'understood', 'seconds'], rows)
     results, table = [], []
     for name in engines:
         mine = [r for r in rows if r[0] == name]
         right = {g: sum(r[5] == 'right' for r in mine if g in (r[1], 'all'))
                  for g in ('english', 'hindi', 'mixed', 'all')}
         wrong = sum(r[5] == 'wrong action' for r in mine)
-        times = seconds[name]
+        times = sorted(r[7] for r in mine)
         percent = 100 * right['all'] / len(mine)
         table.append([name, *right.values(), len(mine), round(percent, 1), wrong, times[len(times) // 2], times[-1]])
         used = name == DEFAULT_ENGINE and not computer

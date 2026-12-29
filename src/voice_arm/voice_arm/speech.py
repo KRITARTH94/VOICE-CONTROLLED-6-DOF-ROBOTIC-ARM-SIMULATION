@@ -1,6 +1,6 @@
-"""Speech to text, offline. Four engines with the same interface, and a separate listener for "stop".
+"""Speech to text, offline. Several engines with the same interface, and a separate listener for "stop".
 
-    engine = make_engine('whisper-small-hinglish')
+    engine = make_engine('vosk')
     engine.transcribe(samples)          16-bit, 16 kHz, one channel -> text
 
 checks/compare_engines.py compares them. DEFAULT_ENGINE is the one that was best with my voice.
@@ -9,6 +9,7 @@ import json
 import multiprocessing
 import os
 import queue
+import re
 import wave
 
 import numpy as np
@@ -18,8 +19,9 @@ from .grammar import english_phrases, hindi_phrases, phrases, UNKNOWN
 RATE = 16000
 MODEL_DIR = os.path.join(os.environ.get('VOICE_ARM_DIR', '.'), 'models')
 VOSK_ENGLISH, VOSK_HINDI = 'vosk-model-small-en-us-0.15', 'vosk-model-small-hi-0.22'
-ENGINES = ['vosk', 'whisper-small-hinglish', 'whisper-small', 'whisper-tiny-hinglish']
-DEFAULT_ENGINE = 'whisper-small-hinglish'
+ENGINES = ['vosk', 'whisper-small-hinglish', 'whisper-small', 'whisper-tiny-hinglish',
+           'vosk-then-whisper-tiny']
+DEFAULT_ENGINE = 'vosk-then-whisper-tiny'
 THREADS = 4                 # for the Whisper models
 MIN_CONFIDENCE = 0.6        # Vosk: a word below this counts as not heard
 # Whisper expects words like the ones it has just read. This tells it what the talk is about.
@@ -36,6 +38,9 @@ def model_path(name):
     if not os.path.isdir(path):
         raise FileNotFoundError(f'{path} is missing. Run scripts/download_models.sh first.')
     return path
+
+
+THEN = re.compile(' (?:then|और उसके बाद|उसके बाद|और फिर|फिर) ')      # between two steps
 
 
 # --- the engines ---------------------------------------------------------------------------------
@@ -60,7 +65,7 @@ class VoskModel:
     def is_whole(self, words):
         """True if every step is a complete sentence from the list. Vosk also glues pieces of different
         sentences together, especially when somebody talks about something else."""
-        steps = ' '.join(w for w in words if w != 'please').split(' then ')
+        steps = THEN.split(' '.join(w for w in words if w != 'please'))
         return all(step in self.whole for step in steps)
 
 
@@ -75,10 +80,10 @@ class VoskPair:
             known = sum(w['conf'] * (w['end'] - w['start']) for w in words if w['word'] != UNKNOWN)
             return known / max(1e-3, sum(w['end'] - w['start'] for w in words))
         english, hindi = (m.words(samples) for m in self.models)
-        best = max((english, hindi), key=sureness)
-        if best is english and not self.models[0].is_whole([w['word'] for w in best if w['word'] != UNKNOWN]):
-            return UNKNOWN
-        return ' '.join(w['word'] for w in best if w['word'] != UNKNOWN and w['conf'] >= MIN_CONFIDENCE)
+        model, words = max(zip(self.models, (english, hindi)), key=lambda pair: sureness(pair[1]))
+        text = [w['word'] if w['conf'] >= MIN_CONFIDENCE else UNKNOWN for w in words]
+        # Without its doubtful words, "I like the colour red" would leave "red".
+        return ' '.join(text) if model.is_whole(text) else UNKNOWN
 
 
 class Whisper:
@@ -94,9 +99,24 @@ class Whisper:
         return ' '.join(s.text.strip() for s in segments if s.no_speech_prob < 0.8).strip()
 
 
+class VoskThenWhisper:
+    """Vosk first: it is quick, but it only knows the commands on its list. If it hears none of them,
+    the smallest Whisper model listens to the same sound. That one also writes down other sentences."""
+
+    def __init__(self):
+        self.vosk = VoskPair()
+        self.whisper = make_engine('whisper-tiny-hinglish', threads=2)
+
+    def transcribe(self, samples):
+        text = self.vosk.transcribe(samples)
+        return self.whisper.transcribe(samples) if text in ('', UNKNOWN) else text
+
+
 def make_engine(name=DEFAULT_ENGINE, threads=THREADS):
     if name == 'vosk':
         return VoskPair()
+    if name == 'vosk-then-whisper-tiny':
+        return VoskThenWhisper()
     if name == 'whisper-tiny-hinglish':         # it was trained to write Hindi in Roman letters
         return Whisper(name, language='en', prompt='roman', threads=threads)
     return Whisper(name, threads=threads)

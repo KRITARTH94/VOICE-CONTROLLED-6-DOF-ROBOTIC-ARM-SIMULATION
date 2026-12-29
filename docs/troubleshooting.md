@@ -54,6 +54,7 @@ First look in `logs/`. The simulation writes to `logs/sim.log`, each check to it
 |---|---|
 | No microphone in VirtualBox, or only silence | Switch the VM off completely (not just restart it), then Settings > Audio > Enable Audio Input. That solved it here |
 | The Indian English Vosk model understood only 46% of the computer-made voices | The US model is used instead (96%) |
+| Whisper needs many seconds for a short sentence, or the VM freezes meanwhile | Run `source env.sh` first. It lets waiting threads sleep (`OMP_WAIT_POLICY=PASSIVE`) |
 | A model does not know "gripper" or "centimetre" | Fixed: "hand" and "claw" work too, and both spellings of centimetre are listened for |
 | "bow" was heard as "home", "stir" as "faster" | Fixed: these are not used as skill names. Keep this in mind when you add one |
 | The arm heard its own voice | Fixed: while it speaks, only "stop" is listened to, and it never says that word itself |

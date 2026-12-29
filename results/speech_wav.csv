@@ -286,11 +286,11 @@ vosk-model-small-en-us-0.15,en-gb,command,go home then open the hand,[unk] (go h
 vosk-model-small-en-us-0.15,en-gb,command,move up ten centimeters then move left,move up ten centimeters then move left,right
 vosk-model-small-en-us-0.15,en-gb,nonsense,what is the weather today,[unk] (what do wave to me),right
 vosk-model-small-en-us-0.15,en-gb,nonsense,the quick brown fox jumps over the lazy dog,[unk] (quick right forty [unk] so [unk] the [unk] on),right
-vosk-model-small-en-us-0.15,en-gb,nonsense,my name is robert,[unk] (move ninety [unk] it),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,my name is robert,[unk] (move ninety drop it),right
 vosk-model-small-en-us-0.15,en-gb,nonsense,can you make me some coffee,[unk] (can you make leave it),right
 vosk-model-small-en-us-0.15,en-gb,nonsense,bananas are yellow,[unk] ([unk] the yellow),right
-vosk-model-small-en-us-0.15,en-gb,nonsense,where did you put my keys,[unk] ([unk] the do [unk] ninety),right
-vosk-model-small-en-us-0.15,en-gb,nonsense,i would like a train ticket to london,[unk] (i will block train take it [unk]),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,where did you put my keys,[unk] ([unk] the do [unk] [unk]),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,i would like a train ticket to london,[unk] (i will block train take it [unk] [unk]),right
 vosk-model-small-en-us-0.15,en-gb,nonsense,who won the football game,[unk] (the one left forty wall),right
 vosk-model-small-en-us-0.15,en-gb,nonsense,happy birthday to you,[unk] ([unk] move [unk] [unk]),right
 vosk-model-small-en-us-0.15,en-gb,nonsense,the meeting starts at noon tomorrow,[unk] (let me thing start bolo),right
@@ -298,7 +298,7 @@ vosk-model-small-en-us-0.15,en-gb,nonsense,please call my mother,[unk] (please [
 vosk-model-small-en-us-0.15,en-gb,nonsense,seven green bottles,[unk] (seven green box on),right
 vosk-model-small-en-us-0.15,en-gb,nonsense,it is raining outside,[unk] (it right side),right
 vosk-model-small-en-us-0.15,en-gb,nonsense,she sells sea shells,[unk] (keep eight cm),right
-vosk-model-small-en-us-0.15,en-gb,nonsense,tell me a story,[unk] (tell me store it),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,tell me a story,[unk] (tell me [unk] store it),right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,go home,go home,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,stand up,stand up,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,faster,faster,right

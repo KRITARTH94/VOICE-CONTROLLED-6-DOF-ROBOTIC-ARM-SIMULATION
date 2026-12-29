@@ -51,10 +51,10 @@ jobs=()
 for name in vosk-model-small-en-in-0.4 vosk-model-small-en-us-0.15 vosk-model-small-hi-0.22; do
   fetch $name & jobs+=($!)
 done
-fetch_hub whisper-small-hinglish jatinbishla/whisper-small-hinglish-lora ct2-int8 & jobs+=($!)
+convert_tiny & jobs+=($!)
 if [ "${1:-}" = all ]; then
   fetch_hub whisper-small Systran/faster-whisper-small & jobs+=($!)
-  convert_tiny & jobs+=($!)
+  fetch_hub whisper-small-hinglish jatinbishla/whisper-small-hinglish-lora ct2-int8 & jobs+=($!)
 fi
 status=0
 for job in "${jobs[@]}"; do wait "$job" || status=1; done

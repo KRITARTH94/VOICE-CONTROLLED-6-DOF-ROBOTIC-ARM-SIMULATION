@@ -41,6 +41,7 @@ if [ "$1" != sim ]; then                    # independent of each other, so all 
   run check_understanding python checks/check_understanding.py & jobs+=($!)
   run learning_curves python checks/learning_curves.py & jobs+=($!)
   for job in "${jobs[@]}"; do wait "$job" || failed=1; done
+  run check_unrelated_speech python checks/check_unrelated_speech.py || failed=1
   run check_stop_words python checks/check_stop_words.py || failed=1      # by itself: it uses six cores
 fi
 

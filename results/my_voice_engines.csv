@@ -1,0 +1,6 @@
+engine,english,hindi,mixed,right,of,percent,wrong_actions,seconds_median,seconds_longest
+vosk,12,12,7,31,45,68.9,0,0.16,0.99
+whisper-small-hinglish,8,14,9,31,45,68.9,0,3.19,6.35
+whisper-small,0,9,4,13,45,28.9,3,4.2,8.55
+whisper-tiny-hinglish,13,12,12,37,45,82.2,0,0.74,1.23
+vosk-then-whisper-tiny,15,15,14,44,45,97.8,0,0.3,2.77

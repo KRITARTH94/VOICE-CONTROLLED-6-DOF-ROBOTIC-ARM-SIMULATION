@@ -86,8 +86,10 @@ The way of one spoken sentence:
 1. **When does somebody talk?** (`endpoint.py`) A tiny ready-made neural network (Silero) says for every 32 ms
    of sound how likely it is speech. A sentence begins when that is high and ends after 0.6 s of silence.
    So no key has to be pressed.
-2. **Sound to text** (`speech.py`). Whisper, a large ready-made neural network, writes down what was said, offline.
-   It runs in a process of its own with low priority, so that the simulation gets the processor first.
+2. **Sound to text** (`speech.py`). Two ready-made recognisers work offline. Vosk is quick, but knows only the
+   commands on its list. If it hears no complete command, a small Whisper network listens to the same sound and
+   writes down whatever was said. With my voice they got 31 and 37 of 45 sentences right alone, and 44 together.
+   This runs in a process of its own with low priority, so that the simulation gets the processor first.
 3. **Text to command** (`understand.py`). This part is trained in this project:
    - Hindi script is turned into Roman letters first (`words.py`), so लाल and "laal" become the same word.
    - Longer sentences are cut at words like "then" and "phir", and the steps are done in order.
@@ -159,8 +161,8 @@ one. Older versions stay in the file.
 
 - The arm is simulated. Object positions come from Gazebo; a real arm would need a camera.
 - The joint limits and motor strengths are chosen values, not data of real motors.
-- The live microphone was not tested, because it did not work in the VM. Speech recognition was measured
-  with computer-generated voices only, and real voices may do better or worse.
+- Speech recognition was measured with one person's voice and with computer voices. Other people may get
+  better or worse results.
 - Learned movements contain joint angles only, not the gripper.
 - "Faster" and "slower" do not change learned movements. They run at the speed at which they were taught,
   or slower if a joint would otherwise be too fast.

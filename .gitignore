@@ -19,3 +19,6 @@ recordings/
 /PROMPT.md
 /*.zip
 export.log
+
+# what the engines heard in my recordings, also people in the background
+results/my_voice_engines_all.csv

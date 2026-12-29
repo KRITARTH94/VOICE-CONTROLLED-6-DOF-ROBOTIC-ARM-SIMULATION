@@ -118,20 +118,38 @@ Done and checked:
 - **Stop words while listening.** At rest 0.4 s after "stop" and 0.7 s after "ruko" (computer voices).
 - Simulation speed while listening: 0.96 of real time without the window.
 
+- **Speech recognition with my own voice.** 45 recorded sentences, 15 of each kind (`checks/compare_engines.py`):
+
+| Engine | English | Hindi | Mixed | All 45 | Wrong actions | Typical / longest time |
+|---|---|---|---|---|---|---|
+| **Vosk, then Whisper tiny (in use)** | 15 | 15 | 14 | **44 (98%)** | 0 | 0.30 / 2.77 s |
+| Whisper tiny Hinglish | 13 | 12 | 12 | 37 (82%) | 0 | 0.74 / 1.23 s |
+| Vosk, Hindi and English models | 12 | 12 | 7 | 31 (69%) | 0 | 0.16 / 0.99 s |
+| Whisper small Hinglish | 8 | 14 | 9 | 31 (69%) | 0 | 3.19 / 6.35 s |
+| Whisper small multilingual | 0 | 9 | 4 | 13 (29%) | 3 | 4.20 / 8.55 s |
+
+  None of the four engines alone reached the 85% target. Vosk and Whisper tiny mostly fail at different sentences,
+  so the live mode asks Vosk first and Whisper tiny only if Vosk hears no complete command. This combination
+  was chosen with the same 45 recordings, so 98% is probably a bit too good. The live test uses new sentences.
+- Before the rule "only complete phrases" also held for Hindi, Vosk alone got 38 of 45. But then it made commands
+  out of pieces of other talk ("I like the colour red" in Hindi became "red"): 6 of 85 unrelated sentences spoken by
+  computer voices started an action. With the rule it is 1 of 85 ("light jala do" is heard as "right jao").
+- **Whole chain with my recordings:** 6 of 6 commands understood, first movement 1.2 s after the end of the speech on
+  average, 1.8 s at most (limit 3 s). Simulation at 1.00 of real time, without the window.
+
 Not good enough or not tested yet:
-- **Speech recognition with a real voice: not tested.** The 45 test sentences have to be recorded first
-  (`python checks/record_sentences.py`). Until then no speech engine has been chosen by measurement.
-- With computer voices the live mode understood 0 of 6 commands. Whisper can't make sense of espeak-ng, so this
-  says little about a real voice, but the time from speech to movement couldn't be measured either.
 - The stop listener hears 5 of 10 computer-made stop words by itself: all English ones and "स्टॉप", but not espeak's
-  "रुको". It gives 0 false alarms in 153 other sentences.
+  "रुको". With my voice it heard 2 of 2. In two of three runs it gave no false
+  alarm in 153 other sentences, in one run it gave 2. A false alarm only stops the arm.
 - The live test in the Gazebo window (`./run_demo.sh --live-test`) has not been done.
 
 - Vosk, one of the four speech engines, understands 120 of 135 English computer-made commands (88.9%). That is
   below the target of 90% (it was 96% with the old, smaller list of commands). No wrong actions, and 0 of 45
-  nonsense recordings move the arm. It is not the engine in use at the moment.
+  nonsense recordings move the arm. The live mode asks Whisper tiny about the rest.
 
 Problems found on the way:
+- Whisper sometimes needed 20 s for one sentence or got stuck. Its waiting threads kept their cores busy, which a
+  virtual machine handles badly. `env.sh` now makes them sleep (`OMP_WAIT_POLICY=PASSIVE`).
 - The stop listener first knew only stop words, and took 49 of 153 other sentences for one. Now it knows all
   commands, so it can tell them apart.
 - The arm knocked over a wall while carrying a cube. The planned path was free, but by only 2 to 4 mm, and the

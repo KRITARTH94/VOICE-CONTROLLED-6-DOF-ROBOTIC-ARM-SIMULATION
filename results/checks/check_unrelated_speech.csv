@@ -1,0 +1,3 @@
+check,result,measured
+"unrelated test sentences, spoken",PASS,1 of 40 started an action
+all unrelated speech,PASS,1 of 85 started an action light jala do -> move_by 0.0 -0.05 0.0

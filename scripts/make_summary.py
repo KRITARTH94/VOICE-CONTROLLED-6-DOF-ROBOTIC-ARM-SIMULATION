@@ -9,6 +9,7 @@ ORDER = [('2 Robot model, 5 Parser, 6 Learning code', 'tests'), ('3 Simulation',
          ('5 Voice', 'check_speech'), ('5 Voice', 'check_voice_robot'), ('5 Voice', 'live_microphone'),
          ('8 Hindi and English', 'check_understanding'), ('8 Hindi and English', 'check_stop_words'),
          ('8 Hindi and English', 'check_live_voice'), ('8 Hindi and English', 'compare_engines'),
+         ('8 Hindi and English', 'check_unrelated_speech'),
          ('8 New actions', 'check_new_actions_shapes'), ('8 New actions', 'check_new_actions_walls'),
          ('6 Learning', 'check_learning'), ('6 Learning', 'check_obstacle'), ('6 Learning', 'learning_curves'),
          ('6 Learning', 'check_voice_learning'), ('7 Demo', 'demo')]

@@ -9,7 +9,7 @@ A simulated robot arm (my own SolidWorks design) that follows spoken or typed co
 - It learns a movement from one demonstration, repeats it, and ends it somewhere else on request.
 - It practises a movement by trial and error until it finds its own way around an obstacle.
 
-Built with ROS 2 Lyrical, Gazebo Jetty, MoveIt 2 and Vosk (offline speech recognition), on Ubuntu 26.04.
+Built with ROS 2 Lyrical, Gazebo Jetty, MoveIt 2, Vosk and Whisper (offline speech recognition), on Ubuntu 26.04.
 Everything runs in simulation. There is no real arm yet.
 
 ## Status
@@ -20,13 +20,14 @@ Everything runs in simulation. There is no real arm yet.
 | 2 Corrected robot model | Yes | Tool within 0.43 mm in four known poses (limit 1 mm) |
 | 3 Gazebo simulation | Yes | Holds still within 0.00001 rad; runs at 1.00 of real time without other programs |
 | 4 Motion and pick and place | Yes | 30 of 30 random targets, at most 0.32 mm off; 5 of 5 cubes placed, at most 1.59 mm off; at rest 0.18 s after "stop" |
-| 5 Voice control | **Partly** | Computer-made voices: 120 of 135 commands understood by Vosk (88.9%, target 90%), none of 45 nonsense sentences moved the arm. **Real voice: not tested** |
+| 5 Voice control | **Partly** | Computer-made voices: 120 of 135 commands understood by Vosk (88.9%, target 90%), none of 45 nonsense sentences moved the arm. For my real voice see phase 8 |
 | 6 Learning movements | Yes, **except dragging with a mouse** | Copies a movement within 0.0008 rad; 10 of 10 new end points, at most 0.16 mm off; the practised path leaves the box alone (0.000 mm), the taught path knocks it 259 mm away. The RViz drag handle was only tested with a simulated mouse message |
 | 7 Demo, results, documentation | Yes | Scripted demo: 3 of 3 runs, 27 of 27 steps each |
-| 8 Hindi and English, live listening | **In progress** | Typed test sentences: 146 of 150 right (97.3%), 0 wrong actions; 0 of 40 unrelated sentences start anything. **With a real voice: not tested yet** |
+| 8 Hindi and English, live listening | **In progress** | Typed test sentences: 146 of 150 right (97.3%), 0 wrong actions; 0 of 40 unrelated sentences start anything. My voice, 45 recordings: 44 right (98%), 0 wrong actions; the arm starts 1.2 s after the end of the sentence, 1.8 s at most. **Live test: not done yet** |
 
 **Unfinished or not tested**
-- Speech recognition with a real voice, in Hindi and in English. The microphone works now; the recordings are next.
+- The live test: 20 new sentences spoken in front of the Gazebo window (`./run_demo.sh --live-test`).
+- Speech recognition has only been measured with one person's voice.
 - Dragging the handle in RViz with a real mouse.
 - Nobody has confirmed yet that the spoken replies can be heard and that the windows look right.
 - `scripts/install_system.sh` has run on one computer only, on which ROS was already installed.

@@ -1,5 +1,5 @@
 check,result,measured
-"spoken commands understood, computer voices",INFO,"0 of 6, not: Move up ten centimetres; पाँच सेंटीमीटर पीछे जाओ; Go home; बेस को लेफ्ट में तीस डिग्री घुमाओ; घर जाओ; लाल डिब्बा उठाओ"
-from the end of the speech to the first movement,FAIL,"0.0 s on average, longest 0.0 s, 0 moved"
-spoken stop,PASS,"at rest 0.4 s and 0.7 s after the word (""stop"", ""ruko"")"
-simulation speed while listening,PASS,0.96 of real time
+"spoken commands understood, my recordings",INFO,6 of 6
+from the end of the speech to the first movement,PASS,"1.2 s on average, longest 1.8 s, 6 moved"
+spoken stop,PASS,"at rest 0.0 s and 0.0 s after the word (""stop"", ""ruko"")"
+simulation speed while listening,PASS,1.00 of real time

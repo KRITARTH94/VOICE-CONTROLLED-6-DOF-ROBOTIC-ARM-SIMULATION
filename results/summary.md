@@ -28,7 +28,7 @@
 | 5 Voice | refuses "move down thirty eight centimetres" | PASS | says "That is too low, I would hit the table." |
 | 5 Voice | refuses "put it down on the left" | PASS | says "I am not holding anything." |
 | 5 Voice | refuses "turn the wrist down ninety degrees" | PASS | says "That is past the limit of joint 5." |
-| 5 Voice | pick up ... then put it down on the left | PASS | 0.50 mm from the place |
+| 5 Voice | pick up ... then put it down on the left | PASS | 0.49 mm from the place |
 | 5 Voice | stop during a motion | PASS | at rest after 0.22 s, moved 0.0004 rad in the next 2 s, replies ['Okay.'] |
 | 5 Voice | WAV file "move left ten centimeters" | PASS | error 0.01 mm |
 | 5 Voice | live microphone | NOT TESTED |  |
@@ -40,11 +40,19 @@
 | 8 Hindi and English | stop words heard | FAIL | 5 of 10, at most 0.5 s after the word |
 | 8 Hindi and English | false alarms, other commands | PASS | 0 of 43  |
 | 8 Hindi and English | false alarms, its own voice | PASS | 0 of 110  |
-| 8 Hindi and English | spoken commands understood, computer voices | INFO | 0 of 6, not: Move up ten centimetres; पाँच सेंटीमीटर पीछे जाओ; Go home; बेस को लेफ्ट में तीस डिग्री घुमाओ; घर जाओ; लाल डिब्बा उठाओ |
-| 8 Hindi and English | from the end of the speech to the first movement | FAIL | 0.0 s on average, longest 0.0 s, 0 moved |
-| 8 Hindi and English | spoken stop | PASS | at rest 0.4 s and 0.7 s after the word ("stop", "ruko") |
-| 8 Hindi and English | simulation speed while listening | PASS | 0.96 of real time |
-| 8 Hindi and English | compare engines | NOT TESTED |  |
+| 8 Hindi and English | spoken commands understood, my recordings | INFO | 6 of 6 |
+| 8 Hindi and English | from the end of the speech to the first movement | PASS | 1.2 s on average, longest 1.8 s, 6 moved |
+| 8 Hindi and English | spoken stop | PASS | at rest 0.0 s and 0.0 s after the word ("stop", "ruko") |
+| 8 Hindi and English | simulation speed while listening | PASS | 1.00 of real time |
+| 8 Hindi and English | my_voice, vosk | INFO | 31 of 45 right (69%): English 12, Hindi 12, mixed 7; 0 wrong actions; 0.16 s per sentence, longest 0.99 s, plus 0.6 s to notice the end |
+| 8 Hindi and English | my_voice, whisper-small-hinglish | INFO | 31 of 45 right (69%): English 8, Hindi 14, mixed 9; 0 wrong actions; 3.19 s per sentence, longest 6.35 s, plus 0.6 s to notice the end |
+| 8 Hindi and English | my_voice, whisper-small | INFO | 13 of 45 right (29%): English 0, Hindi 9, mixed 4; 3 wrong actions; 4.20 s per sentence, longest 8.55 s, plus 0.6 s to notice the end |
+| 8 Hindi and English | my_voice, whisper-tiny-hinglish | INFO | 37 of 45 right (82%): English 13, Hindi 12, mixed 12; 0 wrong actions; 0.74 s per sentence, longest 1.23 s, plus 0.6 s to notice the end |
+| 8 Hindi and English | my_voice, vosk-then-whisper-tiny | PASS | 44 of 45 right (98%): English 15, Hindi 15, mixed 14; 0 wrong actions; 0.30 s per sentence, longest 2.77 s, plus 0.6 s to notice the end |
+| 8 Hindi and English | my_voice, stop listener | INFO | 2 of 2 stop words heard, 0 false alarms in 43 other sentences  |
+| 8 Hindi and English | threads per engine | INFO | 4 |
+| 8 Hindi and English | unrelated test sentences, spoken | PASS | 1 of 40 started an action |
+| 8 Hindi and English | all unrelated speech | PASS | 1 of 85 started an action light jala do -> move_by 0.0 -0.05 0.0 |
 | 8 New actions | draw a circle | PASS | 36 of 36 parts of the outline within 3 mm |
 | 8 New actions | draw a square | PASS | 36 of 36 parts of the outline within 3 mm |
 | 8 New actions | wave | PASS | the hand swings 39 cm |

@@ -1,6 +1,7 @@
 """Part 1 check: the whole live chain, from sound to movement, with the simulated arm.
 
-    python checks/check_live_voice.py            computer voices, or my recordings with --mine
+    python checks/check_live_voice.py            my recordings, if there are any
+    python checks/check_live_voice.py --computer    computer voices
 
 The sound is fed in at the speed of a real microphone. Measured: the time from the end of the speech to
 the first movement, how fast a spoken "stop" works, and the speed of the simulation meanwhile.
@@ -63,7 +64,8 @@ class PretendMicrophone:
 
 
 def main():
-    mine = '--mine' in sys.argv
+    recordings = os.path.join(os.environ['VOICE_ARM_DIR'], 'recordings', 'sentences')
+    mine = os.path.isdir(recordings) and '--computer' not in sys.argv
     rclpy.init()
     p = Probe()
     p.wait_ready()
@@ -84,7 +86,7 @@ def main():
 
     def sound_of(voice, sentence, name):
         if mine:
-            return read_wav(os.path.join(os.environ['VOICE_ARM_DIR'], 'recordings', 'sentences', name + '.wav'), 0)
+            return read_wav(os.path.join(recordings, name + '.wav'), 0)
         path = os.path.join(folder, name + '.wav')
         subprocess.run(['espeak-ng', '-v', voice, '-s', '135', '-w', path, sentence], check=True)
         return read_wav(path, 0)

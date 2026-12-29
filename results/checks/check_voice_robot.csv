@@ -8,6 +8,6 @@ turn the base right twenty degrees,PASS,error 0.0001 rad
 "refuses ""move down thirty eight centimetres""",PASS,"says ""That is too low, I would hit the table."""
 "refuses ""put it down on the left""",PASS,"says ""I am not holding anything."""
 "refuses ""turn the wrist down ninety degrees""",PASS,"says ""That is past the limit of joint 5."""
-pick up ... then put it down on the left,PASS,0.50 mm from the place
+pick up ... then put it down on the left,PASS,0.49 mm from the place
 stop during a motion,PASS,"at rest after 0.22 s, moved 0.0004 rad in the next 2 s, replies ['Okay.']"
 "WAV file ""move left ten centimeters""",PASS,error 0.01 mm
