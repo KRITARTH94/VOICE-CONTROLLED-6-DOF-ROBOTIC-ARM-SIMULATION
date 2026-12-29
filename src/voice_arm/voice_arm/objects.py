@@ -13,7 +13,11 @@ CUBES = {  # name: (x, y, colour)
 OBSTACLE = 'obstacle'
 OBSTACLE_SIZE, OBSTACLE_MASS = (0.08, 0.08, 0.30), 0.5
 
-ALL_OBJECTS = [*CUBES, OBSTACLE]
+# Walls that can be added by voice: name -> (x, y). They stand loose on the table, like everything else.
+WALL_SIZE, WALL_MASS = (0.18, 0.03, 0.25), 1.5
+WALLS = {'wall_left': (0.27, 0.12), 'wall_middle': (0.31, 0.0), 'wall_right': (0.27, -0.12)}
+
+ALL_OBJECTS = [*CUBES, OBSTACLE, *WALLS]
 
 
 def box_sdf(name, size, mass, colour, friction=1.5):
@@ -35,6 +39,10 @@ def box_sdf(name, size, mass, colour, friction=1.5):
 
 def cube_sdf(name):
     return box_sdf(name, (CUBE_SIZE,) * 3, CUBE_MASS, CUBES[name][2])
+
+
+def wall_sdf(name):
+    return box_sdf(name, WALL_SIZE, WALL_MASS, '0.55 0.35 0.75 1', friction=0.8)
 
 
 def obstacle_sdf():

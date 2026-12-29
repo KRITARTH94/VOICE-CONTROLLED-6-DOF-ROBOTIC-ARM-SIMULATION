@@ -18,6 +18,9 @@ from std_msgs.msg import String
 
 from .arm_client import ArmClient
 from .assistant import Assistant, SKILL_ACTIONS
+from .cpu import leave_simulation_core
+from .ears import Ears
+from .screen import Screen
 from .speaker import Speaker
 
 
@@ -47,41 +50,29 @@ class Robot:
 class VoiceNode(Node):
     def __init__(self, speak):
         super().__init__('voice')
-        self.speaker = Speaker(speak)
-        self.assistant = Assistant(Robot(self), self.reply)
+        self.ears = None
+        self.screen = Screen()
+        self.speaker = Speaker(speak, lambda: self.ears is not None and self.ears.person_talking)
+        self.assistant = Assistant(Robot(self), self.reply, self.screen)
         self.replies = self.create_publisher(String, '/voice/reply', 10)
         self.create_subscription(String, '/voice/text', lambda m: self.typed(m.data), 10)
 
     def reply(self, text):
         text = self.speaker.say(text)
-        print(f'  arm: {text}', flush=True)
         self.replies.publish(String(data=text))
+        return text
 
     def typed(self, line):
-        if line.strip():
-            print(f'  you: {line.strip()}', flush=True)
-            self.assistant.hear(line)
+        self.assistant.hear(line)
 
-    def listen(self, recognizer, microphone):
-        """Endless loop over the microphone."""
-        was_speaking = False
-        while rclpy.ok():
-            block = microphone.read()
-            speaking = self.speaker.speaking
-            if was_speaking and not speaking:
-                recognizer.reset()          # forget what we heard of our own voice
-            was_speaking = speaking
-            if not block:
-                continue
-            text, final = recognizer.feed(block)
-            if 'stop' in text.split():      # act at once, without waiting for the end of the sentence
-                print('  you: stop', flush=True)
-                self.speaker.hush()
-                self.assistant.stop()
-                recognizer.reset()
-            elif final and text and not speaking:
-                print(f'  you: {text}', flush=True)
-                self.assistant.hear(text)
+    def listen(self, microphone, engine=None):
+        """Start live listening. Takes a few seconds, because the speech models are loaded."""
+        from .endpoint import SpeechDetector
+        from .speech import DEFAULT_ENGINE, EngineProcess, StopListener
+        engine = EngineProcess(engine or DEFAULT_ENGINE)
+        self.ears = Ears(microphone, engine, StopListener(), SpeechDetector(), self.assistant, self.speaker,
+                         self.screen.note)
+        self.ears.start()
 
 
 def main():
@@ -89,9 +80,10 @@ def main():
     parser.add_argument('--no-mic', action='store_true', help='typed commands only')
     parser.add_argument('--quiet', action='store_true', help='no spoken replies')
     parser.add_argument('--wav', nargs='+', help='recognise these files instead of the microphone')
-    parser.add_argument('--model', help='name of a folder in models/')
+    parser.add_argument('--engine', help='speech engine, see ENGINES in speech.py')
     args, _ = parser.parse_known_args(rclpy.utilities.remove_ros_args(sys.argv)[1:])
 
+    leave_simulation_core()
     rclpy.init()
     node = VoiceNode(speak=not args.quiet)
     executor = SingleThreadedExecutor()
@@ -105,33 +97,23 @@ def main():
 
 
 def run(node, args):
-    options = {'model_name': args.model} if args.model else {}
+    from .speech import DEFAULT_ENGINE, make_engine, Microphone, read_wav
     if args.wav:
-        from .speech import Recognizer
-        recognizer = Recognizer(**options)
+        engine = make_engine(args.engine or DEFAULT_ENGINE)
         for path in args.wav:
-            node.typed(recognizer.transcribe_wav(path) or '[unk]')
+            node.typed(engine.transcribe(read_wav(path)))
             node.assistant.wait_idle()
         return
     if not args.no_mic:
-        start_microphone(node, options)
-    print('Type a command and press Enter (Ctrl+C to leave).', flush=True)
+        try:
+            microphone = Microphone()
+            node.screen.note('Loading the speech recognition ...')
+            node.listen(microphone, args.engine)
+            node.screen.note('Listening. Just talk, in Hindi or English. "Stop" or "ruko" interrupts.')
+        except (RuntimeError, FileNotFoundError) as error:
+            node.screen.note(f'{error}\nThe microphone is not used. See docs/troubleshooting.md. Type your commands.')
+    node.screen.note('You can also type a command and press Enter (Ctrl+C to leave).')
     for line in sys.stdin:
         node.typed(line)
     while rclpy.ok():           # no keyboard, for example under ros2 launch: keep listening
         time.sleep(0.2)
-
-
-def start_microphone(node, options):
-    from .speech import Microphone, Recognizer
-    recognizer = Recognizer(**options)
-    if recognizer.unknown_words:
-        print('The speech model does not know:', ', '.join(recognizer.unknown_words))
-    try:
-        microphone = Microphone()
-    except RuntimeError as error:
-        print(f'{error}\nIn VirtualBox, switch the VM off and turn on Settings > Audio > Enable Audio '
-              'Input. Until then, type your commands.', flush=True)
-        return
-    threading.Thread(target=node.listen, args=(recognizer, microphone), daemon=True).start()
-    print('Listening.', flush=True)

@@ -1,8 +1,8 @@
 check,result,measured
-copying,PASS,"largest RMSE 0.0002 rad for the DMP, 0.0008 rad for the moving arm (limit 0.01)"
-new end points,PASS,"10 of 10 within 5 mm, largest error 0.16 mm"
+copying,PASS,"largest RMSE 0.0003 rad for the DMP, 0.0008 rad for the moving arm (limit 0.01)"
+new end points,PASS,"10 of 10 within 5 mm, largest error 0.15 mm"
 do swing at the blue cube,PASS,0.09 mm from the point above it
 unsafe end point refused,PASS,"""That path would hit something."""
 second demonstration,PASS,"""I learned swing from 2 demonstrations."", older version kept"
 impossible requests,PASS,"I have not learned dance yet. / There is no lesson to save. / sleep is not one of my skill names. / Please finish the lesson for dance first. / I was not moved, so I did not learn dance."
-after a restart,PASS,"""That was swing."", ends within 0.00016 rad of the earlier run"
+after a restart,PASS,"""That was swing."", ends within 0.00000 rad of the earlier run"

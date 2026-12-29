@@ -31,31 +31,32 @@ in the first line instead, and about 20 seconds to start.
 7. [Teach or remove a learned movement](#teach-or-remove-a-learned-movement)
 8. [Save your change](#save-your-change)
 
-## Add a voice command
+## Add sentences the arm should understand
 
-Example: "let go" opens the gripper.
+The examples are in `data/commands/`: `english.csv`, `hindi.csv`, `roman.csv` (Hindi in Roman letters) and
+`unrelated.csv` (sentences that mean nothing to the arm). Each line is the kind of command and a sentence:
 
-1. **What it means.** In `src/voice_arm/voice_arm/commands.py`, add a line to the list `PATTERNS`:
-   ```python
-   (r'let go', lambda m: Command('gripper', 'open')),
-   ```
-   The first text is the sentence, in small letters. `Command` holds the action and its target. All
-   actions are listed at the top of `motion_node.py` and `skill_node.py` in the same folder.
-2. **What the microphone listens for.** In `src/voice_arm/voice_arm/grammar.py`, function
-   `single_commands`, add `'let go'` to the first list (`out = [...]`). Without this it only works when typed.
-3. **The test.** In `src/voice_arm/test/phrase_table.py`, add a line to `PHRASES`:
-   ```python
-   ('let go', [OPEN]),
-   ```
+```
+home,wapas ghar chalo
+open,let go of it
+```
 
-For something the arm can't do yet, also write a new method in the class `MotionNode` in `motion_node.py`, and add
-it to `self.commands` there. Return a short sentence to say, or raise `MotionError('reason')` to refuse. The
-name in `self.commands` is the action to use in step 1.
+Use a kind that is already in the file. Then train again, which takes a few seconds, and test:
+
+```bash
+scripts/train_commands.sh
+source env.sh && python checks/check_understanding.py -v
+```
+
+Words for colours, directions, numbers, joints and places are in `data/commands/words.csv`.
+**Never copy sentences from `data/test/` into the examples.** The test would then only show that the
+model has a good memory. The training script leaves such sentences out by itself.
+
+For something the arm can't do yet, write a new method in the class `MotionNode` in `motion_node.py` and add it to
+`self.commands` there. Return a short sentence to say, or raise `MotionError('reason')` to refuse. Then add
+example sentences with a new kind, and a function that turns this kind into a `Command` in `understand.py`.
 
 **Test:** `scripts/run_tests.sh`. Then try it: `./run_demo.sh --no-mic`.
-
-The speech model knows only common English words. When the microphone starts, the program lists the words that
-the model does not know; choose another word for those.
 
 ## Add a named pose
 

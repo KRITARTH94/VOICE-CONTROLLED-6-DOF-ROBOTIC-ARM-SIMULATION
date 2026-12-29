@@ -38,8 +38,10 @@ if [ "$1" != sim ]; then                    # independent of each other, so all 
   jobs=()
   tests & jobs+=($!)
   run check_speech python checks/check_speech.py & jobs+=($!)
+  run check_understanding python checks/check_understanding.py & jobs+=($!)
   run learning_curves python checks/learning_curves.py & jobs+=($!)
   for job in "${jobs[@]}"; do wait "$job" || failed=1; done
+  run check_stop_words python checks/check_stop_words.py || failed=1      # by itself: it uses six cores
 fi
 
 if [ "$1" != offline ]; then                # one after another: there is only one simulated arm
@@ -50,10 +52,11 @@ if [ "$1" != offline ]; then                # one after another: there is only o
   scripts/sim.sh start voice_arm arm.launch.py gui:=false skills:=false > /dev/null
   scripts/wait_ready.sh || exit 1
   for name in check_motion_accuracy check_pick_and_stop check_voice_robot check_learning check_voice_learning \
-              check_obstacle; do
+              check_obstacle check_live_voice; do
     sleep 3
     run "$name" python "checks/$name.py" || failed=1
   done
+  for part in shapes walls; do run "check_new_actions_$part" python checks/check_new_actions.py $part || failed=1; done
 fi
 python scripts/make_plots.py > logs/plots.log 2>&1 || { echo "FAILED  plots (logs/plots.log)"; failed=1; }
 python scripts/make_summary.py || failed=1

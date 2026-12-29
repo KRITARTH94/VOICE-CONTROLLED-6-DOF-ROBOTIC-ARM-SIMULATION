@@ -1,74 +1,93 @@
-"""Live microphone test: read ten phrases aloud and see how many are understood. Nothing moves.
+"""Live test: say 10 English and 10 Hindi commands to the arm and see how many it does.
 
-    source env.sh && python checks/live_microphone.py
+    ./run_demo.sh --live-test
 
-Your recordings stay in logs/live/ on this machine, so that speech engines can be compared later.
+Everything runs as in the real demo. For each sentence you get one try. The score and the time from the
+end of your sentence to the first movement are saved in results/. Your voice is not recorded.
 """
-import csv
-import os
+import statistics
 import sys
+import threading
 import time
-import wave
 
-import numpy as np
+import rclpy
+from rclpy.executors import SingleThreadedExecutor
 
-from voice_arm.commands import parse, Unclear
-from voice_arm.speech import Microphone, RATE, Recognizer
+from check_understanding import expected, read
+from probe import finish, Probe, save_rows
+from voice_arm.speech import Microphone
+from voice_arm.voice_node import VoiceNode
 
-ROOT = os.environ['VOICE_ARM_DIR']
-FOLDER = os.path.join(ROOT, 'logs', 'live')
-MODELS = ['vosk-model-small-en-us-0.15', 'vosk-model-small-en-in-0.4']
-PHRASES = [
-    'go home', 'move left ten centimeters', 'turn the base right thirty degrees', 'open the gripper',
-    'pick up the red cube', 'put it down on the left', 'move up five centimeters then move back',
-    'learn wave', 'do circle at the blue cube', 'stop',
-]
-SECONDS = 5
+WAIT = 15               # seconds to say the sentence
+MOVING = 0.01           # rad/s
+LIMIT = 3.0             # seconds from the end of the speech to the first movement
+STILL = ('set_speed', 'gripper', 'wall', 'stop')        # these don't move the six joints
 
 
-def understood(text):
-    try:
-        return parse(text)
-    except Unclear:
-        return None
-
-
-def record(microphone):
-    while microphone.blocks.qsize():        # throw away what was heard before Enter
-        microphone.read()
-    audio, end = b'', time.time() + SECONDS
-    while time.time() < end:
-        audio += microphone.read(0.3)
-    return audio
+def wait(condition, seconds):
+    end = time.monotonic() + seconds
+    while not condition() and time.monotonic() < end:
+        time.sleep(0.005)
+    return condition()
 
 
 def main():
+    rclpy.init()
+    probe = Probe()
+    probe.wait_ready()
+    node = VoiceNode(speak='--quiet' not in sys.argv)
+    executor = SingleThreadedExecutor()
+    executor.add_node(node)
+    threading.Thread(target=executor.spin, daemon=True).start()
     try:
         microphone = Microphone()
     except RuntimeError as error:
-        sys.exit(f'{error}\nIn VirtualBox, shut the VM down and turn on Settings > Audio > Enable Audio Input.')
-    os.makedirs(FOLDER, exist_ok=True)
-    recognizers = {name: Recognizer(name) for name in MODELS}
-    score, rows = dict.fromkeys(MODELS, 0), []
-    print(f'\nFor each phrase: press Enter, then say it. You have {SECONDS} seconds.\n')
-    for i, phrase in enumerate(PHRASES, 1):
-        input(f'{i:2}. "{phrase}"   [Enter] ')
-        audio = record(microphone)
-        with wave.open(os.path.join(FOLDER, f'{i:02}.wav'), 'wb') as f:
-            f.setnchannels(1), f.setsampwidth(2), f.setframerate(RATE), f.writeframes(audio)
-        level = int(np.abs(np.frombuffer(audio, np.int16).astype(int)).max()) if audio else 0
-        if level < 300:
-            print('     Almost silent. Is the microphone on in VirtualBox, Ubuntu and Windows?')
-        for name in MODELS:
-            heard = recognizers[name].transcribe_wav(os.path.join(FOLDER, f'{i:02}.wav'))
-            good = understood(heard) == parse(phrase)
-            score[name] += good
-            rows.append([name, phrase, heard, 'yes' if good else 'no', level])
-            print(f"     {'ok ' if good else 'NO '} {name[17:]}: {heard or '(nothing)'}")
-    with open(os.path.join(ROOT, 'results', 'live_microphone.csv'), 'w', newline='') as f:
-        csv.writer(f).writerows([['model', 'phrase', 'heard', 'understood', 'peak_level'], *rows])
-    print('\nScore:', ', '.join(f'{name[17:]} {n} out of {len(PHRASES)}' for name, n in score.items()))
-    print('Saved in results/live_microphone.csv')
+        sys.exit(f'{error}\nSee docs/troubleshooting.md.')
+    print('Loading the speech recognition ...', flush=True)
+    node.listen(microphone)
+    ears, assistant = node.ears, node.assistant
+    attempts = []                       # what came out of each sentence that was heard
+    hear, stop = assistant.hear, assistant.stop
+    assistant.hear = lambda text: attempts.append((text, hear(text)))
+    # A stop word is caught before the whole sentence is recognised, so it arrives here instead.
+    assistant.stop = lambda *a, **k: (attempts.append((k.get('heard', 'stop'), expected('stop'))), stop(*a, **k))
+
+    def fastest():
+        return max(abs(v) for v in probe.velocities.values())
+
+    def ready():
+        return assistant.idle() and not node.speaker.speaking and fastest() < MOVING
+
+    rows, delays = [], []
+    sentences = read('live')
+    print('\nSay each sentence once, the way you normally talk.')
+    for i, r in enumerate(sentences, 1):
+        wait(ready, 60)
+        time.sleep(0.7)
+        attempts.clear(), ears.times.clear()
+        print(f"\n{i:2} of {len(sentences)}   >>>   {r['sentence']}{r['roman'] and '   (' + r['roman'] + ')'}   <<<",
+              flush=True)
+        wait(lambda: attempts or ears.person_talking, WAIT)
+        wait(lambda: attempts, 12)
+        text, commands = attempts[0] if attempts else ('', [])
+        wanted = expected(r['expected'])
+        delay = ''
+        if commands and commands[0].action not in STILL and ears.times and wait(lambda: fastest() > MOVING, 8):
+            delay = round(time.monotonic() - ears.times[0][0], 1)
+            delays.append(delay)
+        good = commands == wanted
+        rows.append([r['language'], r['sentence'], text, 'yes' if good else 'no', delay])
+        print('     right' if good else f'     NOT right, heard: {text or "nothing"}', flush=True)
+    save_rows('live_microphone.csv', ['language', 'said', 'heard', 'right', 'seconds_to_movement'], rows)
+    results = []
+    for language in ('english', 'hindi'):
+        mine = [r for r in rows if r[0] == language]
+        results.append((f'live commands, {language}', None, f"{sum(r[3] == 'yes' for r in mine)} of {len(mine)} right"))
+    if delays:
+        results.append(('live, from the end of the speech to the first movement', max(delays) <= LIMIT,
+                        f'{statistics.median(delays):.1f} s, longest {max(delays):.1f} s'))
+    print()
+    finish(probe, results)
 
 
 if __name__ == '__main__':

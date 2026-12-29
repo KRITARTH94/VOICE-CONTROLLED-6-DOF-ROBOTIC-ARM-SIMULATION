@@ -1,13 +1,13 @@
 check,result,measured
-move left ten centimetres,PASS,error 0.04 mm
+move left ten centimetres,PASS,error 0.02 mm
 turn the base right twenty degrees,PASS,error 0.0001 rad
-"refuses ""what is the weather today""",PASS,"says ""I did not understand that."""
+"refuses ""what is the weather today""",PASS,"says ""I did not understand that. Please say it again."""
 "refuses ""move left ten""",PASS,"says ""How far? Please say it in centimetres."""
-"refuses ""pick up the yellow cube""",PASS,"says ""Which cube? Red, green or blue?"""
+"refuses ""pick up the yellow cube""",PASS,"says ""I do not have a yellow cube. I can take red, green or blue."""
 "refuses ""move forward ninety centimetres""",PASS,"says ""That is out of my reach."""
 "refuses ""move down thirty eight centimetres""",PASS,"says ""That is too low, I would hit the table."""
 "refuses ""put it down on the left""",PASS,"says ""I am not holding anything."""
 "refuses ""turn the wrist down ninety degrees""",PASS,"says ""That is past the limit of joint 5."""
-pick up ... then put it down on the left,PASS,0.48 mm from the place
-stop during a motion,PASS,"at rest after 0.24 s, moved 0.0004 rad in the next 2 s, replies ['Okay.']"
+pick up ... then put it down on the left,PASS,0.50 mm from the place
+stop during a motion,PASS,"at rest after 0.22 s, moved 0.0004 rad in the next 2 s, replies ['Okay.']"
 "WAV file ""move left ten centimeters""",PASS,error 0.01 mm

@@ -1,6 +1,7 @@
 """Phase 5 check: speak commands into WAV files with espeak-ng and count how many are understood.
 
-Compares the two Vosk models. No simulation needed.
+Compares the two English Vosk models with each other. checks/compare_engines.py compares all speech
+engines with a real voice. No simulation needed.
 """
 from concurrent.futures import ProcessPoolExecutor
 import csv
@@ -10,8 +11,9 @@ import sys
 import tempfile
 
 from report import report
-from voice_arm.commands import parse, Unclear
-from voice_arm.speech import Recognizer
+from voice_arm.grammar import english_phrases, UNKNOWN
+from voice_arm.speech import MIN_CONFIDENCE, read_wav, VoskModel
+from voice_arm.understand import parse, Unclear
 
 RESULTS = os.path.join(os.environ['VOICE_ARM_DIR'], 'results')
 MODELS = ['vosk-model-small-en-in-0.4', 'vosk-model-small-en-us-0.15']
@@ -48,14 +50,17 @@ def understood(text):
 
 def try_model(job):
     model, voice, folder = job
-    recognizer = Recognizer(model)
+    recognizer = VoskModel(model, english_phrases())
     rows = []
     for i, sentence in enumerate(COMMANDS + NONSENSE):
         path = os.path.join(folder, f'{model}_{voice}_{i}.wav')
         subprocess.run(['espeak-ng', '-v', voice, '-s', '145', '-w', path, sentence], check=True)
-        heard = recognizer.transcribe_wav(path)
+        words = recognizer.words(read_wav(path))
+        # A doubtful word becomes "unknown", so that the sentence is refused.
+        heard = [w['word'] if w['conf'] >= MIN_CONFIDENCE else UNKNOWN for w in words]
+        heard = ' '.join(heard) if recognizer.is_whole(heard) else f'{UNKNOWN} ({" ".join(heard)})'
         wanted = parse(sentence) if i < len(COMMANDS) else None
-        got = understood(heard)
+        got = None if UNKNOWN in heard else understood(heard)
         outcome = 'right' if got == wanted else 'refused' if got is None else \
             'needless stop' if got[0].action == 'stop' else 'wrong action'
         rows.append([model, voice, 'command' if wanted else 'nonsense', sentence, heard, outcome])

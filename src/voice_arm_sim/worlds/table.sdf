@@ -20,6 +20,9 @@
       <object>green_cube</object>
       <object>blue_cube</object>
       <object>obstacle</object>
+      <object>wall_left</object>
+      <object>wall_middle</object>
+      <object>wall_right</object>
     </plugin>
     <!-- camera goes here -->
 

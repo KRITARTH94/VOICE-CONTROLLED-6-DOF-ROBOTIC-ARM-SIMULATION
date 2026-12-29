@@ -1,0 +1,46 @@
+id,language,sentence,expected
+en01,english,Go home,go_to_pose home
+en02,english,Pick up the red cube,pick red_cube
+en03,english,Put it down on the left,place left
+en04,english,Move up ten centimetres,move_by 0 0 0.1
+en05,english,Turn the base right thirty degrees,move_joint joint_1 -30
+en06,english,Open the gripper,gripper open
+en07,english,Close the hand,gripper close
+en08,english,Move forward five centimetres then move left,move_by 0.05 0 0; move_by 0 0.05 0
+en09,english,Stack the green cube on the blue cube,stack green_cube blue_cube
+en10,english,Draw a circle in the air,draw circle
+en11,english,Add a wall in the middle,wall add middle
+en12,english,Remove the wall,wall remove
+en13,english,Go faster,set_speed faster
+en14,english,What can you do,help
+en15,english,Stop,stop
+hi01,hindi,घर जाओ,go_to_pose home
+hi02,hindi,लाल डिब्बा उठाओ,pick red_cube
+hi03,hindi,इसे दाएँ तरफ़ रख दो,place right
+hi04,hindi,दस सेंटीमीटर ऊपर जाओ,move_by 0 0 0.1
+hi05,hindi,पाँच सेंटीमीटर पीछे जाओ,move_by -0.05 0 0
+hi06,hindi,हाथ खोलो,gripper open
+hi07,hindi,हाथ बंद करो,gripper close
+hi08,hindi,नीला डिब्बा उठाओ फिर बीच में रखो,pick blue_cube; place middle
+hi09,hindi,लाल डिब्बा हरे डिब्बे के ऊपर रखो,stack red_cube green_cube
+hi10,hindi,हवा में गोला बनाओ,draw circle
+hi11,hindi,बीच में दीवार लगाओ,wall add middle
+hi12,hindi,दीवार हटाओ,wall remove
+hi13,hindi,धीरे चलो,set_speed slower
+hi14,hindi,तुम क्या कर सकते हो,help
+hi15,hindi,रुको,stop
+mx01,mixed,Home position पे जाओ,go_to_pose home
+mx02,mixed,Red cube उठाओ,pick red_cube
+mx03,mixed,Green cube को pick करो,pick green_cube
+mx04,mixed,इसको left side में रखो,place left
+mx05,mixed,बीस centimetre right जाओ,move_by 0 -0.2 0
+mx06,mixed,Arm को ten centimetre नीचे करो,move_by 0 0 -0.1
+mx07,mixed,Gripper खोलो,gripper open
+mx08,mixed,Gripper को close कर दो,gripper close
+mx09,mixed,Base को left में तीस degree घुमाओ,move_joint joint_1 30
+mx10,mixed,Blue cube उठाओ और उसके बाद right में रख दो,pick blue_cube; place right
+mx11,mixed,हवा में square बनाओ,draw square
+mx12,mixed,Wall हटा दो,wall remove
+mx13,mixed,Speed बढ़ाओ,set_speed faster
+mx14,mixed,Last command repeat करो,repeat
+mx15,mixed,Hand हिलाकर wave करो,wave

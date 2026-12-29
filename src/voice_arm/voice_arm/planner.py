@@ -26,6 +26,7 @@ from .path_check import dense_path
 HOME = np.array([-0.491, -0.334, 0.840, 0.0, 2.635, -2.062])
 NAMED_POSES = {'home': HOME, 'upright': np.zeros(6)}
 FINGERTIP = 0.025          # the fingertips reach this far past the tcp
+MARGINS = 0.015, 0.005, 0.0     # metres kept free around every box on the way, best first
 FINGERS = ['left_finger', 'right_finger']
 # Other starting guesses for the inverse kinematics, all in the same elbow position as home.
 IK_SEEDS = [HOME, [0.025, 0.046, 1.196, 0, 1.899, -1.546], [-0.9, 0.2, 1.1, 0, 1.8, -2.4],
@@ -106,21 +107,19 @@ class Planner:
     # --- plans ---------------------------------------------------------------------------------
 
     def plan_joints(self, start, goal):
-        """A motion to joint angles: PTP if the way is free, otherwise around the obstacle."""
+        """A motion to joint angles: PTP if the way is free, otherwise around the obstacles."""
         self.check_goal(goal)
-        plan = self._plan('pilz', 'PTP', start, goal)
-        if plan is not None and self._is_free(plan):
-            return plan
-        # A detour likes to brush past the obstacle, so it is planned around bigger boxes. If the arm
-        # already stands close to one, that is impossible and the true size has to do.
-        for margin in (0.015, 0.0):
+        # The arm never follows a path to the millimetre, so it keeps a distance from everything. If it
+        # already stands closer to something than that, or has to go there, a smaller one must do.
+        for margin in MARGINS:
             self._grow_boxes(margin)
             try:
-                plan = self._plan('ompl', 'RRTConnect', start, goal)
+                for pipeline, name in ('pilz', 'PTP'), ('ompl', 'RRTConnect'):
+                    plan = self._plan(pipeline, name, start, goal)
+                    if plan is not None and self._is_free(plan):
+                        return plan
             finally:
                 self._grow_boxes(0.0)
-            if plan is not None and self._is_free(plan):
-                return plan
         raise MotionError('Something is in the way and I found no path around it.')
 
     def _is_free(self, plan):

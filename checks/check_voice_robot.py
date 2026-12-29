@@ -110,13 +110,13 @@ moved = np.abs(p.q() - halted).max()
 results.append(('stop during a motion', rest < 0.5 and moved < 0.005 and replies == ['Okay.'],
                 f'at rest after {rest:.2f} s, moved {moved:.4f} rad in the next 2 s, replies {replies}'))
 
-# a recorded command, through the speech engine and all the way to the arm
+# a computer voice (Whisper can't follow it, Vosk can), through the speech engine and all the way to the arm
 close_voice()
 with tempfile.TemporaryDirectory() as folder:
     path = os.path.join(folder, 'left.wav')
     subprocess.run(['espeak-ng', '-v', 'en-us', '-s', '145', '-w', path, 'move left ten centimeters'], check=True)
     start = tcp()
-    subprocess.run(['ros2', 'run', 'voice_arm', 'voice_node', '--quiet', '--wav', path], timeout=40,
+    subprocess.run(['ros2', 'run', 'voice_arm', 'voice_node', '--quiet', '--engine', 'vosk', '--wav', path], timeout=40,
                    stdout=subprocess.DEVNULL, check=False)
 p.sleep(0.2)
 error = 1000 * np.linalg.norm(tcp() - start - [0, 0.10, 0])

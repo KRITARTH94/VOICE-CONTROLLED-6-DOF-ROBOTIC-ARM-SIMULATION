@@ -4,18 +4,20 @@
 #   ./run_demo.sh --no-mic        typed commands only
 #   ./run_demo.sh --headless      without the Gazebo window (faster)
 #   ./run_demo.sh --scripted      play the 3 minute demo by itself, no microphone needed
+#   ./run_demo.sh --live-test     say 20 sentences and get a score
 #   ./run_demo.sh --rviz          also open RViz, for teaching with the drag handle
 #   ./run_demo.sh --quiet         no spoken replies
 # Leave with Ctrl+C.
 cd "$(dirname "$0")"
-gui=true rviz=false scripted=false voice=()
+gui=true rviz=false scripted=false live_test=false voice=()
 for option in "$@"; do
   case "$option" in
     --headless) gui=false ;;
     --rviz) rviz=true ;;
     --scripted) scripted=true ;;
+    --live-test) live_test=true ;;
     --no-mic | --quiet) voice+=("$option") ;;
-    *) sed -n '2,9p' "$0" | cut -c3-; exit 2 ;;
+    *) sed -n '2,10p' "$0" | cut -c3-; exit 2 ;;
   esac
 done
 [ -f install/setup.bash ] || { echo "Build it first: see README.md" >&2; exit 1; }
@@ -35,7 +37,9 @@ scripts/wait_ready.sh || exit 1
 if $scripted; then
   quiet=(); [[ " ${voice[*]} " == *" --quiet "* ]] && quiet=(--quiet)
   python demo/scripted_demo.py "${quiet[@]}"
+elif $live_test; then
+  python checks/live_microphone.py "${voice[@]}"
 else
-  echo 'Try: "go home", "move left ten centimetres", "pick up the red cube", "learn wave".'
+  echo 'Try: "go home", "laal cube uthao", "beech mein rakho", "move left ten centimetres", "deewar lagao".'
   ros2 run voice_arm voice_node "${voice[@]}"
 fi

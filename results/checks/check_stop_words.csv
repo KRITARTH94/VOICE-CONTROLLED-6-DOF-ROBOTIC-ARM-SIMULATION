@@ -1,0 +1,4 @@
+check,result,measured
+stop words heard,FAIL,"5 of 10, at most 0.5 s after the word"
+"false alarms, other commands",PASS,0 of 43 
+"false alarms, its own voice",PASS,0 of 110 

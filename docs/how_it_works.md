@@ -4,7 +4,7 @@ Each part in simple words, in the order in which a command passes through it.
 
 ```mermaid
 flowchart LR
-  mic[Microphone, WAV<br>or keyboard] --> voice[voice_node<br>speech, parser, replies]
+  mic[Microphone, WAV<br>or keyboard] --> voice[voice_node<br>listening, understanding, replies]
   voice -->|/arm/command, /arm/stop| motion[motion_node<br>MoveIt, safety checks]
   voice -->|/skills/command, /skills/stop| skill[skill_node<br>DMP and PI2]
   skill -->|check or run a path| motion
@@ -17,7 +17,7 @@ flowchart LR
 
 | Program | Job | Main files in `src/voice_arm/voice_arm` |
 |---|---|---|
-| `voice_node` | sentences in, commands out, spoken replies | `voice_node.py`, `speech.py`, `grammar.py`, `commands.py`, `assistant.py`, `speaker.py` |
+| `voice_node` | sentences in, commands out, spoken replies | `voice_node.py`, `ears.py`, `endpoint.py`, `speech.py`, `understand.py`, `intent.py`, `words.py`, `assistant.py`, `replies.py`, `speaker.py` |
 | `motion_node` | plans, checks and runs every movement | `motion_node.py`, `planner.py`, `pick_place.py`, `driver.py`, `table.py`, `path_check.py` |
 | `skill_node` | learns, repeats and practises movements | `skill_node.py`, `recording.py`, `dmp.py`, `pi2.py`, `cost.py`, `clearance.py`, `playback.py`, `skill_store.py` |
 | `drag_marker` | the handle in RViz | `drag_marker.py` |
@@ -81,15 +81,31 @@ has to wait behind them.
 
 ## 4. Voice
 
-- **Speech engine.** Vosk turns sound into words, offline. It only listens for a fixed list of phrases,
-  which makes it much more reliable, and says "unknown" for anything else. Words that it is unsure about
-  also become "unknown".
-- **Parser** (`commands.py`). A sentence must match one of the patterns completely. If not, the arm says
-  why and does nothing. It never picks the closest command. The parser is plain text in, plain data out,
-  so it can be tested without sound or robot.
-- **Assistant** (`assistant.py`). Runs commands one after another. "Stop" jumps the queue and empties it.
-- **Speaker.** Replies with espeak-ng. While it speaks, only "stop" is listened to, so the arm does not
-  react to its own voice.
+The way of one spoken sentence:
+
+1. **When does somebody talk?** (`endpoint.py`) A tiny ready-made neural network (Silero) says for every 32 ms
+   of sound how likely it is speech. A sentence begins when that is high and ends after 0.6 s of silence.
+   So no key has to be pressed.
+2. **Sound to text** (`speech.py`). Whisper, a large ready-made neural network, writes down what was said, offline.
+   It runs in a process of its own with low priority, so that the simulation gets the processor first.
+3. **Text to command** (`understand.py`). This part is trained in this project:
+   - Hindi script is turned into Roman letters first (`words.py`), so लाल and "laal" become the same word.
+   - Longer sentences are cut at words like "then" and "phir", and the steps are done in order.
+   - A **text classifier** (`intent.py`) decides what *kind* of command each step is, for example "pick" or
+     "move". It cuts the sentence into pieces of 2 to 5 letters. TF-IDF gives rare pieces more weight than
+     common ones. Logistic regression has learned from about 1,700 example sentences how much each piece speaks for each
+     kind. Because it looks at pieces and not whole words, a spelling it has never seen, such as "uthaao", still works.
+   - The **details** (colour, direction, distance, joint, place) are read with word lists, not learned. A list can't
+     mistake red for blue.
+   - A **safety rule** at the end: a command counts only if the sentence contains what it needs. Picking needs a
+     colour, opening needs the hand. "Pankha band karo" (switch off the fan) sounds like "close", but
+     has no hand in it, so nothing moves. If something is unclear, the arm asks. It never guesses.
+4. **Doing it** (`assistant.py`). Commands wait in a queue. The answer comes in the language of the sentence.
+
+**Stop** takes a shortcut. A second, small recogniser (Vosk, one model for English and one for Hindi) listens all the
+time for "stop" and "ruko" and doesn't wait for the end of the sentence. It knows the other commands too. When
+it knew only stop words, it took every third sentence for one of them. While the arm speaks, only this
+recogniser listens, so the arm doesn't react to its own voice.
 
 ## 5. Learning a movement
 

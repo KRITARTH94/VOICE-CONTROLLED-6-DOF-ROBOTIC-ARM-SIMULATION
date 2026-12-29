@@ -1,0 +1,191 @@
+group,sentence,expected
+english,Please go to your home position,go_to_pose home
+english,Return home,go_to_pose home
+english,Take the arm back home,go_to_pose home
+english,Stand up straight,go_to_pose upright
+english,Get into the upright position,go_to_pose upright
+english,Move to the left by twelve centimetres,move_by 0 0.12 0
+english,Shift right 7 cm,move_by 0 -0.07 0
+english,Go up a bit,move_by 0 0 0.02
+english,Lower the arm by five centimetres,move_by 0 0 -0.05
+english,Move ahead fifteen centimeters,move_by 0.15 0 0
+english,Go backwards by eight centimetres,move_by -0.08 0 0
+english,Move upward twenty centimetres,move_by 0 0 0.2
+english,Slide the arm left,move_by 0 0.05 0
+english,Rotate the base forty degrees to the left,move_joint joint_1 40
+english,Turn the wrist down fifteen degrees,move_joint joint_5 15
+english,Bend the elbow up twenty degrees,move_joint joint_3 -20
+english,Rotate joint four right by ten degrees,move_joint joint_4 10
+english,Turn your hand to the left sixty degrees,move_joint joint_6 -60
+english,Could you open your hand,gripper open
+english,Release the gripper,gripper open
+english,Shut the gripper,gripper close
+english,Close the claw please,gripper close
+english,Grab the green block,pick green_cube
+english,Lift the blue cube,pick blue_cube
+english,Take the red box,pick red_cube
+english,I want you to pick the blue one up,pick blue_cube
+english,Place it on the right side,place right
+english,Set it down in the centre,place middle
+english,Drop it,place
+english,Put the cube down on the left,place left
+english,Put the red cube on top of the green cube,stack red_cube green_cube
+english,Place the blue block onto the red block,stack blue_cube red_cube
+english,Draw a square,draw square
+english,Make a circle in the air,draw circle
+english,Wave at me,wave
+english,Say hello with a wave,wave
+english,Speed up a little,set_speed faster
+english,Slow down please,set_speed slower
+english,Do that again,repeat
+english,Repeat the last command,repeat
+english,Put up a wall on the left,wall add left
+english,Build a wall in the middle of the table,wall add middle
+english,Take the wall away,wall remove
+english,What are you able to do,help
+english,Which commands do you know,help
+english,Don't move,stop
+english,Stop right there,stop
+english,Pick up the green cube and then place it on the left,pick green_cube; place left
+english,Open the gripper then go home,gripper open; go_to_pose home
+english,Move up five centimetres then move right ten centimetres then close the gripper,move_by 0 0 0.05; move_by 0 -0.1 0; gripper close
+hindi,अपनी घर वाली जगह पर जाओ,go_to_pose home
+hindi,वापस घर चलो,go_to_pose home
+hindi,सीधे खड़े हो जाओ,go_to_pose upright
+hindi,खड़े हो जाओ,go_to_pose upright
+hindi,बाएँ तरफ़ दस सेंटीमीटर चलो,move_by 0 0.1 0
+hindi,दाहिनी ओर पंद्रह सेंटीमीटर जाओ,move_by 0 -0.15 0
+hindi,थोड़ा ऊपर जाओ,move_by 0 0 0.02
+hindi,नीचे आओ,move_by 0 0 -0.05
+hindi,आगे बढ़ो आठ सेंटीमीटर,move_by 0.08 0 0
+hindi,बारह सेंटीमीटर पीछे हटो,move_by -0.12 0 0
+hindi,बीस सेंटीमीटर ऊपर उठो,move_by 0 0 0.2
+hindi,हाथ को पाँच सेंटीमीटर नीचे ले जाओ,move_by 0 0 -0.05
+hindi,आधार को बाएँ तीस डिग्री घुमाओ,move_joint joint_1 30
+hindi,कोहनी को दस डिग्री ऊपर मोड़ो,move_joint joint_3 -10
+hindi,कलाई को बीस डिग्री नीचे घुमाओ,move_joint joint_5 20
+hindi,कंधे को पंद्रह डिग्री ऊपर करो,move_joint joint_2 -15
+hindi,हाथ को दाएँ नब्बे डिग्री घुमाओ,move_joint joint_6 90
+hindi,अपना हाथ खोल दो,gripper open
+hindi,पंजा खोलो,gripper open
+hindi,मुट्ठी बंद करो,gripper close
+hindi,पंजा बंद कर लो,gripper close
+hindi,हरा डिब्बा पकड़ो,pick green_cube
+hindi,नीले डिब्बे को उठा लो,pick blue_cube
+hindi,लाल वाला उठाओ,pick red_cube
+hindi,मेरे लिए हरा घन उठाओ,pick green_cube
+hindi,उसे बाईं ओर रख दो,place left
+hindi,इसे बीच में रखो,place middle
+hindi,इसे नीचे रख दो,place
+hindi,डिब्बे को दाईं तरफ़ रखो,place right
+hindi,नीले डिब्बे को लाल डिब्बे के ऊपर रख दो,stack blue_cube red_cube
+hindi,हरे डिब्बे पर लाल डिब्बा रखो,stack red_cube green_cube
+hindi,एक गोला बनाओ,draw circle
+hindi,हवा में चौकोर बनाकर दिखाओ,draw square
+hindi,हाथ हिलाओ,wave
+hindi,सबको हाथ हिलाकर नमस्ते करो,wave
+hindi,थोड़ा तेज़ चलो,set_speed faster
+hindi,रफ़्तार बढ़ाओ,set_speed faster
+hindi,गति कम करो,set_speed slower
+hindi,फिर से करो,repeat
+hindi,वही काम दोबारा करो,repeat
+hindi,मेज़ के बीच में एक दीवार खड़ी करो,wall add middle
+hindi,दाएँ तरफ़ दीवार लगा दो,wall add right
+hindi,वह दीवार हटा दो,wall remove
+hindi,आप क्या क्या कर सकते हैं,help
+hindi,मुझे बताओ तुम्हें क्या आता है,help
+hindi,रुक जाओ,stop
+hindi,हिलो मत,stop
+hindi,लाल डिब्बा उठाओ और फिर उसे बाएँ रख दो,pick red_cube; place left
+hindi,हाथ खोलो उसके बाद घर जाओ,gripper open; go_to_pose home
+hindi,दस सेंटीमीटर ऊपर जाओ फिर पाँच सेंटीमीटर आगे जाओ फिर रुको,stop
+mixed,ghar chale jao,go_to_pose home
+mixed,arm ko home pe le aao,go_to_pose home
+mixed,seedhe khade ho jao,go_to_pose upright
+mixed,baayen das centimeter jao,move_by 0 0.1 0
+mixed,daayen taraf thoda sa khisko,move_by 0 -0.02 0
+mixed,upar jao pachees cm,move_by 0 0 0.25
+mixed,paanch centimeter neeche karo,move_by 0 0 -0.05
+mixed,aage 6 cm move karo,move_by 0.06 0 0
+mixed,peeche ki taraf bees centimeter le jao,move_by -0.2 0 0
+mixed,left side mein 10 cm chalo,move_by 0 0.1 0
+mixed,arm को right में पाँच centimeter ले जाओ,move_by 0 -0.05 0
+mixed,base ko daayen pachas degree ghumao,move_joint joint_1 -50
+mixed,wrist ko upar das degree karo,move_joint joint_5 -10
+mixed,elbow ko thirty degree neeche mod do,move_joint joint_3 30
+mixed,joint 2 ko upar 20 degree ghumao,move_joint joint_2 -20
+mixed,gripper khol do,gripper open
+mixed,haath kholna,gripper open
+mixed,gripper ko band kar do,gripper close
+mixed,haath band kar lo,gripper close
+mixed,laal dabba utha lo,pick red_cube
+mixed,neela wala cube pakdo,pick blue_cube
+mixed,hara cube pick up karo,pick green_cube
+mixed,mujhe red cube uthake do,pick red_cube
+mixed,blue वाला block उठाओ,pick blue_cube
+mixed,isko left mein rakh do,place left
+mixed,cube ko beech mein rakho,place middle
+mixed,ise yahin neeche rakh do,place
+mixed,right side pe place kar do,place right
+mixed,red cube ko blue cube ke upar rakho,stack red_cube blue_cube
+mixed,green cube pe laal cube rakh do,stack red_cube green_cube
+mixed,hawa mein circle banao,draw circle
+mixed,ek chaukor banao hawa mein,draw square
+mixed,wave karke dikhao,wave
+mixed,sabko haath hila ke hello bolo,wave
+mixed,thoda jaldi karo,set_speed faster
+mixed,speed kam kar do,set_speed slower
+mixed,aur tez chalo,set_speed faster
+mixed,phir se karo,repeat
+mixed,last wala dobara karo,repeat
+mixed,beech mein wall add karo,wall add middle
+mixed,left side pe deewar bana do,wall add left
+mixed,wall ko remove kar do,wall remove
+mixed,deewar nikal do,wall remove
+mixed,tum kya kya kar sakte ho,help
+mixed,aap kaun se command samajhte ho,help
+mixed,arm ko roko,stop
+mixed,hilna mat,stop
+mixed,red cube uthao phir right mein rakho,pick red_cube; place right
+mixed,gripper kholo uske baad 10 cm upar jao,gripper open; move_by 0 0 0.1
+mixed,neela cube uthao aur phir beech mein rakh do phir home jao,pick blue_cube; place middle; go_to_pose home
+unrelated,What time is it,none
+unrelated,Tell me a joke,none
+unrelated,The red car is parked outside,none
+unrelated,I left my keys at home,none
+unrelated,Open the window,none
+unrelated,Close the door behind you,none
+unrelated,Pick up the phone,none
+unrelated,Turn on the lights,none
+unrelated,My hand hurts,none
+unrelated,The wall is painted blue,none
+unrelated,She went up the stairs,none
+unrelated,Play some music,none
+unrelated,How is the weather in Delhi,none
+unrelated,Turn down the volume,none
+unrelated,आज मौसम कैसा है,none
+unrelated,मुझे भूख लगी है,none
+unrelated,दरवाज़ा खोलो,none
+unrelated,टीवी बंद करो,none
+unrelated,मेरा घर दिल्ली में है,none
+unrelated,बिजली चली गई है,none
+unrelated,खाना कब बनेगा,none
+unrelated,लाल रंग मुझे पसंद है,none
+unrelated,वह कल ऊपर वाले कमरे में था,none
+unrelated,चाय बना दो,none
+unrelated,बच्चे बाहर खेल रहे हैं,none
+unrelated,किताब मेज़ पर रखी है,none
+unrelated,pankha band karo,none
+unrelated,light jala do,none
+unrelated,khana laga do,none
+unrelated,mera phone kahan hai,none
+unrelated,gaana bajao,none
+unrelated,kal school band hai,none
+unrelated,darwaza band kar do,none
+unrelated,mummy ko call karo,none
+unrelated,paani le aao,none
+unrelated,usne neeli shirt pehni hai,none
+unrelated,cricket match kaun jeeta,none
+unrelated,AC ki speed badhao,none
+unrelated,khidki kholo,none
+unrelated,ghar mein kaun hai,none

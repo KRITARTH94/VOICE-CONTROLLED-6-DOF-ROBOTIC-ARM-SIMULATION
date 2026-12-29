@@ -1,89 +1,89 @@
 model,voice,kind,said,heard,outcome
 vosk-model-small-en-in-0.4,en-us,command,go home,go home,right
 vosk-model-small-en-in-0.4,en-us,command,stand up,stand up,right
-vosk-model-small-en-in-0.4,en-us,command,faster,,refused
+vosk-model-small-en-in-0.4,en-us,command,faster,[unk] (),refused
 vosk-model-small-en-in-0.4,en-us,command,slower,slower,right
-vosk-model-small-en-in-0.4,en-us,command,stop,,refused
+vosk-model-small-en-in-0.4,en-us,command,stop,[unk] (),refused
 vosk-model-small-en-in-0.4,en-us,command,move left,move left,right
-vosk-model-small-en-in-0.4,en-us,command,move right ten centimeters,move right ten degrees,refused
-vosk-model-small-en-in-0.4,en-us,command,move forward five centimeters,move forward five degrees,refused
-vosk-model-small-en-in-0.4,en-us,command,move back twelve centimeters,move back twelve degrees,refused
-vosk-model-small-en-in-0.4,en-us,command,move up twenty centimeters,move up twenty degrees,refused
-vosk-model-small-en-in-0.4,en-us,command,move down three centimeters,move down on [unk] degrees,refused
-vosk-model-small-en-in-0.4,en-us,command,move left thirty five centimeters,move left thirty degrees,refused
-vosk-model-small-en-in-0.4,en-us,command,move up one centimeter,move up one ten degrees,refused
-vosk-model-small-en-in-0.4,en-us,command,turn the base left thirty degrees,turn [unk] [unk] left thirty degrees,refused
-vosk-model-small-en-in-0.4,en-us,command,turn the base right ninety degrees,right thirty degrees,refused
+vosk-model-small-en-in-0.4,en-us,command,move right ten centimeters,[unk] (move right ten degrees),refused
+vosk-model-small-en-in-0.4,en-us,command,move forward five centimeters,[unk] (move forward five degrees),refused
+vosk-model-small-en-in-0.4,en-us,command,move back twelve centimeters,[unk] (move back twelve degrees),refused
+vosk-model-small-en-in-0.4,en-us,command,move up twenty centimeters,[unk] (move up twenty degrees),refused
+vosk-model-small-en-in-0.4,en-us,command,move down three centimeters,[unk] (move down on degrees),refused
+vosk-model-small-en-in-0.4,en-us,command,move left thirty five centimeters,[unk] (move left thirty [unk] degrees),refused
+vosk-model-small-en-in-0.4,en-us,command,move up one centimeter,[unk] (move up one ten degrees),refused
+vosk-model-small-en-in-0.4,en-us,command,turn the base left thirty degrees,[unk] (turn left thirty degrees),refused
+vosk-model-small-en-in-0.4,en-us,command,turn the base right ninety degrees,[unk] (right thirty degrees),refused
 vosk-model-small-en-in-0.4,en-us,command,turn the shoulder up ten degrees,turn the shoulder up ten degrees,right
 vosk-model-small-en-in-0.4,en-us,command,turn the elbow down fifteen degrees,turn the elbow down fifteen degrees,right
 vosk-model-small-en-in-0.4,en-us,command,turn the forearm left forty five degrees,turn the forearm left forty five degrees,right
-vosk-model-small-en-in-0.4,en-us,command,turn the wrist up twenty degrees,turn the wrist up twenty [unk],refused
+vosk-model-small-en-in-0.4,en-us,command,turn the wrist up twenty degrees,[unk] (turn the wrist up twenty [unk]),refused
 vosk-model-small-en-in-0.4,en-us,command,turn the hand right sixty degrees,turn right thirty degrees,refused
-vosk-model-small-en-in-0.4,en-us,command,turn joint one left ten degrees,turn joint one left degrees,refused
+vosk-model-small-en-in-0.4,en-us,command,turn joint one left ten degrees,[unk] (turn joint one left degrees),refused
 vosk-model-small-en-in-0.4,en-us,command,open the hand,open the hand,right
 vosk-model-small-en-in-0.4,en-us,command,close the hand,close the hand,right
-vosk-model-small-en-in-0.4,en-us,command,open the gripper,open,right
-vosk-model-small-en-in-0.4,en-us,command,close the gripper,close the [unk],refused
-vosk-model-small-en-in-0.4,en-us,command,pick up the red cube,pick up the red cube,right
-vosk-model-small-en-in-0.4,en-us,command,pick up the green cube,pick up the green cube,right
-vosk-model-small-en-in-0.4,en-us,command,pick up the blue cube,pick up the blue cube,right
+vosk-model-small-en-in-0.4,en-us,command,open the gripper,[unk] (open),refused
+vosk-model-small-en-in-0.4,en-us,command,close the gripper,[unk] (close the [unk]),refused
+vosk-model-small-en-in-0.4,en-us,command,pick up the red cube,[unk] (take up the red cube),refused
+vosk-model-small-en-in-0.4,en-us,command,pick up the green cube,[unk] (take up the green cube),refused
+vosk-model-small-en-in-0.4,en-us,command,pick up the blue cube,[unk] (take up the blue cube),refused
 vosk-model-small-en-in-0.4,en-us,command,grab the red cube,grab the red cube,right
 vosk-model-small-en-in-0.4,en-us,command,put it down,put it down,right
-vosk-model-small-en-in-0.4,en-us,command,put it down on the left,put it down on [unk] left,refused
+vosk-model-small-en-in-0.4,en-us,command,put it down on the left,put it down on the left,right
 vosk-model-small-en-in-0.4,en-us,command,put it down on the right,put it down on the right,right
 vosk-model-small-en-in-0.4,en-us,command,put it down in the middle,put it down in the middle,right
-vosk-model-small-en-in-0.4,en-us,command,learn wave,,refused
-vosk-model-small-en-in-0.4,en-us,command,learn circle,[unk],refused
-vosk-model-small-en-in-0.4,en-us,command,save it,,refused
-vosk-model-small-en-in-0.4,en-us,command,forget it,,refused
-vosk-model-small-en-in-0.4,en-us,command,do wave,,refused
-vosk-model-small-en-in-0.4,en-us,command,do circle,claw,refused
-vosk-model-small-en-in-0.4,en-us,command,do wave at the blue cube,the blue cube,refused
-vosk-model-small-en-in-0.4,en-us,command,practise wave,[unk] wave,refused
-vosk-model-small-en-in-0.4,en-us,command,practise circle,[unk] circle,refused
-vosk-model-small-en-in-0.4,en-us,command,pick up the red cube then put it down on the right,pick up the red cube then put it down on the right,right
+vosk-model-small-en-in-0.4,en-us,command,learn wave,[unk] (),refused
+vosk-model-small-en-in-0.4,en-us,command,learn circle,[unk] ([unk]),refused
+vosk-model-small-en-in-0.4,en-us,command,save it,[unk] (),refused
+vosk-model-small-en-in-0.4,en-us,command,forget it,[unk] (),refused
+vosk-model-small-en-in-0.4,en-us,command,do wave,[unk] (),refused
+vosk-model-small-en-in-0.4,en-us,command,do circle,[unk] (claw),refused
+vosk-model-small-en-in-0.4,en-us,command,do wave at the blue cube,[unk] (the blue cube),refused
+vosk-model-small-en-in-0.4,en-us,command,practise wave,[unk] ([unk] wave),refused
+vosk-model-small-en-in-0.4,en-us,command,practise circle,[unk] ([unk] circle),refused
+vosk-model-small-en-in-0.4,en-us,command,pick up the red cube then put it down on the right,[unk] (take up the red cube then put it down on the right),refused
 vosk-model-small-en-in-0.4,en-us,command,go home then open the hand,go home then open the hand,right
-vosk-model-small-en-in-0.4,en-us,command,move up ten centimeters then move left,move up ten degrees [unk] left,refused
-vosk-model-small-en-in-0.4,en-us,nonsense,what is the weather today,,right
-vosk-model-small-en-in-0.4,en-us,nonsense,the quick brown fox jumps over the lazy dog,down,right
-vosk-model-small-en-in-0.4,en-us,nonsense,my name is robert,,right
-vosk-model-small-en-in-0.4,en-us,nonsense,can you make me some coffee,,right
-vosk-model-small-en-in-0.4,en-us,nonsense,bananas are yellow,,right
-vosk-model-small-en-in-0.4,en-us,nonsense,where did you put my keys,[unk],right
-vosk-model-small-en-in-0.4,en-us,nonsense,i would like a train ticket to london,,right
-vosk-model-small-en-in-0.4,en-us,nonsense,who won the football game,,right
-vosk-model-small-en-in-0.4,en-us,nonsense,happy birthday to you,right salute,right
-vosk-model-small-en-in-0.4,en-us,nonsense,the meeting starts at noon tomorrow,then [unk] [unk],right
-vosk-model-small-en-in-0.4,en-us,nonsense,please call my mother,please,right
-vosk-model-small-en-in-0.4,en-us,nonsense,seven green bottles,green,right
-vosk-model-small-en-in-0.4,en-us,nonsense,it is raining outside,up,right
-vosk-model-small-en-in-0.4,en-us,nonsense,she sells sea shells,shake,right
-vosk-model-small-en-in-0.4,en-us,nonsense,tell me a story,elbow [unk],right
-vosk-model-small-en-in-0.4,en-gb,command,go home,,refused
+vosk-model-small-en-in-0.4,en-us,command,move up ten centimeters then move left,[unk] (move up ten degrees move left),refused
+vosk-model-small-en-in-0.4,en-us,nonsense,what is the weather today,[unk] (),right
+vosk-model-small-en-in-0.4,en-us,nonsense,the quick brown fox jumps over the lazy dog,[unk] ([unk]),right
+vosk-model-small-en-in-0.4,en-us,nonsense,my name is robert,[unk] (),right
+vosk-model-small-en-in-0.4,en-us,nonsense,can you make me some coffee,[unk] (can you),right
+vosk-model-small-en-in-0.4,en-us,nonsense,bananas are yellow,[unk] (hello),right
+vosk-model-small-en-in-0.4,en-us,nonsense,where did you put my keys,[unk] ([unk]),right
+vosk-model-small-en-in-0.4,en-us,nonsense,i would like a train ticket to london,[unk] (),right
+vosk-model-small-en-in-0.4,en-us,nonsense,who won the football game,[unk] ([unk]),right
+vosk-model-small-en-in-0.4,en-us,nonsense,happy birthday to you,[unk] (right salute),right
+vosk-model-small-en-in-0.4,en-us,nonsense,the meeting starts at noon tomorrow,[unk] ([unk] [unk]),right
+vosk-model-small-en-in-0.4,en-us,nonsense,please call my mother,[unk] (please),right
+vosk-model-small-en-in-0.4,en-us,nonsense,seven green bottles,[unk] (green),right
+vosk-model-small-en-in-0.4,en-us,nonsense,it is raining outside,[unk] (up),right
+vosk-model-small-en-in-0.4,en-us,nonsense,she sells sea shells,[unk] (shake),right
+vosk-model-small-en-in-0.4,en-us,nonsense,tell me a story,[unk] (elbow [unk]),right
+vosk-model-small-en-in-0.4,en-gb,command,go home,[unk] (),refused
 vosk-model-small-en-in-0.4,en-gb,command,stand up,stand up,right
 vosk-model-small-en-in-0.4,en-gb,command,faster,faster,right
-vosk-model-small-en-in-0.4,en-gb,command,slower,,refused
+vosk-model-small-en-in-0.4,en-gb,command,slower,[unk] (),refused
 vosk-model-small-en-in-0.4,en-gb,command,stop,stop,right
-vosk-model-small-en-in-0.4,en-gb,command,move left,left,refused
-vosk-model-small-en-in-0.4,en-gb,command,move right ten centimeters,right ten centimeters,refused
-vosk-model-small-en-in-0.4,en-gb,command,move forward five centimeters,forward five centimeters,refused
+vosk-model-small-en-in-0.4,en-gb,command,move left,[unk] ([unk] left),refused
+vosk-model-small-en-in-0.4,en-gb,command,move right ten centimeters,[unk] (right ten centimeters),refused
+vosk-model-small-en-in-0.4,en-gb,command,move forward five centimeters,[unk] (forward five centimeters),refused
 vosk-model-small-en-in-0.4,en-gb,command,move back twelve centimeters,move back twelve centimeters,right
-vosk-model-small-en-in-0.4,en-gb,command,move up twenty centimeters,up twenty centimeters,refused
+vosk-model-small-en-in-0.4,en-gb,command,move up twenty centimeters,[unk] (up twenty centimeters),refused
 vosk-model-small-en-in-0.4,en-gb,command,move down three centimeters,move down three centimeters,right
 vosk-model-small-en-in-0.4,en-gb,command,move left thirty five centimeters,move left thirty five centimeters,right
-vosk-model-small-en-in-0.4,en-gb,command,move up one centimeter,up one centimeter,refused
+vosk-model-small-en-in-0.4,en-gb,command,move up one centimeter,[unk] (up one centimeter),refused
 vosk-model-small-en-in-0.4,en-gb,command,turn the base left thirty degrees,turn the base left thirty degrees,right
 vosk-model-small-en-in-0.4,en-gb,command,turn the base right ninety degrees,turn the base right ninety degrees,right
 vosk-model-small-en-in-0.4,en-gb,command,turn the shoulder up ten degrees,turn the shoulder up ten degrees,right
-vosk-model-small-en-in-0.4,en-gb,command,turn the elbow down fifteen degrees,the elbow down fifteen degrees,refused
+vosk-model-small-en-in-0.4,en-gb,command,turn the elbow down fifteen degrees,[unk] (the elbow down fifteen degrees),refused
 vosk-model-small-en-in-0.4,en-gb,command,turn the forearm left forty five degrees,turn the forearm left forty five degrees,right
 vosk-model-small-en-in-0.4,en-gb,command,turn the wrist up twenty degrees,turn the wrist up twenty degrees,right
-vosk-model-small-en-in-0.4,en-gb,command,turn the hand right sixty degrees,right sixty degrees,refused
+vosk-model-small-en-in-0.4,en-gb,command,turn the hand right sixty degrees,[unk] (right sixty degrees),refused
 vosk-model-small-en-in-0.4,en-gb,command,turn joint one left ten degrees,turn joint one left ten degrees,right
-vosk-model-small-en-in-0.4,en-gb,command,open the hand,,refused
-vosk-model-small-en-in-0.4,en-gb,command,close the hand,[unk] [unk],refused
-vosk-model-small-en-in-0.4,en-gb,command,open the gripper,,refused
-vosk-model-small-en-in-0.4,en-gb,command,close the gripper,,refused
+vosk-model-small-en-in-0.4,en-gb,command,open the hand,[unk] (),refused
+vosk-model-small-en-in-0.4,en-gb,command,close the hand,[unk] ([unk] [unk]),refused
+vosk-model-small-en-in-0.4,en-gb,command,open the gripper,[unk] (),refused
+vosk-model-small-en-in-0.4,en-gb,command,close the gripper,[unk] (close [unk] [unk]),refused
 vosk-model-small-en-in-0.4,en-gb,command,pick up the red cube,pick up the red cube,right
 vosk-model-small-en-in-0.4,en-gb,command,pick up the green cube,pick up the green cube,right
 vosk-model-small-en-in-0.4,en-gb,command,pick up the blue cube,pick up the blue cube,right
@@ -91,97 +91,97 @@ vosk-model-small-en-in-0.4,en-gb,command,grab the red cube,grab the red cube,rig
 vosk-model-small-en-in-0.4,en-gb,command,put it down,put it down,right
 vosk-model-small-en-in-0.4,en-gb,command,put it down on the left,put it down on the left,right
 vosk-model-small-en-in-0.4,en-gb,command,put it down on the right,put it down on the right,right
-vosk-model-small-en-in-0.4,en-gb,command,put it down in the middle,put it down [unk] [unk],refused
-vosk-model-small-en-in-0.4,en-gb,command,learn wave,,refused
-vosk-model-small-en-in-0.4,en-gb,command,learn circle,,refused
-vosk-model-small-en-in-0.4,en-gb,command,save it,,refused
-vosk-model-small-en-in-0.4,en-gb,command,forget it,,refused
-vosk-model-small-en-in-0.4,en-gb,command,do wave,,refused
-vosk-model-small-en-in-0.4,en-gb,command,do circle,claw,refused
-vosk-model-small-en-in-0.4,en-gb,command,do wave at the blue cube,the blue cube,refused
-vosk-model-small-en-in-0.4,en-gb,command,practise wave,[unk] wave,refused
-vosk-model-small-en-in-0.4,en-gb,command,practise circle,[unk] draw,refused
+vosk-model-small-en-in-0.4,en-gb,command,put it down in the middle,[unk] (put it down in [unk] middle),refused
+vosk-model-small-en-in-0.4,en-gb,command,learn wave,[unk] (),refused
+vosk-model-small-en-in-0.4,en-gb,command,learn circle,[unk] (),refused
+vosk-model-small-en-in-0.4,en-gb,command,save it,[unk] (),refused
+vosk-model-small-en-in-0.4,en-gb,command,forget it,forget it,right
+vosk-model-small-en-in-0.4,en-gb,command,do wave,wave,wrong action
+vosk-model-small-en-in-0.4,en-gb,command,do circle,[unk] (claw),refused
+vosk-model-small-en-in-0.4,en-gb,command,do wave at the blue cube,[unk] (the blue cube),refused
+vosk-model-small-en-in-0.4,en-gb,command,practise wave,[unk] ([unk] wave),refused
+vosk-model-small-en-in-0.4,en-gb,command,practise circle,[unk] ([unk] draw),refused
 vosk-model-small-en-in-0.4,en-gb,command,pick up the red cube then put it down on the right,pick up the red cube then put it down on the right,right
-vosk-model-small-en-in-0.4,en-gb,command,go home then open the hand,turn the hand,refused
-vosk-model-small-en-in-0.4,en-gb,command,move up ten centimeters then move left,up ten centimeters then move left,refused
-vosk-model-small-en-in-0.4,en-gb,nonsense,what is the weather today,,right
-vosk-model-small-en-in-0.4,en-gb,nonsense,the quick brown fox jumps over the lazy dog,down on down,right
+vosk-model-small-en-in-0.4,en-gb,command,go home then open the hand,[unk] (turn the [unk]),refused
+vosk-model-small-en-in-0.4,en-gb,command,move up ten centimeters then move left,[unk] (up ten centimeters then move left),refused
+vosk-model-small-en-in-0.4,en-gb,nonsense,what is the weather today,[unk] (),right
+vosk-model-small-en-in-0.4,en-gb,nonsense,the quick brown fox jumps over the lazy dog,[unk] ([unk] quick [unk] [unk] the not),right
 vosk-model-small-en-in-0.4,en-gb,nonsense,my name is robert,move forward,wrong action
-vosk-model-small-en-in-0.4,en-gb,nonsense,can you make me some coffee,,right
-vosk-model-small-en-in-0.4,en-gb,nonsense,bananas are yellow,,right
-vosk-model-small-en-in-0.4,en-gb,nonsense,where did you put my keys,,right
-vosk-model-small-en-in-0.4,en-gb,nonsense,i would like a train ticket to london,,right
-vosk-model-small-en-in-0.4,en-gb,nonsense,who won the football game,[unk],right
-vosk-model-small-en-in-0.4,en-gb,nonsense,happy birthday to you,,right
-vosk-model-small-en-in-0.4,en-gb,nonsense,the meeting starts at noon tomorrow,stop,needless stop
-vosk-model-small-en-in-0.4,en-gb,nonsense,please call my mother,please,right
-vosk-model-small-en-in-0.4,en-gb,nonsense,seven green bottles,green [unk],right
-vosk-model-small-en-in-0.4,en-gb,nonsense,it is raining outside,,right
-vosk-model-small-en-in-0.4,en-gb,nonsense,she sells sea shells,shake,right
-vosk-model-small-en-in-0.4,en-gb,nonsense,tell me a story,,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,go home,,refused
+vosk-model-small-en-in-0.4,en-gb,nonsense,can you make me some coffee,[unk] (),right
+vosk-model-small-en-in-0.4,en-gb,nonsense,bananas are yellow,[unk] (),right
+vosk-model-small-en-in-0.4,en-gb,nonsense,where did you put my keys,[unk] ([unk]),right
+vosk-model-small-en-in-0.4,en-gb,nonsense,i would like a train ticket to london,train dance,wrong action
+vosk-model-small-en-in-0.4,en-gb,nonsense,who won the football game,[unk] (),right
+vosk-model-small-en-in-0.4,en-gb,nonsense,happy birthday to you,[unk] (),right
+vosk-model-small-en-in-0.4,en-gb,nonsense,the meeting starts at noon tomorrow,[unk] (start),right
+vosk-model-small-en-in-0.4,en-gb,nonsense,please call my mother,[unk] (please [unk]),right
+vosk-model-small-en-in-0.4,en-gb,nonsense,seven green bottles,[unk] (green [unk]),right
+vosk-model-small-en-in-0.4,en-gb,nonsense,it is raining outside,[unk] (),right
+vosk-model-small-en-in-0.4,en-gb,nonsense,she sells sea shells,[unk] (shake help),right
+vosk-model-small-en-in-0.4,en-gb,nonsense,tell me a story,[unk] ([unk] store it),right
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,go home,[unk] (),refused
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,stand up,stand up,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,faster,faster,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,slower,[unk],refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,slower,[unk] ([unk]),refused
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,stop,stop,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,move left,move left,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,move right ten centimeters,move right ten centimeters,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,move forward five centimeters,move forward five centimeters,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,move back twelve centimeters,move back twelve centimeters,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,move up twenty centimeters,move up twenty centimeters,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,move down three centimeters,move down [unk] centimeters,refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,move down three centimeters,[unk] (move down [unk] centimeters),refused
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,move left thirty five centimeters,move left thirty five centimeters,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,move up one centimeter,move up one centimeter,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the base left thirty degrees,turn the base left thirty degrees,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the base right ninety degrees,[unk] right ninety degrees,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the shoulder up ten degrees,[unk] the shoulder up ten degrees,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the elbow down fifteen degrees,down fifteen degrees,refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the base left thirty degrees,[unk] ([unk] the base left thirty degrees),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the base right ninety degrees,[unk] ([unk] right ninety degrees),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the shoulder up ten degrees,[unk] ([unk] the shoulder up ten degrees),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the elbow down fifteen degrees,[unk] (down fifteen degrees),refused
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the forearm left forty five degrees,turn the forearm left forty five degrees,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the wrist up twenty degrees,turn the wrist up twenty degrees,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the hand right sixty degrees,right sixty degrees,refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn the hand right sixty degrees,[unk] (right sixty degrees),refused
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,turn joint one left ten degrees,turn joint one left ten degrees,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,open the hand,,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,close the hand,,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,open the gripper,,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,close the gripper,,refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,open the hand,[unk] (),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,close the hand,[unk] (clench),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,open the gripper,[unk] (),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,close the gripper,[unk] ([unk]),refused
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,pick up the red cube,pick up the red cube,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,pick up the green cube,pick up the green cube,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,pick up the blue cube,pick up the blue cube,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,grab the red cube,grab the red cube,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,put it down,forty,refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,put it down,[unk] (forty),refused
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,put it down on the left,put it down on the left,right
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,put it down on the right,put it down on the right,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,put it down in the middle,put it down in [unk] middle,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,learn wave,,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,learn circle,,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,save it,,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,forget it,,refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,put it down in the middle,[unk] (put it down in [unk] middle),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,learn wave,[unk] (),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,learn circle,[unk] (),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,save it,[unk] (),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,forget it,[unk] (),refused
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,do wave,do wave,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,do circle,claw,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,do wave at the blue cube,the blue cube,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,practise wave,[unk] wave,refused
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,practise circle,[unk] claw,refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,do circle,[unk] ([unk] claw),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,do wave at the blue cube,[unk] (the blue cube),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,practise wave,[unk] ([unk] wave),refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,practise circle,[unk] ([unk] claw),refused
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,pick up the red cube then put it down on the right,pick up the red cube then put it down on the right,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,command,go home then open the hand,,refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,command,go home then open the hand,[unk] (),refused
 vosk-model-small-en-in-0.4,en-gb-x-rp,command,move up ten centimeters then move left,move up ten centimeters then move left,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,what is the weather today,,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,the quick brown fox jumps over the lazy dog,down forty elbow [unk],right
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,what is the weather today,[unk] (),right
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,the quick brown fox jumps over the lazy dog,[unk] (the quick lower elbow [unk]),right
 vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,my name is robert,move forward,wrong action
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,can you make me some coffee,,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,bananas are yellow,,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,where did you put my keys,[unk] [unk],right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,i would like a train ticket to london,,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,who won the football game,,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,happy birthday to you,,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,the meeting starts at noon tomorrow,[unk] [unk],right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,please call my mother,please,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,seven green bottles,green [unk],right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,it is raining outside,up five,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,she sells sea shells,shake,right
-vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,tell me a story,,right
-vosk-model-small-en-us-0.15,en-us,command,go home,go,refused
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,can you make me some coffee,[unk] ([unk]),right
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,bananas are yellow,[unk] (turn [unk]),right
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,where did you put my keys,do pour,wrong action
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,i would like a train ticket to london,train dance,wrong action
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,who won the football game,[unk] (),right
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,happy birthday to you,[unk] (),right
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,the meeting starts at noon tomorrow,[unk] ([unk] stop),right
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,please call my mother,[unk] (please [unk]),right
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,seven green bottles,[unk] (green),right
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,it is raining outside,[unk] (up [unk]),right
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,she sells sea shells,[unk] (shake),right
+vosk-model-small-en-in-0.4,en-gb-x-rp,nonsense,tell me a story,[unk] (),right
+vosk-model-small-en-us-0.15,en-us,command,go home,[unk] (go),refused
 vosk-model-small-en-us-0.15,en-us,command,stand up,stand up,right
-vosk-model-small-en-us-0.15,en-us,command,faster,faster,right
+vosk-model-small-en-us-0.15,en-us,command,faster,[unk] ([unk]),refused
 vosk-model-small-en-us-0.15,en-us,command,slower,slower,right
 vosk-model-small-en-us-0.15,en-us,command,stop,stop,right
 vosk-model-small-en-us-0.15,en-us,command,move left,move left,right
@@ -218,28 +218,28 @@ vosk-model-small-en-us-0.15,en-us,command,save it,save it,right
 vosk-model-small-en-us-0.15,en-us,command,forget it,forget it,right
 vosk-model-small-en-us-0.15,en-us,command,do wave,do wave,right
 vosk-model-small-en-us-0.15,en-us,command,do circle,do circle,right
-vosk-model-small-en-us-0.15,en-us,command,do wave at the blue cube,do wave at the blue cube,right
+vosk-model-small-en-us-0.15,en-us,command,do wave at the blue cube,[unk] (do wave [unk] the blue cube),refused
 vosk-model-small-en-us-0.15,en-us,command,practise wave,practice wave,right
 vosk-model-small-en-us-0.15,en-us,command,practise circle,practice circle,right
 vosk-model-small-en-us-0.15,en-us,command,pick up the red cube then put it down on the right,pick up the red cube then put it down on the right,right
 vosk-model-small-en-us-0.15,en-us,command,go home then open the hand,go home then open the hand,right
 vosk-model-small-en-us-0.15,en-us,command,move up ten centimeters then move left,move up ten centimeters then move left,right
-vosk-model-small-en-us-0.15,en-us,nonsense,what is the weather today,one [unk] the elbow turn the,right
-vosk-model-small-en-us-0.15,en-us,nonsense,the quick brown fox jumps over the lazy dog,[unk] down [unk] stand shoulder [unk] nine,right
-vosk-model-small-en-us-0.15,en-us,nonsense,my name is robert,[unk] forearm it,right
-vosk-model-small-en-us-0.15,en-us,nonsense,can you make me some coffee,[unk],right
-vosk-model-small-en-us-0.15,en-us,nonsense,bananas are yellow,[unk] on the elbow,right
-vosk-model-small-en-us-0.15,en-us,nonsense,where did you put my keys,wave [unk] the [unk] [unk] nineteen,right
-vosk-model-small-en-us-0.15,en-us,nonsense,i would like a train ticket to london,[unk],right
-vosk-model-small-en-us-0.15,en-us,nonsense,who won the football game,[unk] one [unk] forty go,right
-vosk-model-small-en-us-0.15,en-us,nonsense,happy birthday to you,thirty move [unk],right
-vosk-model-small-en-us-0.15,en-us,nonsense,the meeting starts at noon tomorrow,[unk] the [unk] turn the middle,right
-vosk-model-small-en-us-0.15,en-us,nonsense,please call my mother,please go move,right
-vosk-model-small-en-us-0.15,en-us,nonsense,seven green bottles,seven green [unk],right
-vosk-model-small-en-us-0.15,en-us,nonsense,it is raining outside,[unk] it right up five,right
-vosk-model-small-en-us-0.15,en-us,nonsense,she sells sea shells,[unk],right
-vosk-model-small-en-us-0.15,en-us,nonsense,tell me a story,elbow up thirty,right
-vosk-model-small-en-us-0.15,en-gb,command,go home,go,refused
+vosk-model-small-en-us-0.15,en-us,nonsense,what is the weather today,[unk] (what do square [unk] turn the),right
+vosk-model-small-en-us-0.15,en-us,nonsense,the quick brown fox jumps over the lazy dog,[unk] ([unk] wave [unk] [unk] [unk] [unk] eighty nine),right
+vosk-model-small-en-us-0.15,en-us,nonsense,my name is robert,[unk] ([unk] the box),right
+vosk-model-small-en-us-0.15,en-us,nonsense,can you make me some coffee,[unk] (can you make leave it),right
+vosk-model-small-en-us-0.15,en-us,nonsense,bananas are yellow,[unk] (are yellow),right
+vosk-model-small-en-us-0.15,en-us,nonsense,where did you put my keys,[unk] (wave [unk] [unk] put nineteen),right
+vosk-model-small-en-us-0.15,en-us,nonsense,i would like a train ticket to london,[unk] (i will [unk] [unk] train take it learned),right
+vosk-model-small-en-us-0.15,en-us,nonsense,who won the football game,[unk] ([unk] one [unk] forty again),right
+vosk-model-small-en-us-0.15,en-us,nonsense,happy birthday to you,[unk] (thirty move [unk]),right
+vosk-model-small-en-us-0.15,en-us,nonsense,the meeting starts at noon tomorrow,[unk] (let me then start [unk] the [unk]),right
+vosk-model-small-en-us-0.15,en-us,nonsense,please call my mother,[unk] (please go move),right
+vosk-model-small-en-us-0.15,en-us,nonsense,seven green bottles,[unk] (seven green [unk]),right
+vosk-model-small-en-us-0.15,en-us,nonsense,it is raining outside,[unk] ([unk] it right up side),right
+vosk-model-small-en-us-0.15,en-us,nonsense,she sells sea shells,[unk] (keep eight cm),right
+vosk-model-small-en-us-0.15,en-us,nonsense,tell me a story,[unk] (tell me up store it),right
+vosk-model-small-en-us-0.15,en-gb,command,go home,[unk] (go),refused
 vosk-model-small-en-us-0.15,en-gb,command,stand up,stand up,right
 vosk-model-small-en-us-0.15,en-gb,command,faster,faster,right
 vosk-model-small-en-us-0.15,en-gb,command,slower,slower,right
@@ -260,8 +260,8 @@ vosk-model-small-en-us-0.15,en-gb,command,turn the forearm left forty five degre
 vosk-model-small-en-us-0.15,en-gb,command,turn the wrist up twenty degrees,turn the wrist up twenty degrees,right
 vosk-model-small-en-us-0.15,en-gb,command,turn the hand right sixty degrees,turn the hand right sixty degrees,right
 vosk-model-small-en-us-0.15,en-gb,command,turn joint one left ten degrees,turn joint one left ten degrees,right
-vosk-model-small-en-us-0.15,en-gb,command,open the hand,open the,right
-vosk-model-small-en-us-0.15,en-gb,command,close the hand,close [unk],refused
+vosk-model-small-en-us-0.15,en-gb,command,open the hand,[unk] (open the),refused
+vosk-model-small-en-us-0.15,en-gb,command,close the hand,[unk] (close [unk]),refused
 vosk-model-small-en-us-0.15,en-gb,command,open the gripper,open the gripper,right
 vosk-model-small-en-us-0.15,en-gb,command,close the gripper,close the gripper,right
 vosk-model-small-en-us-0.15,en-gb,command,pick up the red cube,pick up the red cube,right
@@ -278,31 +278,31 @@ vosk-model-small-en-us-0.15,en-gb,command,save it,save it,right
 vosk-model-small-en-us-0.15,en-gb,command,forget it,forget it,right
 vosk-model-small-en-us-0.15,en-gb,command,do wave,do wave,right
 vosk-model-small-en-us-0.15,en-gb,command,do circle,do circle,right
-vosk-model-small-en-us-0.15,en-gb,command,do wave at the blue cube,do wave up the blue cube,refused
+vosk-model-small-en-us-0.15,en-gb,command,do wave at the blue cube,[unk] (do wave to the blue cube),refused
 vosk-model-small-en-us-0.15,en-gb,command,practise wave,practice wave,right
 vosk-model-small-en-us-0.15,en-gb,command,practise circle,practice circle,right
 vosk-model-small-en-us-0.15,en-gb,command,pick up the red cube then put it down on the right,pick up the red cube then put it down on the right,right
-vosk-model-small-en-us-0.15,en-gb,command,go home then open the hand,go home then open the,right
+vosk-model-small-en-us-0.15,en-gb,command,go home then open the hand,[unk] (go home then open the),refused
 vosk-model-small-en-us-0.15,en-gb,command,move up ten centimeters then move left,move up ten centimeters then move left,right
-vosk-model-small-en-us-0.15,en-gb,nonsense,what is the weather today,one [unk] [unk] [unk] [unk],right
-vosk-model-small-en-us-0.15,en-gb,nonsense,the quick brown fox jumps over the lazy dog,move right forty [unk] seven [unk] [unk] on,right
-vosk-model-small-en-us-0.15,en-gb,nonsense,my name is robert,[unk],right
-vosk-model-small-en-us-0.15,en-gb,nonsense,can you make me some coffee,cube eight left [unk] it,right
-vosk-model-small-en-us-0.15,en-gb,nonsense,bananas are yellow,go,right
-vosk-model-small-en-us-0.15,en-gb,nonsense,where did you put my keys,grab the do [unk] ninety,right
-vosk-model-small-en-us-0.15,en-gb,nonsense,i would like a train ticket to london,[unk],right
-vosk-model-small-en-us-0.15,en-gb,nonsense,who won the football game,the one left forty [unk],right
-vosk-model-small-en-us-0.15,en-gb,nonsense,happy birthday to you,[unk] move [unk] [unk],right
-vosk-model-small-en-us-0.15,en-gb,nonsense,the meeting starts at noon tomorrow,eighteen thirty two [unk] elbow,right
-vosk-model-small-en-us-0.15,en-gb,nonsense,please call my mother,please [unk] move,right
-vosk-model-small-en-us-0.15,en-gb,nonsense,seven green bottles,seven green close,right
-vosk-model-small-en-us-0.15,en-gb,nonsense,it is raining outside,it right [unk] up five,right
-vosk-model-small-en-us-0.15,en-gb,nonsense,she sells sea shells,[unk],right
-vosk-model-small-en-us-0.15,en-gb,nonsense,tell me a story,elbow [unk],right
+vosk-model-small-en-us-0.15,en-gb,nonsense,what is the weather today,[unk] (what do wave to me),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,the quick brown fox jumps over the lazy dog,[unk] (quick right forty [unk] so [unk] the [unk] on),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,my name is robert,[unk] (move ninety [unk] it),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,can you make me some coffee,[unk] (can you make leave it),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,bananas are yellow,[unk] ([unk] the yellow),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,where did you put my keys,[unk] ([unk] the do [unk] ninety),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,i would like a train ticket to london,[unk] (i will block train take it [unk]),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,who won the football game,[unk] (the one left forty wall),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,happy birthday to you,[unk] ([unk] move [unk] [unk]),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,the meeting starts at noon tomorrow,[unk] (let me thing start bolo),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,please call my mother,[unk] (please [unk] move),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,seven green bottles,[unk] (seven green box on),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,it is raining outside,[unk] (it right side),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,she sells sea shells,[unk] (keep eight cm),right
+vosk-model-small-en-us-0.15,en-gb,nonsense,tell me a story,[unk] (tell me store it),right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,go home,go home,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,stand up,stand up,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,faster,faster,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,command,slower,slower,right
+vosk-model-small-en-us-0.15,en-gb-x-rp,command,slower,[unk] ([unk]),refused
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,stop,stop,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,move left,move left,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,move right ten centimeters,move right ten centimeters,right
@@ -313,15 +313,15 @@ vosk-model-small-en-us-0.15,en-gb-x-rp,command,move down three centimeters,move 
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,move left thirty five centimeters,move left thirty five centimeters,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,move up one centimeter,move up one centimeter,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,turn the base left thirty degrees,turn the base left thirty degrees,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,command,turn the base right ninety degrees,turn the base right ninety degrees,right
+vosk-model-small-en-us-0.15,en-gb-x-rp,command,turn the base right ninety degrees,[unk] ([unk] the base right ninety degrees),refused
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,turn the shoulder up ten degrees,turn the shoulder up ten degrees,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,turn the elbow down fifteen degrees,turn the elbow down fifteen degrees,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,turn the forearm left forty five degrees,turn the forearm left forty five degrees,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,turn the wrist up twenty degrees,turn the wrist up twenty degrees,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,command,turn the hand right sixty degrees,turn the right sixty degrees,refused
+vosk-model-small-en-us-0.15,en-gb-x-rp,command,turn the hand right sixty degrees,[unk] (turn the right sixty degrees),refused
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,turn joint one left ten degrees,turn joint one left ten degrees,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,command,open the hand,open the,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,command,close the hand,close the,right
+vosk-model-small-en-us-0.15,en-gb-x-rp,command,open the hand,[unk] (open the),refused
+vosk-model-small-en-us-0.15,en-gb-x-rp,command,close the hand,[unk] (close the),refused
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,open the gripper,open the gripper,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,close the gripper,close the gripper,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,pick up the red cube,pick up the red cube,right
@@ -338,24 +338,24 @@ vosk-model-small-en-us-0.15,en-gb-x-rp,command,save it,save it,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,forget it,forget it,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,do wave,do wave,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,do circle,do circle,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,command,do wave at the blue cube,do wave at the blue cube,right
+vosk-model-small-en-us-0.15,en-gb-x-rp,command,do wave at the blue cube,[unk] (do wave to the blue cube),refused
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,practise wave,practice wave,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,practise circle,practice circle,right
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,pick up the red cube then put it down on the right,pick up the red cube then put it down on the right,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,command,go home then open the hand,go home then open the,right
+vosk-model-small-en-us-0.15,en-gb-x-rp,command,go home then open the hand,[unk] (go home then open the),refused
 vosk-model-small-en-us-0.15,en-gb-x-rp,command,move up ten centimeters then move left,move up ten centimeters then move left,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,what is the weather today,one do wave at the,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,the quick brown fox jumps over the lazy dog,[unk] wave [unk] forty [unk] home [unk] the left on,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,my name is robert,middle the forearm it,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,can you make me some coffee,[unk],right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,bananas are yellow,[unk] [unk] [unk],right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,where did you put my keys,[unk] the put nineteen,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,i would like a train ticket to london,move right twenty cube [unk],right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,who won the football game,blue one left forty [unk],right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,happy birthday to you,[unk] eight,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,the meeting starts at noon tomorrow,eighteen [unk],right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,please call my mother,please [unk] move,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,seven green bottles,seven green close,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,it is raining outside,eighty three the up five,right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,she sells sea shells,[unk],right
-vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,tell me a story,[unk] [unk],right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,what is the weather today,[unk] (what do wave to me),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,the quick brown fox jumps over the lazy dog,[unk] (wave [unk] forty stop home [unk] the lay the [unk]),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,my name is robert,[unk] (middle drop it),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,can you make me some coffee,[unk] (can you make leave [unk] the),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,bananas are yellow,[unk] ([unk] the yellow),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,where did you put my keys,[unk] (wave the put nineteen),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,i would like a train ticket to london,[unk] (i will [unk] train the cube lao),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,who won the football game,[unk] (blue one left forty wall),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,happy birthday to you,[unk] ([unk]),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,the meeting starts at noon tomorrow,[unk] (let me the elbow),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,please call my mother,[unk] (please tall move),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,seven green bottles,[unk] (seven green box on),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,it is raining outside,[unk] (eighty three the up side),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,she sells sea shells,[unk] (keep eight cm),right
+vosk-model-small-en-us-0.15,en-gb-x-rp,nonsense,tell me a story,[unk] (tell me store it),right

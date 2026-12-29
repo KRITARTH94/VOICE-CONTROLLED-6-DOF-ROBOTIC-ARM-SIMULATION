@@ -1,0 +1,6 @@
+check,result,measured
+"typed sentences, english",INFO,"47 of 50 right (94.0%), 0 wrong actions"
+"typed sentences, hindi",INFO,"50 of 50 right (100.0%), 0 wrong actions"
+"typed sentences, mixed",INFO,"49 of 50 right (98.0%), 0 wrong actions"
+"typed sentences, all",PASS,"146 of 150 right (97.3%), 0 wrong actions"
+unrelated sentences,PASS,0 of 40 started an action

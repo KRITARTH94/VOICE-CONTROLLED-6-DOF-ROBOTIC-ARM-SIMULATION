@@ -34,7 +34,8 @@ PHRASES = [
     ('turn joint one left twenty degrees', [turn(1, 20)]),
     ('turn the base left one hundred and twenty degrees', [turn(1, 120)]),
     # gripper
-    ('open the gripper', [OPEN]), ('close the gripper', [CLOSE]), ('open the hand', [OPEN]), ('close', [CLOSE]),
+    ('open the gripper', [OPEN]), ('close the gripper', [CLOSE]), ('open the hand', [OPEN]),
+    ('close', None),      # open and close need the gripper or the hand
     # cubes
     ('pick up the red cube', [RED]), ('pick up the green cube', [GREEN]), ('grab the blue block', [BLUE]),
     ('pick the red cube up', [RED]), ('put it down', [C('place')]),
@@ -57,14 +58,35 @@ PHRASES = [
     ('[unk] left', None), ('left', None), ('ten centimetres', None), ('home sweet home', None),
     ('move', None), ('move left ten', None), ('move left ten degrees', None), ('move left many centimetres', None),
     ('move left zero centimetres', None), ('move left ten twenty centimetres', None), ('move sideways', None),
-    ("don't move left", None), ('do not go home', None), ('never open the gripper', None),
+    ("don't move left", [STOP]), ('do not go home', None), ('never open the gripper', None),
     ('turn left', None), ('turn the base up', None), ('turn the shoulder left ten degrees', None),
     ('turn the base left thirty', None), ('turn the base left thirty centimetres', None),
     ('turn joint seven left ten degrees', None), ('open the door', None), ('close your eyes', None),
     ('pick up the cube', None), ('pick up the yellow cube', None), ('pick up the red ball', None),
     ('pick up the red green cube', None), ('put it down on the moon', None), ('learn', None),
     ('learn banana', None), ('do wave at the yellow cube', None), ('do the dishes', None),
-    ('go home then', None), ('then go home', None), ('go home then banana', None),
-    ('banana then go home', None), ('go home then stand up then go home', None),
+    ('go home then', None), ('then go home', [HOME]), ('go home then banana', None),
+    ('banana then go home', None), ('go home then stand up then go home', [HOME, UP, HOME]),
     ('learn wave then save it', None), ('the red cube is nice', None), ('i went home', None),
+    # Hindi, in both scripts, and mixed
+    ('घर जाओ', [HOME]), ('ghar jao', [HOME]), ('लाल डिब्बा उठाओ', [RED]), ('laal dibba uthao', [RED]),
+    ('नीला क्यूब उठाओ', [BLUE]), ('green cube ko uthao', [GREEN]), ('दस सेंटीमीटर ऊपर जाओ', [move(z=0.10)]),
+    ('das centimeter upar jao', [move(z=0.10)]), ('बेस को बाएँ तीस डिग्री घुमाओ', [turn(1, 30)]),
+    ('gripper kholo', [OPEN]), ('हाथ बंद करो', [CLOSE]), ('इसको दाएँ रखो', [C('place', 'right')]),
+    ('laal cube uthao phir beech mein rakho', [RED, C('place', 'middle')]),
+    ('लाल डिब्बा उठाओ उसके बाद बाएँ रखो', [RED, C('place', 'left')]),
+    ('tez chalo', [C('set_speed', 'faster')]),
+    ('ruko', [STOP]), ('रुको', [STOP]), ('hilo mat', [STOP]), ('हिलो मत', [STOP]), ("don't move", [STOP]),
+    # new actions
+    ('stack the red cube on the blue cube', [C('stack', 'red_cube blue_cube')]),
+    ('laal dibba neele dibbe ke upar rakho', [C('stack', 'red_cube blue_cube')]),
+    ('draw a circle', [C('draw', 'circle')]), ('hawa mein gola banao', [C('draw', 'circle')]),
+    ('draw a square in the air', [C('draw', 'square')]), ('wave your hand', [C('wave')]),
+    ('add a wall in the middle', [C('wall', 'add middle')]), ('beech mein deewar lagao', [C('wall', 'add middle')]),
+    ('deewar hatao', [C('wall', 'remove')]), ('remove the wall', [C('wall', 'remove')]),
+    ('what can you do', [C('help')]), ('kya kar sakte ho', [C('help')]), ('repeat the last command', [C('repeat')]),
+    # sentences that sound like commands
+    ('pankha band karo', None), ('पंखा बंद करो', None), ('darwaza kholo', None), ('open the window', None),
+    ('dibba uthao', None), ('peela dibba uthao', None), ('आज मौसम कैसा है', None), ('mujhe bhookh lagi hai', None),
+    ('khana khao', None), ('turn off the light', None),
 ]

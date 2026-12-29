@@ -1,0 +1,336 @@
+intent,sentence
+none,hello there
+none,good morning
+none,how are you
+none,what is your name
+none,i am going home now
+none,i went home
+none,we are at home
+none,home sweet home
+none,my home is far away
+none,he stood up from the chair
+none,the red cube is nice
+none,the red cube is on the table
+none,i like the blue cube
+none,the green block is mine
+none,a red cube and a blue cube
+none,the box is empty
+none,open the book
+none,open the door
+none,open your eyes
+none,open the fridge
+none,open the file
+none,close the window
+none,close your eyes
+none,close the book
+none,close the tap
+none,close the shop
+none,shut the door
+none,shut up
+none,turn off the fan
+none,turn on the television
+none,turn off the light
+none,turn the page
+none,pick up the ball
+none,pick up my bag
+none,pick up the children from school
+none,pick a number
+none,take the bus
+none,take your medicine
+none,grab a coffee
+none,put on your shoes
+none,put the kettle on
+none,put the plates in the sink
+none,the wall is white
+none,there is a crack in the wall
+none,we need to paint the wall
+none,draw the curtains
+none,draw a cat
+none,make some tea
+none,make a phone call
+none,wave after wave hit the beach
+none,the waves are high today
+none,a square meal
+none,the circle of life
+none,drive faster than the bus
+none,the internet is slow
+none,my car is very fast
+none,he runs quickly
+none,the train is late
+none,save money
+none,save the planet
+none,i forgot my password
+none,forget about yesterday
+none,i want to learn english
+none,learn to cook
+none,do the dishes
+none,do your homework
+none,practise the piano
+none,practice makes perfect
+none,repeat after me
+none,say that again
+none,help is on the way
+none,can you help my brother
+none,what is the weather today
+none,what did you eat
+none,who are you
+none,where is the station
+none,when is the meeting
+none,tell me a story
+none,sing a song
+none,the quick brown fox
+none,happy birthday to you
+none,call my mother
+none,send an email
+none,bananas are yellow
+none,seven green bottles
+none,one two three
+none,ten minutes left
+none,it is on the left side of the road
+none,turn right at the traffic light
+none,go to the market
+none,go to sleep
+none,go to school
+none,come to the office
+none,move to a new house
+none,move your car
+none,the elevator goes up
+none,prices went up
+none,he fell down
+none,sit down
+none,calm down
+none,look up the word
+none,wake up
+none,hurry to the airport
+none,my left hand is cold
+none,my wrist is broken
+none,she raised her hand
+none,shoulder pain
+none,the elbow of the pipe
+none,base camp
+none,the robot is broken
+none,what a nice robot
+none,this arm is made of steel
+none,thank you
+none,thanks a lot
+none,yes
+none,no
+none,maybe
+none,okay good
+none,very nice
+none,i do not know
+none,let me think
+none,the cube root of nine
+none,place your order
+none,my place or yours
+none,drop me an email
+none,set the alarm
+none,set the table for dinner
+none,order a pizza
+none,set a timer for ten minutes
+none,ten degrees outside
+none,it is thirty degrees today
+none,two metres of cloth
+none,he is six feet tall
+none,आप कैसे हैं
+none,नमस्ते आप कैसे हो भाई
+none,तुम्हारा नाम क्या है
+none,आज बहुत गर्मी है
+none,आज बारिश होगी क्या
+none,मैं घर जा रहा हूँ
+none,मैं घर पर हूँ
+none,हमारा घर बड़ा है
+none,घर में मेहमान आए हैं
+none,खिड़की खोलो
+none,खिड़की बंद करो
+none,दरवाज़ा बंद करो
+none,किताब खोलो
+none,आँखें बंद करो
+none,मुँह बंद करो
+none,नल बंद कर दो
+none,पंखा चलाओ
+none,पंखा बंद कर दो
+none,लाइट बंद करो
+none,टीवी चालू करो
+none,मोबाइल उठाओ
+none,फ़ोन उठाओ
+none,कूड़ा उठाओ
+none,बच्चे को उठाओ
+none,गेंद उठाओ
+none,पानी दो
+none,पानी पी लो
+none,खाना खा लो
+none,रोटी बनाओ
+none,खाना बनाओ
+none,चाय पी लो
+none,दूध गर्म करो
+none,लाल गाड़ी आ रही है
+none,हरा रंग अच्छा है
+none,नीला आसमान सुंदर है
+none,लाल टमाटर ले आओ
+none,हरी सब्ज़ी खाओ
+none,दीवार पर घड़ी है
+none,दीवार पर रंग करो
+none,दीवार गंदी है
+none,हाथ धो लो
+none,मेरा हाथ दर्द कर रहा है
+none,उसके हाथ में किताब है
+none,ऊपर आसमान में तारे हैं
+none,नीचे वाली दुकान बंद है
+none,सीढ़ियों से नीचे मत गिरना
+none,दाएँ मुड़ने पर बैंक है
+none,बाएँ हाथ में दर्द है
+none,दस मिनट बाद आना
+none,दस रुपये दो
+none,पाँच लोग आए
+none,तीन दिन बाद
+none,गाड़ी तेज़ चल रही है
+none,बस तेज़ जा रही है
+none,समय क्या हुआ है
+none,कितने बजे हैं
+none,कल छुट्टी है
+none,मैं थक गया हूँ
+none,मुझे नींद आ रही है
+none,सो जाओ
+none,पढ़ाई करो
+none,होमवर्क करो
+none,स्कूल जाओ
+none,बाज़ार जाओ
+none,दुकान पर जाओ
+none,गाना गाओ
+none,गाना चलाओ
+none,कहानी सुनाओ
+none,चुप रहो
+none,बैठ जाओ
+none,शुक्रिया
+none,धन्यवाद
+none,हाँ
+none,नहीं
+none,ठीक है
+none,बहुत अच्छा
+none,शाबाश
+none,मम्मी को बुलाओ
+none,भाई कहाँ है
+none,कुर्सी आगे खिसकाओ
+none,मेज़ साफ़ करो
+none,कपड़े धो दो
+none,झाड़ू लगाओ
+none,चश्मा कहाँ रखा है
+none,चाबी मेज़ पर रख दो
+none,गोल मेज़ सुंदर है
+none,मुझे हिंदी सीखनी है
+none,अंग्रेज़ी सीखो
+none,पैसे बचाओ
+none,मैं भूल गया
+none,आधार कार्ड कहाँ है
+none,kaise ho
+none,kya haal hai
+none,tumhara naam kya hai
+none,aaj bahut garmi hai
+none,aaj mausam accha hai
+none,main ghar ja raha hoon
+none,main ghar pe hoon
+none,mera ghar bada hai
+none,ghar mein mehman hain
+none,ghar ka khana accha hai
+none,khidki band karo
+none,darwaza kholo
+none,kitaab kholo
+none,aankhen band karo
+none,light band karo
+none,light on karo
+none,tv band karo
+none,tv chalu karo
+none,fan chalao
+none,fan band kar do
+none,ac band karo
+none,ac on karo
+none,gaadi tez chal rahi hai
+none,gaadi ki speed zyada hai
+none,fan ki speed kam karo
+none,internet slow hai
+none,phone uthao
+none,phone charge karo
+none,mobile rakh do
+none,ball uthao
+none,kachra uthao
+none,bag uthao
+none,chai banao
+none,khana banao
+none,roti banao
+none,chai pila do
+none,doodh garam karo
+none,paani do
+none,paani band karo
+none,nal band karo
+none,laal gaadi aa rahi hai
+none,hara rang accha hai
+none,neela aasman sundar hai
+none,laal tamatar lao
+none,hari sabzi khao
+none,red colour mera favourite hai
+none,blue shirt pehno
+none,deewar par ghadi hai
+none,deewar gandi hai
+none,wall pe photo lagao
+none,haath dho lo
+none,mera haath dard kar raha hai
+none,left mein bank hai
+none,right side mein dukaan hai
+none,upar wale kamre mein jao
+none,neeche dukaan hai
+none,das minute ruk jayega
+none,das rupaye do
+none,paanch log aaye
+none,time kya hua hai
+none,kitne baje hain
+none,kal chutti hai
+none,main thak gaya hoon
+none,neend aa rahi hai
+none,so jao
+none,padhai karo
+none,homework karo
+none,school jao
+none,market jao
+none,office jao
+none,gaana gao
+none,music chalao
+none,kahani sunao
+none,chup raho
+none,baith jao
+none,shukriya
+none,dhanyavaad
+none,haan
+none,nahi
+none,theek hai
+none,bahut accha
+none,shabash
+none,mummy ko bulao
+none,bhai kahan hai
+none,kursi aage karo
+none,kapde dho do
+none,jhaadu lagao
+none,chabi table pe rakh do
+none,mujhe hindi seekhni hai
+none,english seekho
+none,paise bachao
+none,main bhool gaya
+none,match kaun jeeta
+none,cricket khelo
+none,movie dekho
+none,train kab aayegi
+none,doctor ko bulao
+none,bill pay karo
+none,email bhejo
+none,kal milte hain
+none,computer band karo
+none,laptop kholo
+none,bottle kholo
+none,dabba khaali hai
+none,dukaan band hai
+none,raasta band hai
+none,office band hai
+none,mera kaam ho gaya
+none,kya kar rahe ho
+none,kahan ja rahe ho
+none,kya tum khana khaoge

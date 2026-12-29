@@ -1,0 +1,122 @@
+kind,meaning,english,hindi
+colour,red,red,लाल laal lal रेड
+colour,green,green,हरा हरे हरी hara hare hari haraa ग्रीन
+colour,blue,blue,नीला नीले नीली neela neele neeli nila nile nili ब्लू
+other_colour,yellow,yellow,पीला पीले पीली peela peele peeli pila येलो
+other_colour,black,black,काला काले काली kaala kaale kaali kala ब्लैक
+other_colour,white,white,सफ़ेद safed सफेद व्हाइट वाइट
+other_colour,orange,orange,नारंगी narangi संतरी santri ऑरेंज
+other_colour,pink,pink purple,गुलाबी gulabi बैंगनी baingani पिंक पर्पल
+direction,left,left leftward leftwards,बाएँ बायें बाईं बायीं बाएं बाये बाँए बांए बाँयें baayen baaen bayen baaye baayein baayi baayin baen लेफ्ट लेफ़्ट
+direction,right,right rightward rightwards,दाएँ दायें दाईं दायीं दाएं दाये दाँए दांए दाँयें दाहिने दाहिनी दाहिना daayen daaen dayen daaye daayein daayi daayin daen daahine dahine dahini daahini राइट राईट
+direction,forward,forward forwards ahead,आगे aage age फॉरवर्ड फ़ॉरवर्ड फारवर्ड
+direction,back,back backward backwards,पीछे peeche piche peechhe pichhe बैक बैकवर्ड
+direction,up,up upward upwards raise,ऊपर उपर upar uper oopar ooper अप
+direction,down,down downward downwards lower,नीचे निचे neeche niche neechey nichay डाउन
+place,middle,middle center centre,बीच बिच beech bich मध्य madhya मिडल सेंटर
+joint,joint_1,base,आधार aadhaar aadhar adhar बेस
+joint,joint_2,shoulder,कंधा कंधे कन्धा कन्धे kandha kandhe शोल्डर
+joint,joint_3,elbow,कोहनी कोहनि kohni kohani एल्बो
+joint,joint_4,forearm,बाजू बाज़ू baaju baazu bazu फोरआर्म
+joint,joint_5,wrist,कलाई kalai kalaai kalayi रिस्ट
+word,joint,joint,जॉइंट ज्वाइंट जोड़ jod jodh
+word,hand,hand palm,हाथ हाथों हथेली haath hath haat hatheli हैंड
+word,gripper,gripper grip claw grippers,पंजा पंजे मुट्ठी मुठ्ठी चिमटा panja panje mutthi muthi chimta ग्रिपर ग्रीपर ग्रिप क्लॉ
+word,arm,arm robot,रोबोट आर्म robo भुजा bhuja
+word,cube,cube cubes block box brick,डिब्बा डिब्बे डब्बा डब्बे घन क्यूब ब्लॉक बॉक्स dibba dibbe dabba dabbe dibbaa ghan kyub
+word,wall,wall walls barrier,दीवार दिवार दीवाल दीवारें deewar diwar deewaar divar deewal वॉल वाल
+word,home,home,घर ghar होम
+word,upright,upright straight stand vertical standing,सीधे सीधा सीधी खड़े खड़ा खड़ी seedhe seedha seedhi sidhe sidha khade khada khadi स्टैंड
+word,circle,circle circular round,गोला गोल गोले gola gol gole सर्कल सर्किल
+word,square,square,चौकोर वर्ग chaukor chokor chaukaur varg स्क्वायर स्क्वेयर
+word,wave,wave waving,वेव
+word,greet,hello hi bye greet greeting,नमस्ते नमस्कार namaste namaskar हेलो हैलो बाय
+word,shake_hand,,हिलाओ हिला हिलाकर हिलाके हिलाना हिलाते hilao hila hilakar hilake hilana hilate
+word,speed,speed pace,रफ़्तार रफ्तार गति raftaar raftar gati स्पीड
+word,fast,fast faster quick quicker quickly hurry accelerate,तेज़ तेज तेज़ी जल्दी tez tej tezi tezz jaldi फास्ट फ़ास्ट फास्टर
+word,slow,slow slower slowly,धीरे धीमे धीमा धीमी आहिस्ता dheere dhire dheeme dheema dhima aahista स्लो स्लोअर स्लोली
+word,little,bit little slightly,थोड़ा थोड़ी थोड़े ज़रा जरा thoda thodi thode zara jara thora
+word,again,again repeat once more,दोबारा दुबारा वापिस dobara dubara dobaara दोहराओ dohrao रिपीट अगेन
+word,wala,one,वाला वाले वाली wala wale wali vala vale
+word,on_hindi,,पर पे par pe per
+word,on_english,on onto upon atop over,ऑन
+word,it,it this that,इसे इसको उसे उसको यह ये वह वो ise isko use usko isse yeh ye woh vo usse
+word,put,put place set keep drop stack,रख रखो रखना रखिए रखकर रखें rakh rakho rakhna rakhiye rakhe rakhdo rakhde प्लेस पुट
+word,negation,not never dont don't doesn't won't cannot,मत नहीं नही mat nahi nahin nai
+word,go,move go shift slide,हिलो हिलना चलो हिल hilo hilna hil chalo मूव
+word,stop,stop halt freeze,रुको रुक रुकना रुकिए रुकिये रुका रोको रोक रोकना रोकिए रोकें रूको रूक ठहरो ठहर स्टॉप स्टाप हॉल्ट ruko ruk rukna rukiye rukja rukjao rukko rooko rook roko rok rokna rokiye roken thehro thahro tehro thehar
+word,enough,enough,बस bas
+unit,cm,centimetre centimetres centimeter centimeters cm cms centi,सेंटीमीटर सेंटिमीटर सेन्टीमीटर सेमी सेंटी सेंटीमीटर्स सेंमी सेन्टिमीटर senti sentimeter santimeter centemeter
+unit,mm,millimetre millimetres millimeter millimeters mm,मिलीमीटर मिमी मिलिमीटर milimeter
+unit,m,metre metres meter meters,मीटर mitar
+unit,degree,degree degrees deg,डिग्री डिगरी digri degri डिग्रीज
+skill,wave,wave,वेव
+skill,circle,circle,सर्कल सर्किल
+skill,square,square,स्क्वायर स्क्वेयर
+skill,dance,dance,डांस डान्स नाच naach
+skill,salute,salute,सलाम सैल्यूट salaam
+skill,pour,pour,पोर
+skill,swing,swing,स्विंग
+skill,reach,reach,रीच
+skill,push,push,पुश
+skill,shake,shake,शेक
+skill,sweep,sweep,स्वीप
+skill,paint,paint,पेंट
+skill,greet,greet,ग्रीट
+skill,draw,draw,ड्रॉ
+skill,spiral,spiral,स्पाइरल
+number,0,zero,शून्य shunya
+number,0.5,half,आधा aadha
+number,1,one,एक ek वन
+number,1.5,,डेढ़ डेढ dedh derh
+number,2,two,दो do टू
+number,2.5,,ढाई dhai dhaai
+number,3,three,तीन teen tin थ्री
+number,4,four,चार chaar char फोर
+number,5,five,पाँच पांच पाच paanch panch paach फाइव
+number,6,six,छह छः छे छ chhah chhe chah che cheh सिक्स
+number,7,seven,सात saat sat सेवन
+number,8,eight,आठ aath एट
+number,9,nine,नौ nau नाइन
+number,10,ten,दस das dus टेन
+number,11,eleven,ग्यारह gyarah gyara
+number,12,twelve,बारह baarah barah bara
+number,13,thirteen,तेरह terah tera
+number,14,fourteen,चौदह chaudah choudah
+number,15,fifteen,पंद्रह पन्द्रह पंदरह pandrah pandra फिफ्टीन
+number,16,sixteen,सोलह solah
+number,17,seventeen,सत्रह satrah
+number,18,eighteen,अठारह atharah atthara
+number,19,nineteen,उन्नीस unnis unnees
+number,20,twenty,बीस bees bis ट्वेंटी
+number,21,,इक्कीस ikkees ikkis
+number,22,,बाईस बाइस baees bais
+number,23,,तेईस तेइस teis tees-teen
+number,24,,चौबीस chaubees chaubis
+number,25,,पच्चीस पचीस pachees pachis pacchis
+number,26,,छब्बीस chhabbees chabbis
+number,27,,सत्ताईस sattais
+number,28,,अट्ठाईस अठाईस atthais athais
+number,29,,उनतीस unatis untees
+number,30,thirty,तीस tees tis थर्टी
+number,35,,पैंतीस paintees paintis
+number,40,forty,चालीस chalees chalis फोर्टी
+number,45,,पैंतालीस paintalees paintalis
+number,50,fifty,पचास pachaas pachas फिफ्टी
+number,55,,पचपन pachpan
+number,60,sixty,साठ saath sath सिक्सटी
+number,65,,पैंसठ painsath
+number,70,seventy,सत्तर sattar सेवेंटी
+number,75,,पचहत्तर pachhattar pachattar
+number,80,eighty,अस्सी assi एटी
+number,85,,पचासी pachasi
+number,90,ninety,नब्बे nabbe nabe नाइंटी
+number,95,,पचानवे pachanve
+number,100,hundred,सौ sau हंड्रेड
+word,remove,remove delete erase clear away rid,हटाओ हटा हटाना हटाइए निकालो निकाल गिरा गिराओ तोड़ तोड़ो मिटा मिटाओ hatao hata hatana nikalo nikaal nikal gira girao tod todo mita mitao रिमूव डिलीट
+word,open,open release loosen unclench,खोलो खोल खोलना खोलिए kholo khol kholna kholiye ढीला dheela ओपन
+word,close,close shut squeeze tighten clench closed,बंद बन्द band bandh क्लोज
+word,more,increase more higher accelerate,बढ़ाओ बढ़ा बढ़ा badhao badha zyada ज़्यादा ज्यादा
+word,less,decrease reduce less,कम घटाओ घटा kam ghatao ghata
+hindi_word,,,को में से का की के कर करो करें कीजिए करना करके दो दे देना है हो जाओ जा जाना चल चलो ले लो लेना आओ आ तरफ़ तरफ ओर साइड में और मुझे तुम आप क्या कैसे मेरा मेरे अपना अपने अपनी उठाओ उठा उठो पकड़ो पकड़ खोलो खोल खोलना बंद लगाओ लगा हटाओ हटा बनाओ बना घुमाओ घुमा बढ़ो बढ़ाओ बताओ सकते सीखो याद भूल
+hindi_word,,,ko mein me ka ki ke kar karo karen kijiye karna karke hai ho jao ja jana chal le lo lena aao aa taraf or aur mujhe tum aap kya kaise mera mere apna apne apni uthao utha utho pakdo pakad kholo khol kholna band lagao laga hatao hata banao bana ghumao ghuma sakte seekho yaad bhool dikhao badho badhao wahi yahin jaldi raha se

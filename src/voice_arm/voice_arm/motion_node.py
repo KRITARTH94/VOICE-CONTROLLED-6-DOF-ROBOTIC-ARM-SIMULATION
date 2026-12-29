@@ -10,6 +10,10 @@ go_to_joints                          six angles (rad)    move to joint angles
 gripper          open / close
 pick             red_cube ...
 place            left / middle / right, or x y as values  put down the held object
+stack            red_cube blue_cube                       put the first cube on the second
+draw             circle / square                          draw it in the air
+wave                                                      wave with the hand
+wall             add left / add middle / add right / remove    a wall on the table
 run_trajectory                        (trajectory field)  check a path, then follow it
 check_trajectory                      (trajectory field)  only check it
 set_speed        faster / slower, or 0.1 to 1.0 as value
@@ -30,10 +34,13 @@ from scipy.spatial.transform import Rotation
 from std_srvs.srv import Trigger
 from voice_arm_interfaces.action import ArmCommand
 
+from . import shapes
 from .driver import Driver
 from .errors import MotionError, Stopped
+from .gazebo import add_wall, remove_model
 from .kinematics import ARM_JOINTS
 from .listener import Listener
+from .objects import CUBES, TABLE_TOP, WALL_SIZE, WALLS
 from .path_check import check_trajectory
 from .pick_place import PickPlace
 from .planner import NAMED_POSES, Planner
@@ -57,6 +64,8 @@ class MotionNode(Node):
             'move_joint': self.move_joint, 'go_to_joints': self.go_to_joints, 'gripper': self.gripper,
             'pick': lambda r: self.hand.pick(r.target),
             'place': lambda r: self.hand.place(r.target, list(r.values)),
+            'stack': lambda r: self.hand.stack(r.target),
+            'draw': self.draw, 'wave': self.wave, 'wall': self.wall,
             'run_trajectory': self.run_trajectory, 'check_trajectory': self.check_only,
             'set_speed': self.set_speed,
         }
@@ -165,6 +174,67 @@ class MotionNode(Node):
         wanted = self.planner.speed * change if change else self.numbers(request, 1)[0]
         self.planner.speed = float(np.clip(wanted, 0.1, 1.0))
         return f'Speed {round(100 * self.planner.speed)} percent.'
+
+    # --- shapes and walls ----------------------------------------------------------------------
+
+    def draw(self, request):
+        if request.target not in ('circle', 'square'):
+            raise MotionError('I can draw a circle or a square.')
+        self.follow(shapes.drawing(self.planner, request.target, self.driver.q()))
+        return f'That was a {request.target}.'
+
+    def wave(self, _):
+        if self.table.held:
+            raise MotionError('I need my hand free to wave. Let me put the cube down first.')
+        before = self.driver.q()
+        self.follow(shapes.waving())
+        self.driver.run(self.planner.plan_joints(self.driver.q(), before))
+        return 'Hello!'
+
+    def follow(self, q):
+        """Check a path of joint angles, go to its start and follow it."""
+        path = shapes.trajectory(q, shapes.STEP, self.planner.kinematics.max_velocity)
+        check_trajectory(self.planner, path)
+        self.driver.run(self.planner.plan_joints(self.driver.q(), q[0]))
+        self.driver.run(path)
+
+    def wall(self, request):
+        action, _, place = request.target.partition(' ')
+        if action == 'remove':
+            there = [name for name in WALLS if name in self.table.poses]
+            if not there:
+                raise MotionError('There is no wall on the table.')
+            for name in there:
+                remove_model(name)
+                self.table.wait_for(name, False)
+            self.table.update()
+            return 'The wall is gone.'
+        name = f'wall_{place}'
+        if action != 'add' or name not in WALLS:
+            raise MotionError('I can add or remove a wall on the table.')
+        if name in self.table.poses:
+            raise MotionError('There is already a wall.')
+        self.make_room(name)
+        add_wall(name)
+        self.table.wait_for(name, True)
+        self.table.update()
+        return 'The wall is there.'
+
+    def make_room(self, name):
+        """Refuse if a cube or the arm is where the wall would stand."""
+        x, y = WALLS[name]
+        for cube in CUBES:
+            offset = np.abs(self.table.position(cube)[:2] - (x, y)) - np.array(WALL_SIZE[:2]) / 2
+            if cube != self.table.held and (offset < 0.03).all():
+                raise MotionError(f'The {cube.replace("_", " ")} is already there.')
+        # A little bigger than the wall, so the arm doesn't stand right next to it either.
+        size = [s + 0.03 for s in WALL_SIZE]
+        self.planner.set_box(name, [x, y, TABLE_TOP + WALL_SIZE[2] / 2], [0, 0, 0, 1], size)
+        try:
+            if self.planner.in_collision(self.driver.q()):
+                raise MotionError('My arm is in that place. Let me go home first.')
+        finally:
+            self.planner.remove_box(name)
 
     # --- learned paths -------------------------------------------------------------------------
 

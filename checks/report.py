@@ -19,12 +19,12 @@ def word(passed):
     return 'INFO' if passed is None else 'PASS' if passed else 'FAIL'
 
 
-def report(results):
+def report(results, part=''):
     """results: list of (name, passed, detail); passed is None for a number that is only informative.
     Returns the exit code, 0 if nothing failed."""
     for name, passed, detail in results:
         print(f'{word(passed)}  {name}: {detail}')
-    script = os.path.splitext(os.path.basename(sys.argv[0]))[0]
+    script = os.path.splitext(os.path.basename(sys.argv[0]))[0] + (part and f'_{part}')
     save_rows(f'checks/{script}.csv', ['check', 'result', 'measured'],
               [[name, word(passed), detail] for name, passed, detail in results])
     sys.stdout.flush()

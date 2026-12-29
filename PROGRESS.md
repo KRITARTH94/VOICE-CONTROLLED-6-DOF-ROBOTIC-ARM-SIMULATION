@@ -104,14 +104,44 @@ heard. Nobody has looked at the windows yet either.
   without windows got 27 of 27 steps right in 127 s. The longer simulation checks were not repeated there.
 - After each finished phase from now on: update the README and this file, commit and push.
 
-## Next version: Hindi and English voice control, then learned path planning (NOT STARTED)
+## Next version, part 1: voice control in Hindi and English (IN PROGRESS)
 
 - 2026-12-29: the GitHub repository is now called `VOICE-CONTROLLED-6-DOF-ROBOTIC-ARM-SIMULATION` (the old one, renamed).
-- The microphone gives pure silence in the VM: every sample is 0 on both inputs, although Ubuntu's own
-  settings are fine. VirtualBox or the host computer probably blocks it. Next: shut the VM down fully, enable
-  audio input in VirtualBox, and test again.
-- After that: the tool that records 45 test sentences, and the comparison of four speech recognisers.
-- No code of this version has been written yet.
+- The microphone works since audio input was enabled in VirtualBox (before that, every sample was 0).
+
+Done and checked:
+- **Understanding.** A small text classifier plus word lists for the details. Test set that was never used for
+  training: 146 of 150 sentences right (97.3%; English 47, Hindi script 50, mixed 49 of 50 each), 0 wrong
+  actions; 0 of 40 unrelated sentences start anything.
+- **New actions.** Circle, square, wave, stack, walls, repeat, help. 11 of 11 checks pass in the simulation:
+  shapes within 3 mm, stacking 0.9 mm off, walls moved by 0.03 mm at most.
+- **Stop words while listening.** At rest 0.4 s after "stop" and 0.7 s after "ruko" (computer voices).
+- Simulation speed while listening: 0.96 of real time without the window.
+
+Not good enough or not tested yet:
+- **Speech recognition with a real voice: not tested.** The 45 test sentences have to be recorded first
+  (`python checks/record_sentences.py`). Until then no speech engine has been chosen by measurement.
+- With computer voices the live mode understood 0 of 6 commands. Whisper can't make sense of espeak-ng, so this
+  says little about a real voice, but the time from speech to movement couldn't be measured either.
+- The stop listener hears 5 of 10 computer-made stop words by itself: all English ones and "स्टॉप", but not espeak's
+  "रुको". It gives 0 false alarms in 153 other sentences.
+- The live test in the Gazebo window (`./run_demo.sh --live-test`) has not been done.
+
+- Vosk, one of the four speech engines, understands 120 of 135 English computer-made commands (88.9%). That is
+  below the target of 90% (it was 96% with the old, smaller list of commands). No wrong actions, and 0 of 45
+  nonsense recordings move the arm. It is not the engine in use at the moment.
+
+Problems found on the way:
+- The stop listener first knew only stop words, and took 49 of 153 other sentences for one. Now it knows all
+  commands, so it can tell them apart.
+- The arm knocked over a wall while carrying a cube. The planned path was free, but by only 2 to 4 mm, and the
+  arm doesn't follow a path that exactly at full speed. Every travel move now keeps 15 mm from everything if possible.
+- The side walls stood where the arm needs to be to reach the cubes behind them. They moved by 4 and 3 cm.
+- The whole VM froze for up to 16 s at a time on 2026-12-29. A plain timer stopped at the same moments as the
+  simulation, and Ubuntu's log shows processor stalls. Two checks failed in such runs (sentences to movements, and
+  learning by voice) and passed when repeated. The cause is probably outside the VM, on the host computer.
+- Two simulations at once run at 0.52 and 0.38 of real time instead of 0.82 for one, so the checks
+  stay one after another. Downloads also slow the simulation down.
 
 ## Differences from the original plan
 - The address of the Lyrical install page in the plan returned 404 on 2026-12-28, because the page has

@@ -1,0 +1,21 @@
+language,sentence,roman,expected
+english,Go home,,go_to_pose home
+english,Move up five centimetres,,move_by 0 0 0.05
+english,Pick up the red cube,,pick red_cube
+english,Put it down on the left,,place left
+english,Turn the base right twenty degrees,,move_joint joint_1 -20
+english,Close the gripper,,gripper close
+english,Draw a circle,,draw circle
+english,Go faster,,set_speed faster
+english,Wave,,wave
+english,Stop,,stop
+hindi,घर जाओ,ghar jao,go_to_pose home
+hindi,हरा क्यूब उठाओ,hara cube uthao,pick green_cube
+hindi,इसको दाएँ तरफ रखो,isko daayen taraf rakho,place right
+hindi,पाँच सेंटीमीटर ऊपर जाओ,paanch centimetre upar jao,move_by 0 0 0.05
+hindi,बेस को बाएँ तीस डिग्री घुमाओ,base ko baayen tees degree ghumao,move_joint joint_1 30
+hindi,हाथ खोलो,haath kholo,gripper open
+hindi,घर जाओ,ghar jao,go_to_pose home
+hindi,बीच में दीवार लगाओ,beech mein deewar lagao,wall add middle
+hindi,दीवार हटाओ,deewar hatao,wall remove
+hindi,रुको,ruko,stop

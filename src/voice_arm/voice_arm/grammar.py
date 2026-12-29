@@ -4,6 +4,8 @@ Vosk is told every phrase in advance. It then only has to choose between these i
 English words, which makes it far more reliable. Anything else comes back as "[unk]" (unknown).
 """
 from .commands import JOINTS, SKILL_NAMES
+from .intent import examples
+from .words import DEVANAGARI, split_words
 
 UNKNOWN = '[unk]'
 COLOURS = ('red', 'green', 'blue')
@@ -60,13 +62,45 @@ def joined_commands():
     return [f'{a} then {b}' for a in first for b in first if a != b]
 
 
-def phrases(knows_word):
-    """All phrases the model can hear, plus the words it doesn't know. knows_word(word) -> bool."""
-    unknown, usable = set(), []
+STOP_ENGLISH = ['stop', 'stop stop', 'please stop', "don't move", 'halt']
+STOP_HINDI = ['रुको', 'रुक जाओ', 'रुको रुको', 'रुक', 'रोको', 'हिलो मत', 'मत हिलो', 'ठहरो', 'स्टॉप']
+
+
+def english_phrases():
     # "stop" and "then" stand alone as well, so they can appear anywhere in a sentence.
-    for phrase in ['stop', 'then', 'please', *single_commands(), *joined_commands()]:
+    # Hindi in Roman letters is left out: this model would only mistake English words for it.
+    mine = [s.lower() for intent, s in examples()
+            if intent != 'none' and s.isascii() and not any(w.hindi for w in split_words(s))]
+    return ['then', 'please', *STOP_ENGLISH, *single_commands(), *joined_commands(), *mine]
+
+
+COLOUR_WORDS = [('लाल', 'लाल', 'लाल'), ('हरा', 'हरे', 'हरी'), ('नीला', 'नीले', 'नीली'), ('रेड',) * 3, ('ग्रीन',) * 3,
+                ('ब्लू',) * 3]
+WAYS = 'बाएं दाएं ऊपर नीचे आगे पीछे लेफ्ट राइट'.split()
+HINDI_NUMBERS = ('एक दो तीन चार पांच छह सात आठ नौ दस बारह पंद्रह बीस पच्चीस तीस चालीस पचास साठ '
+                 'नब्बे टेन ट्वेंटी थर्टी').split()
+
+
+def hindi_phrases():
+    mine = [s for intent, s in examples() if intent != 'none' and DEVANAGARI.search(s)]
+    out = ['फिर', 'उसके बाद', 'और फिर', *STOP_HINDI, *mine]
+    for one, many, _ in COLOUR_WORDS:
+        out += [f'{one} डिब्बा उठाओ', f'{many} डिब्बे को उठाओ', f'{one} क्यूब उठाओ', f'{one} क्यूब को पिक करो',
+                f'{one} क्यूब उठाओ और उसके बाद', f'{one} डिब्बा उठाओ फिर']
+        out += [f'{one} डिब्बा {other} डिब्बे के ऊपर रखो' for _, other, _ in COLOUR_WORDS if other != many]
+    for way in WAYS:
+        out += [f'{way} जाओ', f'{way} करो', f'{way} चलो', f'इसको {way} तरफ रखो', f'इसे {way} रख दो']
+        for n in HINDI_NUMBERS:
+            out += [f'{n} सेंटीमीटर {way} जाओ', f'{way} {n} सेंटीमीटर', f'{way} में {n} डिग्री घुमाओ']
+    return out
+
+
+def phrases(sentences, knows_word):
+    """(usable sentences, words the model doesn't know). knows_word(word) -> bool."""
+    unknown, usable = set(), []
+    for phrase in sentences:
         missing = [w for w in phrase.split() if not knows_word(w)]
         unknown.update(missing)
         if not missing:
             usable.append(phrase)
-    return usable, sorted(unknown)
+    return sorted(set(usable)), sorted(unknown)

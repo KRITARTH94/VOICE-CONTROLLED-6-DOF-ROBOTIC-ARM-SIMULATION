@@ -1,0 +1,7 @@
+check,result,measured
+draw a circle,PASS,36 of 36 parts of the outline within 3 mm
+draw a square,PASS,36 of 36 parts of the outline within 3 mm
+wave,PASS,the hand swings 39 cm
+stack green on blue,PASS,0.9 mm off
+the lower cube is left alone,PASS,"""The green cube is on top of the blue cube."""
+take it down again,PASS,0.9 mm off

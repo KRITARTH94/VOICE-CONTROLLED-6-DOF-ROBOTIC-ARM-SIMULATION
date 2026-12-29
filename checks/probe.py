@@ -124,9 +124,9 @@ def shutdown(probe):
     rclpy.shutdown()
 
 
-def finish(probe, results):
+def finish(probe, results, part=''):
     """Print a pass/fail table and leave with the matching exit code."""
-    code = report(results)
+    code = report(results, part)
     # Leave directly: tearing down ROS while its background thread runs can crash Python.
     os._exit(code)
 

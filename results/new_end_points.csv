@@ -1,11 +1,11 @@
 target,x,y,z,accepted,error_mm,message
-1,0.4345,-0.1254,0.2612,True,0.078,That was swing.
-2,0.3936,0.39,0.3192,True,0.054,That was swing.
+1,0.4345,-0.1254,0.2612,True,0.034,That was swing.
+2,0.3936,0.39,0.3192,True,0.082,That was swing.
 3,0.4686,-0.136,0.3296,True,0.054,That was swing.
-4,0.3307,-0.3586,0.367,True,0.058,That was swing.
-5,0.3022,0.383,0.3619,True,0.073,That was swing.
-6,0.4963,-0.3615,0.2256,True,0.156,That was swing.
-7,0.5125,-0.054,0.318,True,0.056,That was swing.
-8,0.3306,-0.2509,0.2894,True,0.032,That was swing.
-9,0.4899,0.0319,0.2035,True,0.081,That was swing.
-10,0.5165,-0.2883,0.2767,True,0.098,That was swing.
+4,0.3307,-0.3586,0.367,True,0.088,That was swing.
+5,0.3022,0.383,0.3619,True,0.111,That was swing.
+6,0.4963,-0.3615,0.2256,True,0.029,That was swing.
+7,0.5125,-0.054,0.318,True,0.037,That was swing.
+8,0.3306,-0.2509,0.2894,True,0.076,That was swing.
+9,0.4899,0.0319,0.2035,True,0.123,That was swing.
+10,0.5165,-0.2883,0.2767,True,0.15,That was swing.

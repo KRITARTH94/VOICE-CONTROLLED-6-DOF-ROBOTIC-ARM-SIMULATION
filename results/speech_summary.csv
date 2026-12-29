@@ -1,9 +1,9 @@
 model,voice,right,commands,percent,wrong_action,nonsense_moved_arm,nonsense
-vosk-model-small-en-in-0.4,en-us,19,45,42.2,0,0,15
-vosk-model-small-en-in-0.4,en-gb,20,45,44.4,0,1,15
-vosk-model-small-en-in-0.4,en-gb-x-rp,23,45,51.1,0,1,15
-vosk-model-small-en-in-0.4,all,62,135,45.9,0,2,45
-vosk-model-small-en-us-0.15,en-us,44,45,97.8,0,0,15
-vosk-model-small-en-us-0.15,en-gb,42,45,93.3,0,0,15
-vosk-model-small-en-us-0.15,en-gb-x-rp,44,45,97.8,0,0,15
-vosk-model-small-en-us-0.15,all,130,135,96.3,0,0,45
+vosk-model-small-en-in-0.4,en-us,15,45,33.3,0,0,15
+vosk-model-small-en-in-0.4,en-gb,21,45,46.7,1,2,15
+vosk-model-small-en-in-0.4,en-gb-x-rp,22,45,48.9,0,3,15
+vosk-model-small-en-in-0.4,all,58,135,43.0,1,5,45
+vosk-model-small-en-us-0.15,en-us,42,45,93.3,0,0,15
+vosk-model-small-en-us-0.15,en-gb,40,45,88.9,0,0,15
+vosk-model-small-en-us-0.15,en-gb-x-rp,38,45,84.4,0,0,15
+vosk-model-small-en-us-0.15,all,120,135,88.9,0,0,45

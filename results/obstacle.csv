@@ -1,6 +1,6 @@
 check,passed,result
 taught path refused by the safety check,True,"""That path would hit something."""
-taught path knocks the box over,True,box moved 259 mm
-practising,True,"""I got better at sweep. The cost fell by 98 percent."""
-practised path leaves the box alone,True,"box moved 0.000 mm (limit 2), tool ends 0.54 mm from the goal"
+taught path knocks the box over,True,box moved 295 mm
+practising,True,"""I got better at sweep. The cost fell by 99 percent."""
+practised path leaves the box alone,True,"box moved 0.000 mm (limit 2), tool ends 0.30 mm from the goal"
 "MoveIt detours around the box, 6 times",True,"6 of 6 reached, box moved 0.000 mm at most"

@@ -1,13 +1,25 @@
-"""Phase 5 check: the phrase table, the queue and the rules around "stop"."""
+"""The phrase table, the queue, the replies and the rules around "stop"."""
+import ast
+import io
+import os
+import queue
+import re
 import threading
 import time
+import types
 
 from phrase_table import PHRASES
 import pytest
 
+import voice_arm.assistant
 from voice_arm.assistant import Assistant
-from voice_arm.commands import Command, number, parse, SKILL_NAMES, Unclear
+from voice_arm.commands import Command, SKILL_NAMES, Unclear
+from voice_arm.ears import Ears
 from voice_arm.grammar import joined_commands, phrases, single_commands
+from voice_arm.replies import describe, HELP, in_hindi
+from voice_arm.screen import Screen
+from voice_arm.understand import parse
+from voice_arm.words import fold, read_number, split_words
 
 
 def understood(sentence):
@@ -33,18 +45,77 @@ def test_every_listened_phrase_is_a_command():
         assert len(understood(phrase) or []) == 2, phrase
 
 
+def value(sentence):
+    words = split_words(sentence)
+    number, used = read_number(words)
+    return number if used == len(words) else None
+
+
 def test_numbers():
-    assert number('one hundred and eighty'.split()) == 180
-    assert number('a hundred and five'.split()) == 105
-    assert number('forty two'.split()) == 42
+    for text, wanted in (('one hundred and eighty', 180), ('a hundred and five', 105), ('forty two', 42), ('das', 10),
+                         ('दस', 10), ('तीस', 30), ('२५', 25), ('ek sau bees', 120), ('sadhe teen', 3.5), ('ढाई', 2.5)):
+        assert value(text) == wanted, text
     for wrong in ('two forty', 'hundred hundred', 'one two', 'point five five point', 'and', 'twenty eleven'):
-        assert number(wrong.split()) is None, wrong
+        assert value(wrong) is None, wrong
+
+
+def test_both_scripts_look_the_same():
+    for hindi, roman in (('लाल', 'laal'), ('डिब्बा', 'dibba'), ('उठाओ', 'uthao'), ('दीवार', 'deewar'), ('नीचे', 'neeche')):
+        assert fold(hindi) == fold(roman), hindi
 
 
 def test_unknown_words_are_left_out():
-    usable, unknown = phrases(lambda w: w != 'gripper')
+    usable, unknown = phrases(single_commands(), lambda w: w != 'gripper')
     assert unknown == ['gripper']
     assert 'open the hand' in usable and 'open the gripper' not in usable
+
+
+def message_texts():
+    """Every sentence the programs can answer, read from their source code."""
+    folder = os.path.dirname(voice_arm.assistant.__file__)
+    for name in ('understand', 'pick_place', 'planner', 'path_check', 'table', 'motion_node', 'skill_node', 'shapes'):
+        with open(os.path.join(folder, name + '.py')) as f:
+            tree = ast.parse(f.read())
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and getattr(node.func, 'id', '') in ('MotionError', 'Unclear', 'need'):
+                texts = node.args[-1:]
+            elif isinstance(node, ast.Return) and node.value is not None:
+                texts = [node.value]
+            else:
+                continue
+            for text in texts:
+                if isinstance(text, ast.JoinedStr):
+                    yield ''.join('red cube' if isinstance(p, ast.FormattedValue) else p.value for p in text.values)
+                elif isinstance(text, ast.Constant) and isinstance(text.value, str):
+                    yield text.value
+
+
+# Only seen when a program is used in the wrong way.
+TECHNICAL = ('I do not know', 'red cube needs', 'I do not have a joint', 'The gripper can only', 'That path is',
+             'That path goes', 'A new end point', 'Something went wrong', 'I cannot pick up', 'My new way', 'red cube is not',
+             'The path is safe')
+
+
+def test_every_reply_has_a_hindi_version():
+    texts = {t for t in message_texts() if ' ' in t and t[0].isupper() or t.startswith('red cube')} | {HELP, 'Okay.'}
+    assert len(texts) > 60
+    missing = []
+    for text in texts:
+        # In some sentences the placeholder stands for something else.
+        tries = [text.replace('red cube', word) for word in ('red cube', 'left', '5', 'circle', 'home')]
+        tries += [re.sub('turn red cube', 'turn up or down', text).replace('red cube', 'elbow'),
+                  re.sub('^red cube', 'Open', text).replace('red cube', 'open')]
+        if all(in_hindi(t) == t for t in tries) and not text.startswith(TECHNICAL):
+            missing.append(text)
+    assert not missing
+
+
+def test_every_command_can_be_described():
+    for _, expected in PHRASES:
+        for command in expected or []:
+            assert describe(command)
+    assert describe(Command('move_by', '', (0, 0.1, 0))) == 'move left 10 cm'
+    assert describe(Command('move_joint', 'joint_4', (0.5236,))) == 'turn the forearm right 30 degrees'
 
 
 class PretendRobot:
@@ -86,12 +157,86 @@ def test_second_command_is_skipped_when_the_first_fails():
     assert [c.action for c in robot.done] == ['pick']
 
 
-def test_only_stop_is_heard_while_speaking():
-    robot = PretendRobot()
+def test_repeat():
+    robot, said = PretendRobot(), []
+    assistant = Assistant(robot, said.append)
+    assistant.hear('repeat')
+    assert said == ['There is nothing to repeat yet.']
+    for sentence in ('move left', 'what can you do', 'phir se karo', 'move up and then repeat'):
+        assistant.hear(sentence)
+    assert assistant.wait_idle(2)
+    left, up = Command('move_by', '', (0, 0.05, 0)), Command('move_by', '', (0, 0, 0.05))
+    assert robot.done == [left, left, up, up]
+
+
+def test_answers_in_the_language_of_the_sentence():
+    said = []
+    assistant = Assistant(PretendRobot(), said.append)
+    for sentence in ('stop', 'रुको', 'ruko', 'pick up the cube', 'dibba uthao', 'what can you do', 'tum kya kar sakte ho'):
+        assistant.hear(sentence)
+        assert assistant.wait_idle(2)
+    assert [bool(re.search('[\u0900-\u097f]', text)) for text in said] == [False, True, True, False, True, False, True]
+
+
+def test_one_line_for_each_sentence():
+    out = io.StringIO()
+    assistant = Assistant(PretendRobot(), lambda text: None, Screen(out))
+    assistant.hear('move left')
+    assert assistant.wait_idle(2)
+    assert out.getvalue() == 'heard: move left  |  doing: move left 5 cm  |  result: Something the robot says.\n'
+
+
+class PretendStopper:
+    def reset(self): ...
+
+    def feed(self, block):
+        return 'hindi' if block == b'RUKO' else None
+
+
+class PretendDetector(PretendStopper):
+    talking, silence = False, 0.6
+
+    def feed(self, block):
+        return block.decode() if block.startswith(b'say') else None
+
+
+class PretendMicrophone:
+    def __init__(self):
+        self.blocks = queue.Queue()
+
+    def read(self):
+        try:
+            return self.blocks.get(timeout=0.02)
+        except queue.Empty:
+            return b''
+
+
+def test_live_listening():
+    """While it speaks only stop words count, and a stop also drops what is still being recognised."""
+    robot, microphone, speaker = PretendRobot(), PretendMicrophone(), types.SimpleNamespace(speaking=False)
+    speaker.hush = lambda: setattr(speaker, 'speaking', False)
+    slow = threading.Event()
+
+    class Engine:
+        def transcribe(self, sound):
+            slow.wait(0.3 if 'up' in sound else 0)
+            return sound[4:]
     assistant = Assistant(robot, lambda text: None)
-    assert assistant.hear('stand up', while_speaking=True) == []
-    assert assistant.hear('stop', while_speaking=True)
-    assert robot.done == [] and robot.stops == 1
+    ears = Ears(microphone, Engine(), PretendStopper(), PretendDetector(), assistant, speaker)
+    ears.start()
+
+    def hear(block):
+        microphone.blocks.put(block)
+        time.sleep(0.1)
+    hear(b'say move left')
+    speaker.speaking = True
+    hear(b'say move right')
+    hear(b'RUKO')
+    hear(b'say move up')
+    hear(b'RUKO')
+    time.sleep(0.4)
+    ears.running = False
+    assert [c.values for c in robot.done] == [(0, 0.05, 0)] and robot.stops == 2
 
 
 def test_noise_and_nonsense_move_nothing():

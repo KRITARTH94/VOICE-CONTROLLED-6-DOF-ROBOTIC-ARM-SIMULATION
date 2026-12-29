@@ -1,0 +1,499 @@
+intent,sentence
+home,go home
+home,home
+home,go to home
+home,home position
+home,move home
+home,come home
+home,go back home
+home,move to the home position
+home,go to the home position
+home,back to home
+home,return to home position
+home,take the arm home
+home,go to your home
+home,come back to the home position
+home,move back to home
+home,let's go home
+upright,stand up
+upright,stand upright
+upright,stand
+upright,go upright
+upright,upright position
+upright,straighten up
+upright,stand straight
+upright,stand tall
+upright,go to the upright position
+upright,get up straight
+upright,move to the upright pose
+upright,stand the arm up
+upright,stretch up straight
+move,move left
+move,move right ten centimetres
+move,go left
+move,go right five centimeters
+move,move up
+move,move down
+move,move down three centimetres
+move,go up twelve centimetres
+move,move forward
+move,move forward eight cm
+move,move back
+move,go back five centimetres
+move,go down ten centimetres
+move,move a little to the left
+move,a little higher up
+move,move up slightly
+move,move the arm left
+move,move the arm to the right ten centimetres
+move,move the hand up five centimetres
+move,move the gripper down four centimetres
+move,shift left
+move,shift up two centimetres
+move,slide right ten centimetres
+move,raise the arm
+move,raise the arm ten centimetres
+move,lower the arm
+move,lower your hand five centimetres
+move,lower the hand a bit
+move,go forward twenty centimetres
+move,move backward six centimetres
+move,ten centimetres left
+move,five centimetres up
+move,left ten centimetres
+move,up twenty centimetres
+move,down five centimetres
+move,forward ten centimetres
+move,back ten centimetres
+move,move to the right by three centimetres
+move,move left by five centimetres
+move,come forward ten centimetres
+move,come down five centimetres
+move,push forward five centimetres
+move,bring the arm down ten centimetres
+move,bring the hand back
+move,move two centimetres to the left
+move,go a bit down
+move,step back ten centimetres
+move,move further left
+move,move upwards
+move,move ahead ten centimetres
+move,move downwards five centimetres
+move,go to the left
+move,go to the right
+move,move towards the right
+move,lift the arm up five centimetres
+move,lift up ten centimetres
+move,move sideways left
+turn,turn the base left
+turn,turn the base right thirty degrees
+turn,turn base left ten degrees
+turn,rotate the base right
+turn,rotate the base by twenty degrees to the left
+turn,turn the shoulder up
+turn,turn the shoulder down ten degrees
+turn,bend the elbow down
+turn,turn the elbow up fifteen degrees
+turn,turn the forearm left forty five degrees
+turn,rotate the forearm right
+turn,turn the wrist up
+turn,bend the wrist down ten degrees
+turn,turn the hand left ninety degrees
+turn,rotate the hand right
+turn,turn the gripper left thirty degrees
+turn,rotate the gripper right
+turn,turn joint one left
+turn,turn joint two up ten degrees
+turn,turn joint three down
+turn,turn joint five up ten degrees
+turn,rotate joint six left ninety degrees
+turn,move joint one right twenty degrees
+turn,move the wrist up ten degrees
+turn,move the elbow down five degrees
+turn,twist the hand right
+turn,swing the base left
+turn,spin the base right sixty degrees
+turn,base left thirty degrees
+turn,base right
+turn,wrist down ten degrees
+turn,elbow up twenty degrees
+turn,raise the shoulder ten degrees
+turn,lower the elbow five degrees
+turn,turn the base a little to the left
+turn,turn left
+turn,turn right thirty degrees
+turn,joint four left ten degrees
+turn,rotate ten degrees left
+open,open the gripper
+open,open gripper
+open,open the hand
+open,open your hand
+open,open the claw
+open,gripper open
+open,open up the gripper
+open,let the gripper open
+open,release the grip
+open,loosen the gripper
+open,open the fingers of the gripper
+open,hand open
+open,spread the gripper
+open,open your gripper wide
+open,unclench your hand
+close,close the gripper
+close,close gripper
+close,close the hand
+close,close your hand
+close,close the claw
+close,gripper close
+close,shut the hand
+close,shut your hand
+close,squeeze the gripper
+close,tighten the gripper
+close,hand close
+close,clench your hand
+close,gripper closed
+close,make the hand close
+close,close your gripper
+pick,pick up the red cube
+pick,pick the green cube
+pick,pick the blue cube up
+pick,pick up the green block
+pick,pick red
+pick,grab the red cube
+pick,grab the blue block
+pick,take the green cube
+pick,take the blue box
+pick,lift the red block
+pick,lift up the green cube
+pick,get the red cube
+pick,get me the blue cube
+pick,fetch the green box
+pick,fetch me the red block
+pick,hold the red cube
+pick,catch the blue cube
+pick,bring me the green cube
+pick,give me the red cube
+pick,i need the green cube
+pick,i want the red cube
+pick,pick up the cube
+pick,pick up the red one
+pick,take the green one
+pick,grab the blue one
+pick,pick up the yellow cube
+pick,pick up the red box from the table
+pick,collect the blue cube
+pick,raise the red cube
+pick,red cube pick up
+pick,lift the green cube off the table
+place,put it down
+place,put it down on the left
+place,put it on the right
+place,put it in the middle
+place,put it down in the centre
+place,put down
+place,place it on the left
+place,place it in the middle
+place,place it down
+place,place the cube down
+place,place the cube on the right
+place,set it down
+place,set it down on the left
+place,set the cube down in the middle
+place,drop it on the left
+place,drop the cube
+place,drop the cube on the right
+place,leave it on the left
+place,leave it there
+place,leave it in the middle
+place,let it go
+place,let go of the cube
+place,keep it on the right
+place,keep it in the centre
+place,lay it down
+place,put this on the left
+place,put that down
+place,put the block on the right side
+place,put the box in the middle of the table
+place,put the red cube on the left
+place,put the green cube on the right
+place,place the blue cube in the middle
+place,move the red cube to the left
+place,move the blue cube to the middle
+place,put the red cube down on the right side
+place,release the cube
+place,put it back on the table
+stack,stack the red cube on the blue cube
+stack,stack red on green
+stack,stack the blue block on the green block
+stack,put the red cube on the blue cube
+stack,put the green cube on the red cube
+stack,put the blue cube on top of the green cube
+stack,place the red cube on the green cube
+stack,place the green block on top of the red block
+stack,set the red box on the blue box
+stack,put it on the red cube
+stack,put it on top of the blue cube
+stack,place it on the green cube
+stack,place it on top of the red one
+stack,stack it on the blue cube
+stack,put the green one on the blue one
+stack,put the red cube over the blue cube
+stack,put the red cube onto the green cube
+stack,keep the red cube on the blue cube
+draw,draw a circle
+draw,draw a circle in the air
+draw,draw a square
+draw,draw a square in the air
+draw,make a circle
+draw,make a square
+draw,make a square in the air
+draw,trace a circle
+draw,trace a square
+draw,sketch a circle in the air
+draw,draw circle
+draw,draw square
+draw,paint a circle in the air
+draw,move in a circle
+draw,move in a square
+draw,go around in a circle
+draw,draw me a circle
+draw,draw a round shape
+draw,draw a shape like a square
+wave,wave
+wave,wave your hand
+wave,wave to me
+wave,wave hello
+wave,wave goodbye
+wave,wave to everyone
+wave,give me a wave
+wave,wave the hand
+wave,wave hi
+wave,say hello
+wave,say hi
+wave,say goodbye
+wave,greet everyone
+wave,greet the people
+wave,please wave
+wave,wave the arm
+wave,do a wave
+wave,make a wave
+wave,wave to the audience
+faster,faster
+faster,go faster
+faster,move faster
+faster,speed up
+faster,increase the speed
+faster,increase speed
+faster,be quicker
+faster,quicker
+faster,a bit faster
+faster,more speed
+faster,make it faster
+faster,go quick
+faster,hurry up
+faster,move quickly
+faster,raise the speed
+faster,higher speed
+faster,work faster
+faster,full speed
+faster,accelerate
+slower,slower
+slower,go slower
+slower,move slower
+slower,slow down
+slower,decrease the speed
+slower,reduce the speed
+slower,reduce speed
+slower,a bit slower
+slower,less speed
+slower,make it slower
+slower,go slow
+slower,move slowly
+slower,lower the speed
+slower,slow
+slower,work slower
+slower,not so fast
+slower,too fast
+slower,take it slow
+slower,lower speed
+repeat,repeat
+repeat,repeat that
+repeat,again
+repeat,do it again
+repeat,once more
+repeat,one more time
+repeat,repeat the command
+repeat,repeat last command
+repeat,do the last thing again
+repeat,do the same again
+repeat,same again
+repeat,do the same thing once more
+repeat,repeat it please
+repeat,repeat the last one
+repeat,do it one more time
+repeat,try that again
+repeat,repeat your last movement
+wall_add,add a wall
+wall_add,add a wall in the middle
+wall_add,add a wall on the left
+wall_add,add a wall on the right
+wall_add,put a wall in the middle
+wall_add,put a wall on the table
+wall_add,put a wall on the left side
+wall_add,place a wall in the middle
+wall_add,build a wall
+wall_add,build a wall on the right
+wall_add,make a wall
+wall_add,make a wall in the centre
+wall_add,set up a wall
+wall_add,create a wall in the middle
+wall_add,create a wall on the left
+wall_add,insert a wall
+wall_add,stand a wall in the middle
+wall_add,i want a wall in the middle
+wall_add,add wall
+wall_add,wall in the middle
+wall_add,raise a wall on the right
+wall_remove,remove the wall
+wall_remove,remove wall
+wall_remove,delete the wall
+wall_remove,take away the wall
+wall_remove,take the wall down
+wall_remove,clear the wall
+wall_remove,get rid of the wall
+wall_remove,take down the wall
+wall_remove,remove the wall from the table
+wall_remove,the wall should go away
+wall_remove,no more wall
+wall_remove,put the wall away
+wall_remove,move the wall away
+wall_remove,wall remove
+wall_remove,erase the wall
+wall_remove,take the wall off the table
+help,what can you do
+help,help
+help,help me
+help,what do you do
+help,what are your commands
+help,show me the commands
+help,list the commands
+help,what can i say
+help,what do you understand
+help,tell me what you can do
+help,what else can you do
+help,which things can you do
+help,how do i use you
+help,what are your abilities
+help,what do you know
+help,what commands are there
+learn,learn wave
+learn,learn circle
+learn,learn square
+learn,learn dance
+learn,learn reach
+learn,learn sweep
+learn,learn to dance
+learn,learn the wave
+learn,learn a new skill called wave
+learn,start learning dance
+learn,i will teach you wave
+learn,let me teach you dance
+learn,learn push
+learn,learn spiral
+learn,learn salute
+learn,learn pour
+learn,learn draw
+learn,learn greet
+learn,learn swing
+learn,learn paint
+learn,learn shake
+do,do wave
+do,do circle
+do,do square
+do,do dance
+do,do sweep
+do,do reach
+do,do the dance
+do,do the sweep
+do,do salute
+do,do spiral
+do,do pour
+do,do push
+do,do swing
+do,do shake
+do,do paint
+do,do greet
+do,do draw
+do,perform dance
+do,perform the sweep
+do,show me the dance
+do,dance
+do,salute
+do,do wave at the blue cube
+do,do circle at the red cube
+do,do sweep at the green cube
+do,do dance to the red cube
+do,do sweep at the blue block
+do,do reach at the yellow cube
+practise,practise wave
+practise,practice wave
+practise,practise circle
+practise,practice dance
+practise,practise sweep
+practise,practice sweep
+practise,practise reach
+practise,practise the wave
+practise,practice the dance
+practise,train wave
+practise,train the sweep
+practise,get better at wave
+practise,improve the dance
+practise,improve sweep
+practise,practise salute
+practise,practice pour
+practise,practise square
+save,save it
+save,save
+save,save this
+save,save that
+save,save the movement
+save,save the skill
+save,save what you learned
+save,remember it
+save,remember this
+save,remember that movement
+save,store it
+save,keep this movement
+save,save the lesson
+save,finish the lesson and save
+forget,forget it
+forget,forget
+forget,forget this
+forget,forget that
+forget,forget the lesson
+forget,delete the lesson
+forget,throw it away
+forget,do not keep the lesson
+forget,discard it
+forget,discard the lesson
+forget,cancel the lesson
+forget,forget this movement
+forget,delete the recording
+turn,twist the wrist down
+turn,turn the elbow a little up
+wall_remove,delete the wall in the middle
+wall_remove,clear away the wall
+wall_add,make a wall on the left
+wall_add,make a new wall
+wall_add,put a wall there
+open,release the hand
+open,loosen your hand
+slower,lower the speed a bit
+slower,decrease speed
+faster,raise the speed a bit
+faster,speed up the arm
+place,place it there
+place,put the green cube down on the left
+place,put the red cube in the middle
+practise,train dance
+practise,get better at dance

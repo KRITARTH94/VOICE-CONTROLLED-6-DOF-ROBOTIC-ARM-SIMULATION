@@ -32,6 +32,7 @@ First look in `logs/`. The simulation writes to `logs/sim.log`, each check to it
 | Problem | Fix |
 |---|---|
 | The simulation ran at 0.15 of real time | Fixed. Waking a program on another CPU core takes about 0.3 ms in this VM, and Gazebo did that several times per 1 ms step. Now Gazebo has one core for itself (`voice_arm/cpu.py`), joint angles are sent only 50 times a second, and two small plugins send less (`ros_link.cpp`, `scene_throttle.cpp`) |
+| Movements are two or three times slower than usual | Something else uses the computer. Even a large download does, because Ubuntu handles it on the core that Gazebo runs on |
 | It is slow with windows open | There is no graphics card in the VM. With the Gazebo window it ran at about 0.78 of real time, with Gazebo and RViz at about 0.4. Use `--headless` when you don't need the picture |
 | Everything freezes for 2 to 10 seconds | The whole VM is paused, most likely because the host computer is busy. Close programs on the host, and plug a laptop in. The arm waits up to 30 seconds for an answer |
 | `The controller did not answer` | Caused by such a freeze. The motion is cancelled, so that it can't start late. Say the command again |
@@ -51,8 +52,8 @@ First look in `logs/`. The simulation writes to `logs/sim.log`, each check to it
 
 | Problem | Fix |
 |---|---|
-| No microphone in VirtualBox | Switch the VM off, then Settings > Audio > Enable Audio Input. In our VM the microphone still did not work, so **this is not solved**. Type the commands instead: `--no-mic` |
-| The Indian English model understood only 46% of the computer-made voices | The US model is the default (96%). To try the other: `ros2 run voice_arm voice_node --model vosk-model-small-en-in-0.4` |
+| No microphone in VirtualBox, or only silence | Switch the VM off completely (not just restart it), then Settings > Audio > Enable Audio Input. That solved it here |
+| The Indian English Vosk model understood only 46% of the computer-made voices | The US model is used instead (96%) |
 | A model does not know "gripper" or "centimetre" | Fixed: "hand" and "claw" work too, and both spellings of centimetre are listened for |
 | "bow" was heard as "home", "stir" as "faster" | Fixed: these are not used as skill names. Keep this in mind when you add one |
 | The arm heard its own voice | Fixed: while it speaks, only "stop" is listened to, and it never says that word itself |

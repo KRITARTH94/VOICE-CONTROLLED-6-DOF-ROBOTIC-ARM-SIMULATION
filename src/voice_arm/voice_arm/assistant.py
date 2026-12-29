@@ -3,49 +3,90 @@
 Independent of ROS and audio, so the tests can use it with a pretend robot.
 """
 from collections import deque
+import itertools
 import threading
 
-from .commands import Command, parse, Unclear
+from .commands import Command, Unclear
 from .grammar import UNKNOWN
+from .replies import describe, HELP, in_hindi
+from .understand import understand
 
 SKILL_ACTIONS = ('learn', 'save', 'forget', 'do', 'practise')
+NOT_REPEATED = ('repeat', 'help', 'learn', 'save', 'forget')
+
+
+class NoScreen:
+    """Shows nothing. See screen.py for the real one."""
+
+    def begin(self, number, heard, plan): ...
+
+    def end(self, number, result): ...
 
 
 class Assistant:
-    def __init__(self, robot, say):
+    def __init__(self, robot, say, screen=None):
         """robot.execute(command) -> (ok, message), robot.stop(); say(text) speaks a reply."""
-        self.robot, self.say = robot, say
+        self.robot, self.say, self.screen = robot, say, screen or NoScreen()
         self.waiting = deque()
         self.changed = threading.Condition()
         self.generation = 0             # counts the stops, so an old batch can't continue after one
-        self.running = False
+        self.running = None             # number of the sentence that is being carried out
+        self.last = None                # commands of the last sentence, for "repeat"
+        self.numbers = itertools.count(1)
         threading.Thread(target=self._work, daemon=True).start()
 
-    def hear(self, sentence, while_speaking=False):
+    def hear(self, sentence):
         """Handle one sentence. Returns the commands accepted from it."""
-        if while_speaking and 'stop' not in sentence.split():
-            return []                   # probably our own voice
+        sentence = sentence.strip()
         if not sentence.replace(UNKNOWN, '').strip():
             return []                   # only noise
+        number, hindi = next(self.numbers), None
         try:
-            commands = parse(sentence)
+            understood = understand(sentence)
+            commands, hindi = understood.commands, understood.hindi
+            if commands[0].action == 'stop':
+                self.stop(hindi, sentence)
+                return commands
+            commands = self._with_repeats(commands)
         except Unclear as reason:
-            self.say(str(reason))
+            self.screen.begin(number, sentence, 'nothing')
+            self.screen.end(number, self._answer(str(reason), reason.hindi if hindi is None else hindi))
             return []
-        if commands[0].action == 'stop':
-            self.stop()
-            return commands
+        self.screen.begin(number, sentence, ', then '.join(map(describe, commands)))
         with self.changed:
-            self.waiting.append((self.generation, commands))
+            self.waiting.append((number, self.generation, commands, hindi))
             self.changed.notify_all()
         return commands
 
-    def stop(self):
+    def _with_repeats(self, commands):
+        """Put the last commands in the place of "repeat"."""
+        out = []
+        for command in commands:
+            if command.action == 'repeat':
+                if not (out or self.last):
+                    raise Unclear('There is nothing to repeat yet.')
+                out += out[-1:] or self.last
+            else:
+                out.append(command)
+        kept = [c for c in out if c.action not in NOT_REPEATED]
+        self.last = kept or self.last
+        return out
+
+    def stop(self, hindi=False, heard='stop'):
+        """Interrupt everything now."""
         with self.changed:
             self.generation += 1
+            dropped = [number for number, *_ in self.waiting]
             self.waiting.clear()
         self.robot.stop()
-        self.say('Okay.')
+        number = next(self.numbers)
+        self.screen.begin(number, heard, 'stop')
+        self.screen.end(number, self._answer('Okay.', hindi))
+        for number in dropped:
+            self.screen.end(number, 'cancelled')
+
+    def _answer(self, text, hindi):
+        return self.say(in_hindi(text) if hindi else text) or text
 
     def idle(self):
         with self.changed:
@@ -59,22 +100,25 @@ class Assistant:
         while True:
             with self.changed:
                 self.changed.wait_for(lambda: self.waiting)
-                generation, commands = self.waiting.popleft()
-                self.running = True
+                self.running, generation, commands, hindi = self.waiting.popleft()
+            results = []
             for command in commands:
                 if generation != self.generation:
                     break
                 try:
-                    ok, message = self.robot.execute(command)
+                    ok, message = (True, HELP) if command.action == 'help' else self.robot.execute(command)
                 except Exception as error:
                     ok, message = False, f'Something went wrong: {error}'
                 if generation != self.generation:
                     break               # the reply to "stop" was already given
-                self.say(message)
+                results.append(self._answer(message, hindi))
                 if not ok:
                     break               # don't do the second half if the first half failed
+            if generation != self.generation:
+                results.append('interrupted')
+            self.screen.end(self.running, ' '.join(results))
             with self.changed:
-                self.running = False
+                self.running = None
                 self.changed.notify_all()
 
 

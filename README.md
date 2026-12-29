@@ -20,12 +20,13 @@ Everything runs in simulation. There is no real arm yet.
 | 2 Corrected robot model | Yes | Tool within 0.43 mm in four known poses (limit 1 mm) |
 | 3 Gazebo simulation | Yes | Holds still within 0.00001 rad; runs at 1.00 of real time without other programs |
 | 4 Motion and pick and place | Yes | 30 of 30 random targets, at most 0.32 mm off; 5 of 5 cubes placed, at most 1.59 mm off; at rest 0.18 s after "stop" |
-| 5 Voice control | **Partly** | Computer-made voices: 130 of 135 commands understood (96.3%), none of 45 nonsense sentences moved the arm. **Live microphone: not tested** |
+| 5 Voice control | **Partly** | Computer-made voices: 120 of 135 commands understood by Vosk (88.9%, target 90%), none of 45 nonsense sentences moved the arm. **Real voice: not tested** |
 | 6 Learning movements | Yes, **except dragging with a mouse** | Copies a movement within 0.0008 rad; 10 of 10 new end points, at most 0.16 mm off; the practised path leaves the box alone (0.000 mm), the taught path knocks it 259 mm away. The RViz drag handle was only tested with a simulated mouse message |
 | 7 Demo, results, documentation | Yes | Scripted demo: 3 of 3 runs, 27 of 27 steps each |
+| 8 Hindi and English, live listening | **In progress** | Typed test sentences: 146 of 150 right (97.3%), 0 wrong actions; 0 of 40 unrelated sentences start anything. **With a real voice: not tested yet** |
 
 **Unfinished or not tested**
-- The live microphone, because it did not work in the virtual machine this was built in.
+- Speech recognition with a real voice, in Hindi and in English. The microphone works now; the recordings are next.
 - Dragging the handle in RViz with a real mouse.
 - Nobody has confirmed yet that the spoken replies can be heard and that the windows look right.
 - `scripts/install_system.sh` has run on one computer only, on which ROS was already installed.
@@ -61,7 +62,7 @@ sudo dpkg -i /tmp/ros2-apt-source.deb
 ```bash
 sudo bash scripts/install_system.sh    # ROS, Gazebo, MoveIt, espeak-ng and so on
 bash scripts/setup_venv.sh             # Python environment with the packages in requirements.txt
-bash scripts/download_models.sh        # two offline speech models, about 80 MB
+bash scripts/download_models.sh        # the offline speech models, about 400 MB
 bash scripts/build.sh
 ```
 
@@ -92,8 +93,8 @@ For your own terminal: `source env.sh`. Useful extras while the demo runs:
 | `ros2 topic pub --once /voice/text std_msgs/msg/String "{data: go home}"` | send a sentence from a program |
 | `ros2 run voice_arm voice_node --wav file.wav` | recognise a recording |
 
-**Microphone in VirtualBox:** switch the VM off, then Settings > Audio > Enable Audio Input. Test it with
-`python checks/live_microphone.py`.
+**Microphone in VirtualBox:** switch the VM off, then Settings > Audio > Enable Audio Input. Then
+`./run_demo.sh --live-test` shows 20 sentences to say and gives a score.
 
 ## Voice commands
 
@@ -114,10 +115,17 @@ For your own terminal: `source env.sh`. Useful extras while the demo runs:
 | do wave | repeat it |
 | do wave at the blue cube | same shape, ends 10 cm above the cube |
 | practise wave | improve it by trial and error, around whatever stands on the table |
+| stack the red cube on the blue cube | |
+| draw a circle / a square, wave | in the air |
+| add a wall in the middle / on the left / on the right, remove the wall | a wall on the table |
+| do that again, what can you do | |
 | **stop** | always works, also during a movement; forgets waiting commands |
 
 Join two commands with "then": *pick up the red cube then put it down on the left*. Learning commands
 (learn, save it, forget it) must be said one at a time.
+
+The same works in Hindi, in both scripts, and mixed: *लाल डिब्बा उठाओ*, *laal cube uthao phir beech mein rakho*,
+*das centimetre upar jao*, *base ko left ghumao*, *beech mein deewar lagao*, *deewar hatao*, *kya kar sakte ho*, *ruko*.
 
 Skill names: wave, circle, square, dance, salute, pour, swing, reach, push, shake, sweep, paint, greet,
 draw, spiral. Skills are kept in `skills/` on your computer and survive a restart. They are not on GitHub.

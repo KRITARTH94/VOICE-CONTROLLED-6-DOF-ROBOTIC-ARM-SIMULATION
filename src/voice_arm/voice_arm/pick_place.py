@@ -10,6 +10,7 @@ OPEN, CLOSED = 0.038, 0.001
 GRIP = CUBE_SIZE / 2 - 0.002        # 2 mm less than half the cube; closing fully made it creep
 GRASP_Z = 0.070                     # height of the tcp when gripping a cube on the table
 HOVER_Z = 0.170
+STACK_ERROR = 0.015                 # further off than this, a stacked cube counts as fallen
 PLACES = {'left': (0.35, 0.28), 'middle': (0.35, 0.10), 'right': (0.35, -0.28)}
 
 
@@ -33,24 +34,28 @@ class PickPlace:
         if self.table.held:
             raise MotionError(f'I am already holding the {self.table.held.replace("_", " ")}.')
         x, y, z = self.table.position(name)
-        if abs(z - CUBE_REST_Z) > 0.01:
+        level = max(0, round((z - CUBE_REST_Z) / CUBE_SIZE)) * CUBE_SIZE     # it can stand on another cube
+        if abs(z - CUBE_REST_Z - level) > 0.01:
             raise MotionError(f'The {label} is not lying on the table.')
-        rotation = down_rotation(self.planner, self.table.yaw(name))
+        other = self.table.on_top_of(name)
+        if other:
+            raise MotionError(f'The {other.replace("_", " ")} is on top of the {label}.')
         # Plan the way there before moving anything, so an impossible request changes nothing.
-        approach = self._above(x, y, rotation)
+        rotation = down_rotation(self.planner, self.table.yaw(name))
+        approach = self._above(x, y, rotation, level)
         self.driver.move_gripper(OPEN)
         self.driver.run(approach)
         self.planner.allow_touch(name, True)
         try:
-            self._line_to([x, y, GRASP_Z], rotation)
+            self._line_to([x, y, GRASP_Z + level], rotation)
             self.driver.move_gripper(GRIP)
             self.planner.attach(name)
             self.table.held = name
-            self._line_to([x, y, HOVER_Z], rotation)
+            self._line_to([x, y, HOVER_Z + level], rotation)
         finally:
             self.planner.allow_touch(name, False)
         self.driver.pause(0.1)
-        if self.table.position(name)[2] < CUBE_REST_Z + 0.05:
+        if self.table.position(name)[2] < CUBE_REST_Z + level + 0.05:
             self._let_go()
             raise MotionError(f'The {label} slipped out of my hand.')
         return f'I have the {label}.'
@@ -70,20 +75,50 @@ class PickPlace:
         other = self.table.blocked_by(x, y)
         if other:
             raise MotionError(f'The {other.replace("_", " ")} is already there.')
-        self.driver.run(self._above(x, y, self.planner.down))
-        self._line_to([x, y, GRASP_Z + 0.001], self.planner.down)
+        self._put_down(x, y, self.planner.down, 0.0)
+        return 'It is on the table.'
+
+    def stack(self, target):
+        """'red_cube blue_cube' puts the red one on the blue one. 'blue_cube': the held one goes there."""
+        *first, base = target.split()
+        held = self.table.held
+        top = first[0] if first else held
+        if top is None:
+            raise MotionError('I am not holding anything.')
+        if base not in CUBES or top not in CUBES or top == base:
+            raise MotionError('I can stack the red, green and blue cube.')
+        label = base.replace('_', ' ')
+        other = self.table.on_top_of(base)
+        if other == top:
+            return f'The {top.replace("_", " ")} is on the {label}.'
+        if other:
+            raise MotionError(f'The {other.replace("_", " ")} is on top of the {label}.')
+        if held != top:
+            self.pick(top)
+        x, y, z = self.table.position(base)
+        rotation = down_rotation(self.planner, self.table.yaw(base))
+        self._put_down(x, y, rotation, z - CUBE_REST_Z + CUBE_SIZE)
+        self.driver.pause(0.3)
+        offset = self.table.position(top) - self.table.position(base) - [0, 0, CUBE_SIZE]
+        if np.linalg.norm(offset) > STACK_ERROR:
+            raise MotionError(f'The {top.replace("_", " ")} fell off.')
+        return f'The {top.replace("_", " ")} is on the {label}.'
+
+    def _put_down(self, x, y, rotation, level):
+        held = self.table.held
+        self.driver.run(self._above(x, y, rotation, level))
+        self._line_to([x, y, GRASP_Z + level + 0.001], rotation)
         self.driver.move_gripper(OPEN)
         self._let_go()
         self.planner.allow_touch(held, True)
         try:
-            self._line_to([x, y, HOVER_Z], self.planner.down)
+            self._line_to([x, y, HOVER_Z + level], rotation)
         finally:
             self.planner.allow_touch(held, False)
-        return 'It is on the table.'
 
-    def _above(self, x, y, rotation):
+    def _above(self, x, y, rotation, level=0.0):
         start = self.driver.q()
-        return self.planner.plan_joints(start, self.planner.solve_ik([x, y, HOVER_Z], rotation, start))
+        return self.planner.plan_joints(start, self.planner.solve_ik([x, y, HOVER_Z + level], rotation, start))
 
     def _line_to(self, position, rotation):
         self.driver.run(self.planner.plan_line(self.driver.q(), np.array(position), rotation))

@@ -22,7 +22,7 @@ elif sys.argv[1:2] == ['add'] and len(sys.argv) in (2, 4):
     table = Table(node)
     while rclpy.ok() and not table.poses:
         rclpy.spin_once(node, timeout_sec=0.2)
-    there = table.blocked_by(x, y, clearance=0.09)
+    there = table.blocked_by(x, y, clearance=0.07)
     if there:
         raise SystemExit(f'The {there.replace("_", " ")} is in that place. Move it first.')
     add_obstacle(x, y)

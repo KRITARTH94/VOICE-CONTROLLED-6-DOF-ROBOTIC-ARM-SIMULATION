@@ -1,0 +1,454 @@
+intent,sentence
+home,ghar jao
+home,ghar chalo
+home,ghar wapas jao
+home,wapas ghar aa jao
+home,home jao
+home,home position pe jao
+home,home position par aa jao
+home,home pe wapas jao
+home,ghar pe aao
+home,robot ghar jao
+home,home par chalo
+home,arm ko ghar le jao
+home,home चलो
+home,home position में आ जाओ
+home,apne home par jao
+upright,khade ho jao
+upright,seedha khada ho jao
+upright,seedhe ho jao
+upright,bilkul seedhe ho jao
+upright,sidhe khade raho
+upright,stand up karo
+upright,upright ho jao
+upright,arm ko seedha karo
+upright,arm ko khada kar do
+upright,upright position mein jao
+upright,stand ho jao
+upright,seedha upright karo
+move,baayen jao
+move,daayen jao
+move,upar jao
+move,neeche jao
+move,aage jao
+move,peeche jao
+move,left jao
+move,right jao
+move,left mein jao
+move,right side chalo
+move,das centimeter upar jao
+move,paanch cm neeche jao
+move,bees centimeter aage jao
+move,upar das cm
+move,10 cm left jao
+move,5 cm right jao
+move,left mein 10 centimeter jao
+move,right mein bees cm move karo
+move,thoda upar
+move,thoda left jao
+move,thoda sa neeche karo
+move,thoda aage badho
+move,aage badho 5 centimeter
+move,peeche hato
+move,peeche hato 10 cm
+move,left move karo
+move,right move karo
+move,upar move karo 5 cm
+move,arm ko upar karo
+move,arm ko left karo
+move,arm ko 10 cm aage le jao
+move,arm ko neeche lao
+move,haath upar karo
+move,haath neeche karo 5 centimeter
+move,haath ko aage karo
+move,baayen taraf chalo
+move,daayen taraf das centimeter jao
+move,left ki taraf jao
+move,right ki taraf khisko 5 cm
+move,aur upar
+move,aur neeche jao
+move,arm को left करो
+move,arm को ten centimetre ऊपर करो
+move,right में पाँच centimetre जाओ
+move,arm ko right side le jao
+move,upar uthao arm ko
+move,upar uthao 5 cm
+move,neeche aao 10 centimeter
+move,left shift karo
+move,gripper ko upar karo 5 cm
+move,gripper ko neeche le jao
+move,upar aao
+move,left chalo das centimeter
+move,forward jao
+move,backward jao 5 cm
+move,up karo
+move,down karo 5 centimeter
+move,ten centimeter up jao
+move,haath left le jao
+move,haath ko right karo das centimeter
+turn,base ko left ghumao
+turn,base ko right ghumao
+turn,base ko tees degree left ghumao
+turn,base ghumao right
+turn,base ko daayen ghumao das degree
+turn,base left karo 20 degree
+turn,shoulder ko upar karo
+turn,shoulder ko das degree neeche karo
+turn,kandhe ko upar ghumao
+turn,elbow ko neeche karo
+turn,elbow ko upar mod do 10 degree
+turn,kohni ko neeche modo
+turn,kohni upar karo
+turn,wrist ko neeche karo 10 degree
+turn,wrist ko upar ghumao
+turn,kalai ko neeche ghumao
+turn,kalai ko das degree upar modo
+turn,haath ko left ghumao
+turn,haath ko 90 degree right ghumao
+turn,hand ko left rotate karo
+turn,gripper ko right ghumao
+turn,gripper ko 45 degree left ghumao
+turn,forearm ko left ghumao
+turn,forearm ko right turn karo
+turn,joint one ko left ghumao
+turn,joint 3 ko neeche ghumao das degree
+turn,joint 5 upar karo
+turn,joint 6 ko right 90 degree
+turn,base को right में घुमाओ
+turn,base rotate karo left
+turn,base ko thoda left ghumao
+turn,base turn karo right mein tees degree
+turn,left ghumo
+turn,right ghumo 30 degree
+turn,left ghoom jao
+turn,base ko left mod do
+turn,haath ghumao right
+open,gripper kholo
+open,gripper ko kholo
+open,haath kholo
+open,haath khol do
+open,panja kholo
+open,mutthi kholo
+open,gripper open karo
+open,gripper ko open kar do
+open,open karo gripper
+open,hand kholo
+open,hand open karo
+open,haath ko khol lo
+open,gripper खोल दो
+open,claw kholo
+open,gripper dheela karo
+open,apna haath kholo
+close,gripper band karo
+close,haath band karo
+close,haath ko band kar do
+close,panja band karo
+close,mutthi band karo
+close,gripper close karo
+close,gripper close kar do
+close,close karo gripper
+close,hand band karo
+close,hand close karo
+close,gripper को बंद करो
+close,claw band kar do
+close,gripper tight karo
+close,mutthi bana lo
+close,apna haath band karo
+close,gripper bandh karo
+pick,laal cube uthao
+pick,laal dibba uthao
+pick,hara cube uthao
+pick,neela dibba uthao
+pick,red cube uthao
+pick,green cube uthao
+pick,blue cube utha lo
+pick,red cube ko uthao
+pick,laal dibbe ko pakdo
+pick,red cube pakdo
+pick,green box pakdo
+pick,blue block utha lo
+pick,red cube pick karo
+pick,green cube pick kar lo
+pick,blue cube ko pick karo
+pick,red cube le lo
+pick,green cube lao
+pick,blue cube lekar aao
+pick,mujhe laal cube do
+pick,mujhe green cube chahiye
+pick,red wala uthao
+pick,hara wala utha lo
+pick,neele wale ko pakdo
+pick,cube uthao
+pick,dibba uthao
+pick,yellow cube uthao
+pick,table se red cube uthao
+pick,red cube grab karo
+pick,laal box uthao
+pick,red को उठाओ
+pick,green cube को पकड़ो
+pick,red cube upar uthao
+pick,neela cube upar uthao
+pick,red cube uthana
+pick,pick karo laal cube
+pick,laal uthao
+place,isko rakh do
+place,ise neeche rakho
+place,isko left mein rakho
+place,isko right mein rakh do
+place,isko baayen rakho
+place,isko daayen taraf rakho
+place,isko beech mein rakho
+place,ise beech mein rakh do
+place,ise left side rakho
+place,isko neeche rakh do
+place,cube neeche rakho
+place,cube ko left rakho
+place,cube ko right side mein rakh do
+place,dibba rakh do
+place,dibbe ko beech mein rakho
+place,isko chhod do
+place,cube chhod do
+place,cube ko chhodo
+place,table pe rakh do
+place,isko table par rakho
+place,left mein rakh do
+place,right mein rakho
+place,beech mein rakh do
+place,middle mein rakho
+place,isko middle mein rakh do
+place,center mein rakho
+place,yahan rakh do
+place,yahin rakh do
+place,usko left mein rakho
+place,use daayen rakh do
+place,laal cube ko left mein rakho
+place,red cube right mein rakh do
+place,green cube beech mein rakho
+place,isko place karo left mein
+place,left side mein place karo
+place,isko left में रखो
+place,drop karo
+place,drop kar do isko
+place,cube ko neeche drop karo
+place,wapas rakh do
+place,rakh do
+stack,laal cube neele cube par rakho
+stack,red cube blue cube ke upar rakho
+stack,red cube ko green cube par rakh do
+stack,green cube ko red cube ke upar rakho
+stack,blue cube pe red cube rakho
+stack,neele dibbe ke upar laal dibba rakho
+stack,hare cube par neela cube rakh do
+stack,isko red cube par rakho
+stack,isko blue cube ke upar rakh do
+stack,ise hare dibbe ke upar rakho
+stack,red cube ko blue cube pe stack karo
+stack,stack karo red cube green cube par
+stack,red wala blue wale par rakho
+stack,green cube को blue cube के ऊपर रखो
+stack,laal wala hare wale ke upar rakho
+stack,red cube ko blue cube ke upar lagao
+stack,usko green cube pe rakh do
+draw,gola banao
+draw,hawa mein gola banao
+draw,circle banao
+draw,ek circle banao
+draw,hawa mein circle bana do
+draw,square banao
+draw,hawa mein square bana do
+draw,chaukor banao
+draw,hawa mein ek chaukor bana do
+draw,circle draw karo
+draw,square draw karo
+draw,ek square draw karo hawa mein
+draw,gol gol ghumo
+draw,gol banao hawa mein
+draw,circle bana ke dikhao
+draw,square banake dikhao
+draw,varg banao
+draw,circle खींचो
+wave,wave karo
+wave,haath hilao
+wave,haath hila do
+wave,haath hilakar dikhao
+wave,namaste karo
+wave,namaste bolo
+wave,sabko namaste karo
+wave,hello bolo
+wave,sabko hello karo
+wave,bye karo
+wave,haath hilake bye bolo
+wave,wave kar do
+wave,hand wave karo
+wave,mujhe wave karo
+wave,sabko wave karo
+wave,haath hilao sabke liye
+wave,hi bolo
+wave,haath wave karke dikhao
+faster,tez chalo
+faster,tez karo
+faster,aur tez
+faster,jaldi karo
+faster,jaldi chalo
+faster,speed badhao
+faster,speed badha do
+faster,speed tez karo
+faster,raftaar badhao
+faster,gati badhao
+faster,fast chalo
+faster,fast karo
+faster,thoda tez chalo
+faster,aur fast
+faster,jaldi jaldi karo
+faster,speed up karo
+faster,speed zyada karo
+faster,speed increase karo
+slower,dheere chalo
+slower,dheere karo
+slower,aur dheere
+slower,aaram se chalo
+slower,speed kam karo
+slower,speed ghatao
+slower,raftaar kam karo
+slower,gati kam karo
+slower,slow chalo
+slower,slow karo
+slower,slow down karo
+slower,thoda dheere chalo
+slower,dheere dheere chalo
+slower,speed slow karo
+slower,itna tez nahi
+slower,speed kam
+slower,aur slow
+slower,speed reduce karo
+repeat,dobara karo
+repeat,phir se
+repeat,phir se wahi karo
+repeat,ek baar aur
+repeat,ek baar phir se
+repeat,wahi phir se karo
+repeat,repeat karo
+repeat,last command repeat karo
+repeat,pichla command dobara karo
+repeat,same cheez phir se karo
+repeat,dohrao
+repeat,isko repeat karo
+repeat,once more karo
+repeat,wapas wahi karo
+repeat,fir se karo na
+repeat,again karo
+repeat,ek baar aur karke dikhao
+wall_add,deewar lagao
+wall_add,beech mein deewar lagao
+wall_add,deewar banao
+wall_add,left mein deewar lagao
+wall_add,daayen taraf deewar lagao
+wall_add,deewar khadi karo
+wall_add,beech mein ek deewar khadi kar do
+wall_add,table pe deewar lagao
+wall_add,wall lagao
+wall_add,wall laga do beech mein
+wall_add,wall add karo
+wall_add,right mein wall add karo
+wall_add,ek wall banao
+wall_add,middle mein wall lagao
+wall_add,beech mein deewar rakho
+wall_add,deewar add kar do
+wall_add,beech में wall लगाओ
+wall_add,wall banao left side
+wall_remove,deewar hatao
+wall_remove,deewar hata do
+wall_remove,deewar ko hatao
+wall_remove,wall hatao
+wall_remove,wall hata do
+wall_remove,wall remove karo
+wall_remove,deewar remove karo
+wall_remove,deewar gira do
+wall_remove,deewar tod do
+wall_remove,wall ko hatao
+wall_remove,deewar nikalo
+wall_remove,wall nikal do
+wall_remove,wall को हटाओ
+wall_remove,wall delete karo
+wall_remove,deewar ko yahan se hata do
+wall_remove,wall mita do
+help,kya kar sakte ho
+help,tum kya kar sakte ho
+help,kya kya kar sakte ho
+help,aap kya kar sakte ho
+help,tumhe kya aata hai
+help,madad karo
+help,help karo
+help,mujhe help chahiye
+help,commands batao
+help,kaun se commands hain
+help,main kya bol sakta hoon
+help,tum kya samajhte ho
+help,aur kya kar sakte ho
+help,batao kya kar sakte ho
+help,tum kya kya jaante ho
+help,kya kya aata hai
+learn,wave seekho
+learn,dance seekho
+learn,circle seekho
+learn,sweep seekho
+learn,naach seekho
+learn,dance karna seekho
+learn,wave karna seekho
+learn,main tumhe dance sikhata hoon
+learn,main wave sikhaunga
+learn,square seekh lo
+learn,push seekho
+learn,wave learn karo
+learn,dance learn karo
+learn,sweep learn karo
+learn,salaam seekho
+learn,reach seekho
+learn,spiral seekho
+do,dance karo
+do,dance karke dikhao
+do,naach ke dikhao
+do,naach karo
+do,sweep karo
+do,sweep karke dikhao
+do,salute karo
+do,salaam karo
+do,spiral karo
+do,push karo
+do,shake karo
+do,swing karo
+do,reach karo
+do,paint karo
+do,blue cube par sweep karo
+do,red cube pe dance karo
+do,do dance karo
+do,mujhe dance dikhao
+practise,wave ki practice karo
+practise,dance ki practice karo
+practise,sweep ki practice karo
+practise,sweep practise karo
+practise,circle ka abhyas karo
+practise,wave ka abhyas karo
+practise,dance improve karo
+practise,sweep improve karo
+practise,dance ko behtar karo
+practise,naach ki practice karo
+save,yaad rakho
+save,isko yaad rakho
+save,yaad kar lo
+save,save karo
+save,save kar lo
+save,isko save karo
+save,save kar do
+save,isko save kar lo
+save,ye yaad rakhna
+save,movement save karo
+forget,bhool jao
+forget,isko bhool jao
+forget,ye bhool jao
+forget,bhul jao
+forget,forget karo
+forget,lesson bhool jao
+forget,jo seekha wo bhool jao
+forget,isko bhul jana
+forget,lesson delete karo

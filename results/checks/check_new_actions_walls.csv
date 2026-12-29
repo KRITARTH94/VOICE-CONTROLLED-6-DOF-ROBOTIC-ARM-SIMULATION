@@ -1,0 +1,6 @@
+check,result,measured
+add a wall,PASS,"a second one is refused: ""There is already a wall."""
+carry a cube around the wall,PASS,"the wall moved 0.03 mm, the cube is 1.6 mm off"
+remove the wall,PASS,"afterwards: ""There is no wall on the table."""
+work next to the left wall,PASS,it moved 0.01 mm
+work next to the right wall,PASS,it moved 0.00 mm
