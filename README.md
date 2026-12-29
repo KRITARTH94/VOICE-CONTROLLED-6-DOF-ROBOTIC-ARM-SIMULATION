@@ -41,8 +41,8 @@ It was built on a virtual machine with 8 CPU cores and 13 GB of RAM. Smaller com
 ```bash
 sudo apt update && sudo apt install -y git gh curl
 gh auth login
-gh repo clone KRITARTH94/voice-controlled-robotic-arm
-cd voice-controlled-robotic-arm
+gh repo clone KRITARTH94/VOICE-CONTROLLED-6-DOF-ROBOTIC-ARM-SIMULATION
+cd VOICE-CONTROLLED-6-DOF-ROBOTIC-ARM-SIMULATION
 ```
 
 **2. Tell Ubuntu where to find ROS 2.** Skip this if ROS 2 Lyrical is already installed. These commands

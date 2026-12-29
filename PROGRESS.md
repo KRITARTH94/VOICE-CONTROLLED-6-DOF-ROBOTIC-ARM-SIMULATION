@@ -104,6 +104,15 @@ heard. Nobody has looked at the windows yet either.
   without windows got 27 of 27 steps right in 127 s. The longer simulation checks were not repeated there.
 - After each finished phase from now on: update the README and this file, commit and push.
 
+## Next version: Hindi and English voice control, then learned path planning (NOT STARTED)
+
+- 2026-12-29: the GitHub repository is now called `VOICE-CONTROLLED-6-DOF-ROBOTIC-ARM-SIMULATION` (the old one, renamed).
+- The microphone gives pure silence in the VM: every sample is 0 on both inputs, although Ubuntu's own
+  settings are fine. VirtualBox or the host computer probably blocks it. Next: shut the VM down fully, enable
+  audio input in VirtualBox, and test again.
+- After that: the tool that records 45 test sentences, and the comparison of four speech recognisers.
+- No code of this version has been written yet.
+
 ## Differences from the original plan
 - The address of the Lyrical install page in the plan returned 404 on 2026-12-28, because the page has
   moved. It was not needed, as the apt sources were already set up. The README has the new address.
