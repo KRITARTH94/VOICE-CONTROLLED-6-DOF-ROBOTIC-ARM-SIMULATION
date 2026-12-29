@@ -23,7 +23,7 @@ Everything runs in simulation. There is no real arm yet.
 | 5 Voice control | **Partly** | Computer-made voices: 120 of 135 commands understood by Vosk (88.9%, target 90%), none of 45 nonsense sentences moved the arm. For my real voice see phase 8 |
 | 6 Learning movements | Yes, **except dragging with a mouse** | Copies a movement within 0.0008 rad; 10 of 10 new end points, at most 0.16 mm off; the practised path leaves the box alone (0.000 mm), the taught path knocks it 259 mm away. The RViz drag handle was only tested with a simulated mouse message |
 | 7 Demo, results, documentation | Yes | Scripted demo: 3 of 3 runs, 27 of 27 steps each |
-| 8 Hindi and English, live listening | **In progress** | Typed test sentences: 146 of 150 right (97.3%), 0 wrong actions; 0 of 40 unrelated sentences start anything. My voice, 45 recordings: 44 right (98%), 0 wrong actions; the arm starts 1.2 s after the end of the sentence, 1.8 s at most. **Live test: not done yet** |
+| 8 Hindi and English, live listening | **In progress** | Typed test sentences: 146 of 150 right (97.3%), 0 wrong actions; 0 of 40 unrelated sentences start anything. My voice, 45 recordings: 44 right (98%), 0 wrong actions; the arm starts 1.2 to 1.5 s after the end of the sentence on average, 2.4 s at most. **Live test: not done yet** |
 
 **Unfinished or not tested**
 - The live test: 20 new sentences spoken in front of the Gazebo window (`./run_demo.sh --live-test`).

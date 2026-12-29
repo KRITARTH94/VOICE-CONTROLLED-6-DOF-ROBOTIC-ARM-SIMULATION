@@ -41,9 +41,9 @@
 | 8 Hindi and English | false alarms, other commands | PASS | 0 of 43  |
 | 8 Hindi and English | false alarms, its own voice | PASS | 0 of 110  |
 | 8 Hindi and English | spoken commands understood, my recordings | INFO | 6 of 6 |
-| 8 Hindi and English | from the end of the speech to the first movement | PASS | 1.2 s on average, longest 1.8 s, 6 moved |
+| 8 Hindi and English | from the end of the speech to the first movement | PASS | 1.3 s on average, longest 2.1 s, 5 moved |
 | 8 Hindi and English | spoken stop | PASS | at rest 0.0 s and 0.0 s after the word ("stop", "ruko") |
-| 8 Hindi and English | simulation speed while listening | PASS | 1.00 of real time |
+| 8 Hindi and English | simulation speed while listening | PASS | 0.80 of real time |
 | 8 Hindi and English | my_voice, vosk | INFO | 31 of 45 right (69%): English 12, Hindi 12, mixed 7; 0 wrong actions; 0.16 s per sentence, longest 0.99 s, plus 0.6 s to notice the end |
 | 8 Hindi and English | my_voice, whisper-small-hinglish | INFO | 31 of 45 right (69%): English 8, Hindi 14, mixed 9; 0 wrong actions; 3.19 s per sentence, longest 6.35 s, plus 0.6 s to notice the end |
 | 8 Hindi and English | my_voice, whisper-small | INFO | 13 of 45 right (29%): English 0, Hindi 9, mixed 4; 3 wrong actions; 4.20 s per sentence, longest 8.55 s, plus 0.6 s to notice the end |

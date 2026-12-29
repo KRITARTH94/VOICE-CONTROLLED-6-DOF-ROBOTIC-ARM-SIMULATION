@@ -136,6 +136,10 @@ Done and checked:
   computer voices started an action. With the rule it is 1 of 85 ("light jala do" is heard as "right jao").
 - **Whole chain with my recordings:** 6 of 6 commands understood, first movement 1.2 s after the end of the speech on
   average, 1.8 s at most (limit 3 s). Simulation at 1.00 of real time, without the window.
+- After an unplanned shutdown of the VM the same day, nothing was damaged (files, recordings, models, 182 unit tests). The
+  whole chain was measured five times again, without the window and with Firefox open. The first run was below the limit: 0.59 of
+  real time, 5 of 6 commands understood, 4 moved. Three runs passed: 0.90, 0.82 and 0.80, 6 of 6 each, movement after 2.4 s
+  at most. One run gave no result within 100 s, and the reason is not known. The cause of the slow run is not known either.
 
 Not good enough or not tested yet:
 - The stop listener hears 5 of 10 computer-made stop words by itself: all English ones and "स्टॉप", but not espeak's
