@@ -4,7 +4,7 @@
   <version>1.0.0</version>
   <description>Motion, voice control and motion learning for the 6-DOF arm.</description>
   <maintainer email="user@example.com">voice_arm</maintainer>
-  <license>Not chosen yet</license>
+  <license>Apache-2.0</license>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>voice_arm_description</exec_depend>
   <exec_depend>voice_arm_interfaces</exec_depend>

@@ -38,12 +38,11 @@ Every number is in [results/summary.md](results/summary.md), and the history in 
 
 It was built on a virtual machine with 8 CPU cores and 13 GB of RAM. Smaller computers have not been tried.
 
-**1. Get the project.** It is private, so log in to GitHub first.
+**1. Get the project.**
 
 ```bash
-sudo apt update && sudo apt install -y git gh curl
-gh auth login
-gh repo clone KRITARTH94/VOICE-CONTROLLED-6-DOF-ROBOTIC-ARM-SIMULATION
+sudo apt update && sudo apt install -y git curl
+git clone https://github.com/KRITARTH94/VOICE-CONTROLLED-6-DOF-ROBOTIC-ARM-SIMULATION.git
 cd VOICE-CONTROLLED-6-DOF-ROBOTIC-ARM-SIMULATION
 ```
 
@@ -172,3 +171,7 @@ scripts/run_checks.sh demo             # the scripted demo 3 times in a row, abo
 
 `run_checks.sh` writes its measurements to `results/`, so git shows these files as changed afterwards.
 The table it prints also counts saved results of checks that did not run this time.
+
+## License
+
+Copyright 2026 KRITARTH94. Licensed under the [Apache License 2.0](LICENSE).

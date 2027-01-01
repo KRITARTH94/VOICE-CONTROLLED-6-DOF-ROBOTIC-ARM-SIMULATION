@@ -4,7 +4,7 @@
   <version>1.0.0</version>
   <description>The action that every part of the project uses to move the arm.</description>
   <maintainer email="user@example.com">voice_arm</maintainer>
-  <license>Not chosen yet</license>
+  <license>Apache-2.0</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <buildtool_depend>rosidl_default_generators</buildtool_depend>
   <depend>trajectory_msgs</depend>
