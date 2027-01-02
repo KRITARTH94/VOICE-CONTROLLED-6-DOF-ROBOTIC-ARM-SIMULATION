@@ -69,7 +69,7 @@ STOP_HINDI = ['रुको', 'रुक जाओ', 'रुको रुको'
 def english_phrases():
     # "stop" and "then" stand alone as well, so they can appear anywhere in a sentence.
     # Hindi in Roman letters is left out: this model would only mistake English words for it.
-    mine = [s.lower() for intent, s in examples()
+    mine = [s.lower() for intent, s in examples(varied=False)
             if intent != 'none' and s.isascii() and not any(w.hindi for w in split_words(s))]
     return ['then', 'please', *STOP_ENGLISH, *single_commands(), *joined_commands(), *mine]
 
@@ -82,7 +82,7 @@ HINDI_NUMBERS = ('एक दो तीन चार पांच छह सा�
 
 
 def hindi_phrases():
-    mine = [s for intent, s in examples() if intent != 'none' and DEVANAGARI.search(s)]
+    mine = [s for intent, s in examples(varied=False) if intent != 'none' and DEVANAGARI.search(s)]
     out = ['फिर', 'उसके बाद', 'और फिर', *STOP_HINDI, *mine]
     for one, many, _ in COLOUR_WORDS:
         out += [f'{one} डिब्बा उठाओ', f'{many} डिब्बे को उठाओ', f'{one} क्यूब उठाओ', f'{one} क्यूब को पिक करो',

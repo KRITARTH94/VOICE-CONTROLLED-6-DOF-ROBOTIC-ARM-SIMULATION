@@ -3,6 +3,7 @@
 Independent of ROS and audio, so the tests can use it with a pretend robot.
 """
 from collections import deque
+from dataclasses import replace
 import itertools
 import threading
 
@@ -13,7 +14,8 @@ from .replies import describe, HELP, in_hindi
 from .understand import understand
 
 SKILL_ACTIONS = ('learn', 'save', 'forget', 'do', 'practise')
-NOT_REPEATED = ('repeat', 'help', 'learn', 'save', 'forget')
+NOT_REPEATED = ('repeat', 'help', 'learn', 'save', 'forget', 'answer', 'refine')
+WIDTHS = {'': 0.16, 'bigger': 0.24, 'smaller': 0.096}          # metres, as shapes.py draws them
 
 
 class NoScreen:
@@ -33,6 +35,7 @@ class Assistant:
         self.generation = 0             # counts the stops, so an old batch can't continue after one
         self.running = None             # number of the sentence that is being carried out
         self.last = None                # commands of the last sentence, for "repeat"
+        self.done = None                # the last thing that worked, for "what did you just do"
         self.numbers = itertools.count(1)
         threading.Thread(target=self._work, daemon=True).start()
 
@@ -66,12 +69,28 @@ class Assistant:
             if command.action == 'repeat':
                 if not (out or self.last):
                     raise Unclear('There is nothing to repeat yet.')
-                out += out[-1:] or self.last
+                again = out[-1:] or self.last
+                out += [replace(c, times=command.times if command.times > 1 else c.times, pace=command.pace or c.pace) for c in again]
+            elif command.action == 'refine':
+                out.append(self._refined(command))
             else:
                 out.append(command)
         kept = [c for c in out if c.action not in NOT_REPEATED]
         self.last = kept or self.last
         return out
+
+    def _refined(self, command):
+        """ "bigger" after a shape: the same shape again, in another size. After a learned movement: change that."""
+        last = (self.last or [None])[-1]
+        if last is None or last.action not in ('draw', 'do'):
+            raise Unclear('What shall I change? First let me draw something or do a movement that I learned.')
+        if last.action == 'do':
+            return Command('refine', f'{last.target} {command.target}', last.values)
+        if command.target not in ('bigger', 'smaller'):
+            return replace(last, pace={'slower': 'slower', 'faster': 'faster'}.get(command.target, ''))
+        shape, _, size = last.target.partition(' ')
+        width = last.values[0] if last.values else WIDTHS[size]
+        return Command('draw', shape, (round(min(0.4, max(0.04, width * (1.4 if command.target == 'bigger' else 0.7))), 3),))
 
     def stop(self, hindi=False, heard='stop'):
         """Interrupt everything now."""
@@ -97,6 +116,20 @@ class Assistant:
         with self.changed:
             return self.changed.wait_for(lambda: not self.running and not self.waiting, timeout)
 
+    def _do(self, command, wanted):
+        """Carry out one command, as often as it says. (ok, message)"""
+        if command.action == 'help':
+            return True, HELP
+        if command == Command('answer', 'last'):
+            return True, f'I did this: {describe(self.done)}.' if self.done else 'I have not done anything yet.'
+        for _ in range(command.times):
+            ok, message = self.robot.execute(command)
+            if not ok or not wanted():
+                break
+        if ok and command.action not in ('answer', 'set_speed'):
+            self.done = command
+        return ok, message
+
     def _work(self):
         while True:
             with self.changed:
@@ -107,7 +140,7 @@ class Assistant:
                 if generation != self.generation:
                     break
                 try:
-                    ok, message = (True, HELP) if command.action == 'help' else self.robot.execute(command)
+                    ok, message = self._do(command, lambda: generation == self.generation)
                 except Exception as error:
                     ok, message = False, f'Something went wrong: {error}'
                     error_log.write('voice', describe(command), message, error)

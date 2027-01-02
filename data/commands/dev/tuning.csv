@@ -1,0 +1,140 @@
+sentence,expected
+please travel home again,go_to_pose home
+get yourself home,go_to_pose home
+I want you standing perfectly upright,go_to_pose upright
+drift to the left by seven centimetres,move_by 0 0.07 0
+could you rise nine centimetres,move_by 0 0 0.09
+descend a tiny bit,move_by 0 0 -0.02
+come towards me twelve centimetres,none
+inch forward slightly,move_by 0.02 0 0
+pull your arm back by four centimetres,move_by -0.04 0 0
+pivot the base twenty five degrees to the right,move_joint joint_1 -25
+flex the elbow down a little,move_joint joint_3 5
+rotate the hand clockwise by thirty degrees,none
+undo your grip,gripper open
+make a tight fist,gripper close
+can you hold on to the green block for me,pick green_cube
+I would love to have the blue block,pick blue_cube
+remove the red block from the table,pick red_cube
+carry the green cube over to the right,pick green_cube; place right
+set this one down in the middle please,place middle
+just let it drop,place
+balance the green block on the blue one,stack green_cube blue_cube
+form a circle with your hand,draw circle
+say goodbye to my friends,wave
+you could be quicker,set_speed faster
+work at a slower pace,set_speed slower
+once again,repeat
+which jobs can I give you,help
+construct a wall to the left,wall add left
+clear that wall off the table,wall remove
+leave the blue cube near the green cube,put_at blue_cube next_to green_cube
+position the red cube twelve centimetres left of the blue cube,put_at red_cube left_of blue_cube 0.12
+stand the green cube in front of the wall,put_at green_cube front_of wall
+take the red cube and put it behind the blue cube,put_at red_cube behind blue_cube
+switch the blue cube with the red cube,swap red_cube blue_cube
+pile all the blocks up,tower
+put the blocks side by side in a straight row,line_up
+slide the yellow box to the right,push obstacle right
+give the box a push to the left,push obstacle left
+nudge the blue cube five centimetres forward,push blue_cube forward 0.05
+get the yellow box out of my way,push obstacle aside
+trace a tiny star,draw star smaller
+draw a huge square,draw square bigger
+draw a triangle of twelve centimetres,draw triangle 0.12
+open and close your hand,none
+wave five times,wave x5
+turn the base left ten degrees three times,move_joint joint_1 10 x3
+wave slowly,wave ~slower
+do it once more but quicker,repeat ~faster
+move right and down in one go,move_by 0 -0.05 -0.05
+aim your hand at the green block,point_at green_cube
+return to the spot before,go_to_pose previous
+have you seen the green cube,answer where green_cube
+tell me what you are holding,answer holding
+which objects are on the table,answer table
+what did you just finish doing,answer last
+when I say bedtime go home and close the gripper,remember bedtime = go_to_pose home + gripper close
+pick up the big cube,none
+pick up the red cube and the blue cube,none
+move left and right,"move_by 0 0.05 0; move_by 0 -0.05 0"
+draw five circles,none
+put the red cube on the left and the green cube,none
+go to the left side by nine cm and then wave,move_by 0 0.09 0; wave
+घर की तरफ़ लौट चलो,go_to_pose home
+बिल्कुल सीधे होकर खड़े रहो,go_to_pose upright
+नौ सेंटीमीटर बाईं ओर हो जाओ,move_by 0 0.09 0
+थोड़ा और पीछे खिसको,move_by -0.02 0 0
+अपने हाथ को छह सेंटीमीटर ऊपर उठाओ,move_by 0 0 0.06
+बेस को दाईं ओर पैंतीस डिग्री मोड़ दो,move_joint joint_1 -35
+पकड़ ढीली कर दो,gripper open
+अपनी मुट्ठी ज़ोर से बंद करो,gripper close
+वह नीला वाला डिब्बा मुझे दे दो,pick blue_cube
+डिब्बे को मेज़ पर वापस रख दो,place
+हरा डिब्बा ले जाकर बाएँ रखो,pick green_cube; place left
+नीले के ऊपर लाल वाला रख दो,stack red_cube blue_cube
+बच्चों को हेलो बोलो,wave
+ज़्यादा तेज़ मत चलो,set_speed slower
+दीवार अब हटा भी दो,wall remove
+हरे डिब्बे के पीछे लाल डिब्बा लगा दो,put_at red_cube behind green_cube
+नीले डिब्बे को हरे डिब्बे से बारह सेंटीमीटर दाएँ रखो,put_at blue_cube right_of green_cube 0.12
+लाल और नीला डिब्बा आपस में बदल लो,swap red_cube blue_cube
+सब डिब्बों को एक के ऊपर एक रखो,tower
+डिब्बों की कतार बना दो,line_up
+बक्से को बाईं तरफ़ आठ सेंटीमीटर सरकाओ,push obstacle left 0.08
+एक छोटा सा तारा बनाओ,draw star smaller
+आठ सेंटीमीटर का चौकोर बनाओ,draw square 0.08
+पाँच बार हाथ हिलाओ,wave x5
+धीरे से हाथ हिलाओ,wave ~slower
+लाल डिब्बे को इशारे से दिखाओ,point_at red_cube
+अपनी पिछली जगह पर लौटो,go_to_pose previous
+लाल वाला कहाँ गया,answer where red_cube
+तुम्हारा हाथ खाली है क्या,answer holding
+जब मैं कहूँ सलाम तो हाथ हिलाओ,remember सलाम = wave
+ab ghar nikal lo,go_to_pose home
+gyarah cm daayen khisko,move_by 0 -0.11 0
+zara sa aur upar,move_by 0 0 0.02
+haath ko left mein saat centimeter shift karo,move_by 0 0.07 0
+wrist ko thoda upar karo,move_joint joint_5 -5
+neela wala chahiye mujhe,pick blue_cube
+isko wahin chhod de,place
+green cube ko uthake left mein rakho,pick green_cube; place left
+laal ke upar hara rakh,stack green_cube red_cube
+ek bada gola bana,draw circle bigger
+speed aur badha,set_speed faster
+ek dum aaram se chalo,set_speed slower
+wall laga de right mein,wall add right
+green dabba laal wale ke bagal mein rakh de,put_at green_cube next_to red_cube
+laal cube ko neele cube ke right mein paanch centimeter door rakho,put_at red_cube right_of blue_cube 0.05
+yellow dabbe ko right mein khiskao,push obstacle right
+bakse ko side mein kar do,push obstacle aside
+teen baar gripper kholo aur band karo,none
+dheere se ghar jao,go_to_pose home ~slower
+phir se karo magar aaram se,repeat ~slower
+blue cube ki or ishara karo,point_at blue_cube
+pichli jagah wapas chalo,go_to_pose previous
+mez pe kitne cubes hain,answer table
+haath mein kuch hai kya,answer holding
+abhi kya kiya tumne batao,answer last
+agar main bolun chalo shuru to laal cube uthao,remember chalo shuru = pick red_cube
+the blue wall in my room is ugly,none
+where did I park the car,none
+what is on television tonight,none
+he pushed the door open,none
+build me a career,none
+my brother is taller now,none
+that line is too long,none
+pick me up at eight,none
+I have three red pens,none
+मेरी घड़ी कहाँ है,none
+बच्चा दीवार पर चढ़ गया,none
+उसका बक्सा बहुत भारी है,none
+तीन बार फ़ोन किया मैंने,none
+दाएँ हाथ से खाना खाओ,none
+mera ghar left side pe hai,none
+usne mujhe dhakka diya,none
+tower ka signal nahi aa raha,none
+gaadi aage badhao,none
+mere liye chai bana do,none
+deewar ke peeche billi hai,none
+laal batti pe ruko mat,none

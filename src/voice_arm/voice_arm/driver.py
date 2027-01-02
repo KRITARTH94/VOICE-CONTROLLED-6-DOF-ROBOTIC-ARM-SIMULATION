@@ -24,6 +24,8 @@ class Driver:
         self.lock = threading.Lock()
         self.active = None              # the goal that is running now
         listener.create_subscription(JointState, '/joint_states', self._on_joints, 10)
+        # Shows the checks what is about to run. header.frame_id names the planner.
+        self.announce = node.create_publisher(JointTrajectory, '/arm/path', 10)
         self.arm = ActionClient(node, FollowJointTrajectory, '/arm_controller/follow_joint_trajectory',
                                 callback_group=callback_group)
         self.gripper = ActionClient(node, FollowJointTrajectory,
@@ -57,6 +59,7 @@ class Driver:
 
     def run(self, trajectory):
         """Follow a joint trajectory and wait until it has ended."""
+        self.announce.publish(trajectory)
         self._execute(self.arm, trajectory)
 
     def move_gripper(self, opening, seconds=0.6):

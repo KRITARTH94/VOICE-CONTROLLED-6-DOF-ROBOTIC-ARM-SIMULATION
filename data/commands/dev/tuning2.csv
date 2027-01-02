@@ -1,0 +1,142 @@
+sentence,expected
+gimme the blue one,pick blue_cube
+fetch that green thing over there,pick green_cube
+take hold of the red block,pick red_cube
+hoist the blue cube,pick blue_cube
+get the green cube off the table,pick green_cube
+dump it on the right,place right
+park the red cube in the middle,pick red_cube; place middle
+leave it in the centre,place middle
+shift the blue block over to the left,pick blue_cube; place left
+set the green cube on the right hand side,pick green_cube; place right
+grab the red cube and drop it in the middle,pick red_cube; place middle
+grab the blue cube then go home,pick blue_cube; go_to_pose home
+first open your hand then go up ten centimetres,gripper open; move_by 0 0 0.1
+close the gripper and wave,gripper close; wave
+"pick up the green cube, put it on the left and go home",pick green_cube; place left; go_to_pose home
+stick the red cube on the green one,stack red_cube green_cube
+blue on top of red please,stack blue_cube red_cube
+go upwards by six cm,move_by 0 0 0.06
+lift your hand by four centimetres,move_by 0 0 0.04
+bring your arm down a bit,move_by 0 0 -0.02
+scoot over to the right five centimetres,move_by 0 -0.05 0
+reach forward eight centimetres,move_by 0.08 0 0
+back off three centimetres,move_by -0.03 0 0
+go a hundred millimetres left,move_by 0 0.1 0
+half a metre up,move_by 0 0 0.5
+twist the forearm to the left by fifteen degrees,move_joint joint_4 -15
+swivel the base right forty degrees,move_joint joint_1 -40
+tilt the wrist down twenty degrees,move_joint joint_5 20
+bend your shoulder up ten degrees,move_joint joint_2 -10
+release the gripper,gripper open
+let go,gripper open
+clench your fist,gripper close
+make a circle in the air,draw circle
+show me a square,draw square
+sketch a star for me,draw star
+draw the number eight,draw eight
+draw a smaller circle,draw circle smaller
+draw a circle twenty centimetres wide,draw circle 0.2
+say hi to the camera,wave
+give us a wave,wave
+give me a wave twice,wave x2
+can you go any faster,set_speed faster
+you are moving too quickly,set_speed slower
+calm down a little,none
+do the same thing again,repeat
+one more time please,repeat
+repeat that three times,repeat x3
+how can I talk to you,help
+what are you able to do,help
+put up a wall on the right,wall add right
+take down the wall,wall remove
+there is a wall in the way get rid of it,wall remove
+put the red cube beside the green one,put_at red_cube next_to green_cube
+place the blue cube to the right of the red cube,put_at blue_cube right_of red_cube
+put the green cube behind the wall,put_at green_cube behind wall
+put it in front of the blue cube,put_at front_of blue_cube
+place the red cube six centimetres in front of the green cube,put_at red_cube front_of green_cube 0.06
+make the red and blue cubes trade places,swap red_cube blue_cube
+build me a tower out of the cubes,tower
+stack everything up,tower
+arrange all the cubes in one row,line_up
+shove the box over to the left,push obstacle left
+move the yellow box out of the way,push obstacle aside
+push the tall box twelve centimetres right,push obstacle right 0.12
+push the green cube to the left,push green_cube left
+point towards the yellow box,point_at obstacle
+where did you put the blue cube,answer where blue_cube
+is there anything in your gripper,answer holding
+what can you see on the table,answer table
+go back to your last position,go_to_pose previous
+go home slowly,go_to_pose home ~slower
+quickly pick up the red cube,pick red_cube ~faster
+when I say clean up put the cubes in a line,remember clean up = line_up
+when I say party wave and then draw a circle,remember party = wave + draw circle
+mujhe laal wala pakda do,pick red_cube
+neele dabbe ko uthakar ghar jao,pick blue_cube; go_to_pose home
+hare wale ko beech mein rakh do,pick green_cube; place middle
+isko neeche rakh de bhai,place
+dabba daayin taraf rakho,place right
+laal dabba hare dabbe pe rakho,stack red_cube green_cube
+das centimeter aage badho phir haath kholo,move_by 0.1 0 0; gripper open
+paanch cm neeche aa jao,move_by 0 0 -0.05
+base ko bees degree left ghumao,move_joint joint_1 20
+panja kholo zara,gripper open
+mutthi band kar lo,gripper close
+ek star banao hawa mein,draw star
+chhota square bana do,draw square smaller
+do baar haath hilao,wave x2
+namaste bolo sabko,wave
+thoda tez karo,set_speed faster
+itna jaldi mat karo,set_speed slower
+dobara karo wahi,repeat
+beech wali deewar hata do,wall remove
+right side pe ek deewar khadi karo,wall add right
+laal ko neele ke paas rakh do,put_at red_cube next_to blue_cube
+hare dabbe ko deewar ke peeche rakho,put_at green_cube behind wall
+neela aur hara dabba badal do,swap green_cube blue_cube
+saare dabbe ek line mein laga do,line_up
+teeno cube ka tower bana do,tower
+peele box ko left mein das cm khiska do,push obstacle left 0.1
+laal dabba kahan rakha hai tumne,answer where red_cube
+tumhare haath mein kya hai abhi,answer holding
+table pe kya kya pada hai,answer table
+abhi tumne kya kiya tha,answer last
+jahan pehle the wahin wapas jao,go_to_pose previous
+aahista se laal cube uthao,pick red_cube ~slower
+jab main bolun good night to ghar jao,remember good night = go_to_pose home
+हरा वाला उठा लो ज़रा,pick green_cube
+नीले डिब्बे को दाईं तरफ़ रख दो,pick blue_cube; place right
+लाल डिब्बा उठाओ और बीच में रख दो,pick red_cube; place middle
+हाथ खोलो फिर घर जाओ,gripper open; go_to_pose home
+चार सेंटीमीटर पीछे हटो,move_by -0.04 0 0
+कोहनी को बीस डिग्री नीचे करो,move_joint joint_3 20
+बड़ा गोला बनाकर दिखाओ,draw circle bigger
+तीन बार हाथ हिलाओ,wave x3
+नीले डिब्बे के दाईं ओर लाल डिब्बा रखो,put_at red_cube right_of blue_cube
+पीले बक्से को दाएँ धकेल दो,push obstacle right
+हरे डिब्बे की ओर इशारा करके दिखाओ,point_at green_cube
+मेज़ पर क्या क्या रखा है,answer table
+एक बार और करके दिखाओ,repeat
+रफ़्तार थोड़ी कम करो,set_speed slower
+please take the green line train,none
+my hand is full today,none
+she put the red dress on the bed,none
+the box office opens at ten,none
+turn left at the next traffic light,none
+can you close the browser tab,none
+draw the curtains please,none
+call me back in ten minutes,none
+stand in line for the tickets,none
+lower the volume of the tv,none
+we moved home last year,none
+pick a number between one and ten,none
+ghar pe sab kaise hain,none
+left wali dukaan band hai,none
+mera haath dukh raha hai,none
+neeche wale flat mein kaun rehta hai,none
+kal raat light chali gayi thi,none
+लाल मिर्च कम डालना,none
+ऊपर वाले कमरे में पंखा लगाओ,none
+तुम्हारे घर में कौन कौन है,none

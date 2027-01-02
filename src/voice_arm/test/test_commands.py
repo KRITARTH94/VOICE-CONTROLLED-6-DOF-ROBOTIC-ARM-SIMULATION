@@ -73,7 +73,7 @@ def test_unknown_words_are_left_out():
 def message_texts():
     """Every sentence the programs can answer, read from their source code."""
     folder = os.path.dirname(voice_arm.assistant.__file__)
-    for name in ('understand', 'pick_place', 'planner', 'path_check', 'table', 'motion_node', 'skill_node', 'shapes'):
+    for name in ('understand', 'pick_place', 'planner', 'path_check', 'table', 'motion_node', 'skill_node', 'shapes', 'abilities', 'table_tasks'):
         with open(os.path.join(folder, name + '.py')) as f:
             tree = ast.parse(f.read())
         for node in ast.walk(tree):

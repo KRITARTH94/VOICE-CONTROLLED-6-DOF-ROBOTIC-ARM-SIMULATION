@@ -8,17 +8,22 @@
 4. The details (colour, direction, distance ...) are read with word lists (words.py).
 5. The command is only accepted if the sentence contains what it needs. A pick needs a colour, for
    example. If anything is missing, `Unclear` is raised and nothing moves. It never guesses.
+6. It never does half a sentence either: if a number, size, thing or direction was said and the plan
+   doesn't use it, it asks.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
 
+from .abilities import checked
 from .commands import (Command, DEFAULT_ANGLE, DEFAULT_DISTANCE, DIRECTIONS, JOINTS, SKILL_NAMES,
                        Unclear)
-from .intent import intent_model
+from .intent import counts, intent_model
 from .words import FILLER, fold, read_number, split_words, Word
 
 MOST_STEPS = 6
 AGAIN_PLEASE = 'I did not understand that. Please say it again.'
+TOO_WIDE = 'The yellow box is too wide for my hand, but I can push it.'
+DABBA = {fold(w) for w in 'dabba dabbe dibba dibbe डिब्बा डिब्बे डब्बा डब्बे'.split()}
 LITTLE = {'cm': 0.02, 'degree': math.radians(5)}
 UNITS = {'cm': 0.01, 'mm': 0.001, 'm': 1.0}
 JOINT_SIGNS = {joint: signs for joint, signs in JOINTS.values()}
@@ -31,6 +36,20 @@ AND = {fold(w) for w in 'and और aur'.split()} | {','}
 GO = {fold(w) for w in 'move हिलो हिलना हिल hilo hilna hil चलो chalo चलना chalna मूव'.split()}
 NOT = {fold(w) for w in "मत mat dont don't नहीं nahi not".split()}
 DO = {fold(w) for w in 'do karo कर करो kar'.split()}
+BUT = {fold(w) for w in 'but only just lekin magar par pe se लेकिन मगर पर से mein में with a the way manner'.split()}
+TIMES = {'once': 1, 'twice': 2, 'thrice': 3}
+SHAPES = 'circle', 'square', 'triangle', 'star', 'eight'
+BOX = fold('box')
+SAY = {fold(w) for w in 'say kahun kahu kahoon bolun bolu boloon कहूँ कहूं बोलूँ बोलूं tell'.split()}
+WHEN = {fold(w) for w in 'when if whenever jab agar जब अगर'.split()}
+DOING = {'uthao': 'uthakar uthake uthaake उठाकर उठाके', 'lo': 'lekar leke लेकर लेके', 'rakho': 'rakhkar rakhke रखकर रखके', 'kholo': 'kholkar kholke खोलकर'}
+AFTER_DOING = {fold(w): do for do, forms in DOING.items() for w in forms.split()}     # "uthakar": after picking up
+NO_NUMBERS = {fold(w) for w in 'for too to'.split()}
+VERY, IS = ({fold(w) for w in words.split()} for words in (
+    'so very bahut itna itni itne बहुत इतना इतनी इतने', 'are is ho hai hain kyun rahe raha why है हो हैं क्यों रहे रहा'))
+# A name of a new command doesn't end before these: "when I say clean up ..."
+GO_ON = {fold(w) for w in 'up down off out on in it me of over and time'.split()}
+MEANS = {fold(w) for w in 'means mean matlab मतलब'.split()}
 
 
 @dataclass
@@ -44,7 +63,7 @@ def understand(sentence):
     words = split_words(sentence)
     hindi = is_hindi(words)
     try:
-        return Understood(read_commands(words), hindi)
+        return Understood([c if c.action in ('stop', 'remember') else checked(c) for c in read_commands(words)], hindi)
     except Unclear as reason:
         reason.hindi = hindi
         raise
@@ -75,6 +94,11 @@ def says_stop(words):
 def read_commands(words):
     if says_stop(words):
         return [Command('stop')]
+    new = new_command(words)
+    if new:
+        return [new]
+    words = [Word('thoda', (('flag', 'little'),), True) if w.text == 'jara' and words[i + 1:] and words[i + 1].text in ('sa', 'aur') else w
+             for i, w in enumerate(words)]                      # "zara" alone only means please
     words = [w for w in words if w.text not in FILLER]
     if not any(w.text != ',' for w in words):
         raise Unclear('I did not hear a command.')
@@ -86,6 +110,46 @@ def read_commands(words):
     if len(commands) > 1 and any(c.action in ('learn', 'save', 'forget') for c in commands):
         raise Unclear('Please say learning commands one at a time.')
     return commands
+
+
+def fold_name(text):
+    """The name of a command that was taught, in the simple spelling."""
+    return ' '.join(w.text for w in split_words(text) if w.text not in FILLER and w.text != ',')
+
+
+def new_command(words):
+    """"When I say tea time, pick up the red cube" -> Command('remember', 'tea time', (pick,)), or None."""
+    texts = [w.text for w in words]
+    said = next((i for i, t in enumerate(texts) if t in SAY and set(texts[max(0, i - 4):i]) & WHEN), None)
+    means = next((i for i, t in enumerate(texts) if t in MEANS and i), None)
+    if said is not None:
+        rest = words[said + 1:]
+        ends = [i for i, w in enumerate(rest) if w.text in (',', 'to', 'then') and 0 < i <= 4 and rest[i - 1].text not in AND][:1] or range(1, min(5, len(rest)))
+    elif means is not None and means <= 5:
+        rest, ends = [w for w in words[:means] if w.text not in ('ka', 'let')] + words[means:], [means - texts[:means].count('ka')]
+    else:
+        return None
+    best, reason = None, Unclear('When you say that, what shall I do? For example, when I say tea time, go home.')
+    for end in ends:
+        steps = [w for w in rest[end:]]
+        if steps and (steps[0].text in GO_ON or intent_model().unknown(steps[:1])):
+            continue
+        while steps and steps[0].text in (',', 'to', 'then', 'hai', *MEANS):
+            steps.pop(0)
+        name = ' '.join(w.text for w in rest[:end] if w.text not in FILLER)
+        try:
+            commands = read_commands(steps)
+        except Unclear as error:
+            reason = error
+            continue
+        sure = intent_model().sureness([w for w in split_steps([w for w in steps if w.text not in FILLER])[0]])
+        if name and commands[0].action not in ('stop', 'remember') and (best is None or sure > best[0]):
+            best = sure, Command('remember', name, tuple(map(checked, commands)))
+            if sure > 0.45:
+                break                           # the shortest name that leaves a clear command
+    if best is None:
+        raise reason
+    return best[1]
 
 
 def split_steps(words):
@@ -124,11 +188,29 @@ def strip_and(words):
 
 
 def split_and(words):
+    texts = [w.text for w in words]
+    at_once = {('one', 'go'), ('same', 'time')} & set(zip(texts, texts[1:]))
+    if at_once or any(w.get('flag') == 'together' and not counts(words, i) for i, w in enumerate(words)):
+        return [[w for w in words if w.text != ',']]        # "up and left at the same time" is one movement
     for i, word in enumerate(words):
-        if word.text in AND and words[i - 1].get('number') is None:
-            left, right = strip_and(words[:i]), strip_and(words[i:])
+        doing = word.text in AFTER_DOING and 0 < i < len(words) - 1     # "uthakar ghar jao": pick up, then go home
+        if word.text in AND and words[i - 1].get('number') is None or doing:
+            left, right = strip_and(words[:i]), strip_and(words[i + doing:])
+            if doing:
+                left = [*left, *split_words(AFTER_DOING[word.text])]
             try:
-                read_step(left)
+                first = read_step(left)
+            except Unclear:
+                continue
+            if right and only_names(right):
+                raise Unclear('One thing at a time, please.')   # "pick up the red cube and the blue cube"
+            try:
+                if first[0].action == 'move_by' and right and all(w.get('direction') for w in right):
+                    right = [Word('go', (('flag', 'go'),)), *right]         # "move right and down"
+                if first[0].action == 'set_speed' and read_step(strip_and(right)) == first:
+                    continue                                    # "speed aur badhao" is one step
+                if doing and read_step(right)[0].action in ('place', 'stack', 'put_at', 'push'):
+                    continue                                    # these take the cube themselves
                 right = split_and(right)
                 for step in right:
                     read_step(step)
@@ -138,6 +220,12 @@ def split_and(words):
     return [[w for w in words if w.text != ',']]
 
 
+def only_names(words):
+    """True for "the blue cube": a thing, but nothing to do with it."""
+    return any(w.get('colour') or w.get('flag') in ('cube', 'wall', 'obstacle') for w in words) and \
+        all(w.get('colour') or w.get('flag') in ('cube', 'wall', 'obstacle', 'wala', 'all') or w.text == 'the' for w in words)
+
+
 # --- one step ------------------------------------------------------------------------------------
 
 class Details:
@@ -145,7 +233,7 @@ class Details:
 
     def __init__(self, words):
         self.words = words
-        self.flags = {w.get('flag') for w in words} - {None}
+        self.flags = {w.get('flag') for i, w in enumerate(words) if not (w.get('number') and counts(words, i))} - {None}
         self.colours = [(i, w.get('colour')) for i, w in enumerate(words) if w.get('colour')]
         self.other_colour = next((w.get('other_colour') for w in words if w.get('other_colour')), None)
         self.directions = {w.get('direction') for w in words} - {None}
@@ -169,7 +257,7 @@ class Details:
         units = [(i, w.get('unit')) for i, w in enumerate(self.words) if w.get('unit')]
         if not units:
             # A number without unit, except the one of "joint two" and "do" (also "give" in Hindi).
-            loose = [w for i, w in enumerate(self.words) if w.get('number') and w.text not in ('do', 'ek', 'one')
+            loose = [w for i, w in enumerate(self.words) if w.get('number') and w.text not in ('do', 'ek', 'one', *NO_NUMBERS)
                      and (i == 0 or self.words[i - 1].get('flag') != 'joint')]
             loose += [w for i, w in enumerate(self.words) if w.text.replace('.', '').isdigit()
                       and (i == 0 or self.words[i - 1].get('flag') != 'joint')]
@@ -187,13 +275,104 @@ class Details:
 
 def read_step(words):
     """The commands for one step. Usually one, two for "put the red cube on the left"."""
-    d = Details(words)
-    if any(w.get('flag') == 'negation' for w in words):
+    if any(w.get('flag') == 'negation' for w in words) and not {w.get('flag') for w in words} & {'slow', 'fast', 'bigger', 'smaller'}:
         raise Unclear('Okay, I will not do that.')
+    words, times = how_often(words)
+    try:
+        commands = read_plain(words)
+        commands = at_another_pace(words) or commands       # "wave slowly" is about one time only
+    except Unclear:
+        commands = at_another_pace(words)
+        if not commands:
+            raise
+    if times > 1:
+        commands[-1] = replace(commands[-1], times=times)
+    return commands
+
+
+def how_often(words):
+    """Take "three times", "teen baar" or "twice" out of the sentence: (the other words, how often)."""
+    for i, word in enumerate(words):
+        if word.get('flag') in TIMES:
+            return words[:i] + words[i + 1:], TIMES[word.get('flag')]
+        if word.get('flag') == 'times' and i:
+            number, used = read_number(words[:i])
+            if number and number >= 2 and number == int(number):
+                return words[:i - used] + words[i + 1:], int(number)
+    return words, 1
+
+
+def at_another_pace(words):
+    """ "wave slowly", "phir se karo lekin tez": the commands with a pace for this one time, or None."""
+    paces = {w.get('flag') for w in words} & {'slow', 'fast'}
+    if len(paces) != 1:
+        return None
+    rest = list(words)
+    for i in reversed([i for i, w in enumerate(words) if w.get('flag') in paces]):
+        del rest[i]
+        while i < len(rest) and rest[i].text in BUT and rest[i].get('flag') is None:
+            del rest[i]
+        while i and rest[i - 1].text in BUT | {'thoda', 'aur', 'more', 'bit', 'litle', 'time'}:
+            i -= 1
+            del rest[i]
+    try:
+        commands = read_plain(rest)
+    except Unclear:
+        return None
+    if commands[0].action == 'set_speed' or commands[0].action == 'repeat' and not says_again(rest):
+        return None
+    return [replace(c, pace={'slow': 'slower', 'fast': 'faster'}[next(iter(paces))]) for c in commands]
+
+
+def says_again(words):
+    return any(w.get('flag') == 'again' or w.text in THEN or w.text in ('same', 'vahi', 'aur', 'more') for w in words)
+
+
+def read_plain(words):
+    d = Details(words)
     intent, sure = intent_model().classify(words)
+    if names_box(d) and not d.colours and 'out_of_way' in d.flags and not intent_model().unknown(words):
+        intent, sure = 'push', True
     if intent == 'none' or not sure:
         raise Unclear(why_unclear(d))
-    return BUILD[intent](d)
+    commands = BUILD[intent](d)
+    nothing_forgotten(d, commands)
+    return commands
+
+
+# Directions that belong to the verb and mean no way: "pick up", "put down", "go back home", "slow down".
+VERB_WAYS = {'pick': {'up'}, 'place': {'down', 'back'}, 'stack': {'up', 'down', 'back'}, 'put_at': {'up', 'down', 'back', 'forward'},
+             'go_to_pose': {'back', 'up', 'down'}, 'set_speed': {'up', 'down'}, 'tower': {'up', 'down'}, 'line_up': {'up', 'down'},
+             'wall': {'up', 'down', 'forward'}, 'repeat': {'back'}, 'gripper': {'up', 'down'}, 'wave': {'up'}, 'draw': {'up'},
+             'help': {'up'}, 'answer': {'left', 'right', 'up', 'down', 'forward', 'back'}, 'push': {'forward', 'back'}, 'swap': {'back'}}
+# Words that ask for a certain action. If the plan has another one, something was missed.
+THINGS_TO_DO = {'home': {'go_to_pose'}, 'line': {'line_up'}, 'tower': {'tower'}, 'swap': {'swap'}, 'star': {'draw'}, 'triangle': {'draw'}}
+WITH_NUMBER = 'move_by', 'move_joint', 'put_at', 'push', 'draw'
+
+
+def nothing_forgotten(d, commands):
+    """Ask if something was said that the plan doesn't contain."""
+    told = ' '.join(f'{c.action} {c.target} {" ".join(map(str, c.values))}' for c in commands)
+    actions = {c.action for c in commands}
+    left = [colour for _, colour in d.colours if colour not in told]
+    spare = set().union(*(VERB_WAYS.get(a, set()) for a in actions))
+    if not actions & {'move_by', 'move_joint'}:
+        left += [way for way in sorted(d.directions - spare) if way not in told]
+    left += [name for name, done in THINGS_TO_DO.items() if name in d.flags and not actions & done and name not in told]
+    if d.middle and 'middle' not in told and not actions & {'push', 'answer'} and told.strip() != 'wall remove':
+        left.append('middle')
+    if 'wall' in d.flags and 'wall' not in told:
+        left.append('wall')
+    if 'obstacle' in d.flags and 'obstacle' not in told and not d.colours:
+        left.append('box')
+    if d.flags & {'bigger', 'smaller'} and not actions & {'draw', 'refine', 'set_speed', 'push'}:
+        left.append('bigger' if 'bigger' in d.flags else 'smaller')
+    if (d.unit or d.bad_amount) and not actions & set(WITH_NUMBER):
+        numbers = [w.text for w in d.words if w.get('number') and w.text not in NO_NUMBERS or w.text.replace('.', '').isdigit()]
+        if not (actions & {'tower', 'line_up', 'answer'} and not d.unit and numbers in (['three'], ['tin'], ['3'])):
+            left.append(' '.join(numbers) or d.unit)
+    if left:
+        raise Unclear(f'What about "{left[0]}"? Please say it again in other words.')
 
 
 def why_unclear(d):
@@ -209,7 +388,24 @@ def need(condition, answer):
         raise Unclear(answer)
 
 
+def names_box(d):
+    """The tall yellow box, which is too wide for the hand."""
+    return 'obstacle' in d.flags or d.other_colour == 'yellow' and any(w.text in (BOX, *DABBA) for w in d.words)
+
+
+def thing_named(d, answer):
+    """A cube, the wall or the box."""
+    if d.colours:
+        return cube_named(d)
+    need(names_box(d) or not d.other_colour, f'I do not have a {d.other_colour} cube. I can take red, green or blue.')
+    if 'wall' in d.flags:
+        return 'wall'
+    need(names_box(d) or any(w.text == BOX for w in d.words), answer)
+    return 'obstacle'
+
+
 def cube_named(d):
+    need(not names_box(d) or d.colours, TOO_WIDE)
     if d.other_colour:
         raise Unclear(f'I do not have a {d.other_colour} cube. I can take red, green or blue.')
     need(d.colours, 'Which cube? Red, green or blue?')
@@ -220,6 +416,8 @@ def cube_named(d):
 
 
 def pick(d):
+    if relation(d):
+        return put_at(d)
     cube = Command('pick', cube_named(d))
     # "laal cube uthakar left mein rakho", "move the red cube to the left"
     return [cube, place_only(d)] if d.flags & {'put', 'go'} and place_name(d) else [cube]
@@ -241,6 +439,11 @@ def place_only(d):
 
 
 def place(d):
+    if relation(d):
+        return put_at(d)
+    if names_box(d) and not d.colours:
+        need(d.directions & {'left', 'right'}, TOO_WIDE)
+        return push(d)
     if d.colours:
         if len({c for _, c in d.colours}) == 2 or on_marker(d):
             return stack(d)
@@ -298,12 +501,16 @@ def move(d):
         return turn(d)
     if d.flags & {'slow', 'speed'} and not d.unit:          # "slow down"
         return speed('slower')(d)
-    direction = one_direction(d, 'Move where? Say left, right, forward, back, up or down.')
+    need(not d.colours and not names_box(d) and 'wall' not in d.flags, AGAIN_PLEASE)
+    need(d.directions, 'Move where? Say left, right, forward, back, up or down.')
+    ways = sorted(d.directions)
+    offset = [sum(DIRECTIONS[w][i] for w in ways) for i in range(3)]
+    need(len(ways) == 1 or len(ways) == 2 and sum(map(abs, offset)) == 2, 'One direction at a time, please.')
     need(len(d.words) > 1, 'Move where? For example, move left ten centimetres.')
     need(not d.bad_amount, 'How far? Please say it in centimetres.')
     need(not intent_model().unknown(d.words) or d.unit, AGAIN_PLEASE)
     distance = d.amount * UNITS[d.unit] if d.unit else LITTLE['cm'] if 'little' in d.flags else DEFAULT_DISTANCE
-    return [Command('move_by', '', tuple(round(distance * v, 6) for v in DIRECTIONS[direction]))]
+    return [Command('move_by', '', tuple(round(distance * v, 6) for v in offset))]
 
 
 def turn(d):
@@ -328,7 +535,7 @@ def by_word(d, yes, no, otherwise):
 def gripper(guess):
     def build(d):
         what = 'open' if by_word(d, 'open', 'close', guess == 'open') else 'close'
-        need(d.flags & {'hand', 'gripper'},
+        need(d.flags & {'hand', 'gripper'} or {'let', 'go'} <= {w.text for w in d.words} and len(d.words) < 4,
              f'{what.capitalize()} what? I can {what} the gripper.')
         return [Command('gripper', what)]
     return build
@@ -337,6 +544,8 @@ def gripper(guess):
 def wall(guess):
     def build(d):
         what = 'remove' if 'remove' in d.flags else guess
+        if 'wall' not in d.flags and names_box(d):
+            return push(d)
         need('wall' in d.flags, 'I can add or remove a wall on the table.')
         need(what == 'add' or not d.colours, 'I can add or remove a wall on the table.')
         return [Command('wall', f'add {place_name(d) or "middle"}' if what == 'add' else 'remove')]
@@ -346,8 +555,11 @@ def wall(guess):
 def speed(guess):
     def build(d):
         up = {'fast', 'more'} & d.flags or {'speed'} <= d.flags and 'up' in d.directions
-        down = {'slow', 'less'} & d.flags or d.words[0].text == 'tu'       # "too fast"
-        up = up and not ('less' in d.flags or d.words[0].text == 'tu')
+        down = {'slow', 'less'} & d.flags
+        up = up and 'less' not in d.flags
+        texts = {w.text for w in d.words}
+        if 'negation' in d.flags or 'tu' in texts or texts & VERY and texts & IS:       # "too fast", "itna tez kyun"
+            up, down = down, up
         need(not (up and down), AGAIN_PLEASE)
         need(up or down or d.flags & {'speed'} or d.words[0].text == 'aram', AGAIN_PLEASE)
         need(not intent_model().unknown(d.words), AGAIN_PLEASE)
@@ -356,9 +568,116 @@ def speed(guess):
 
 
 def draw(d):
-    shapes = d.flags & {'circle', 'square'}
-    need(len(shapes) == 1, 'I can draw a circle or a square.')
-    return [Command('draw', shapes.pop())]
+    shapes = d.flags & set(SHAPES)
+    if len(shapes) > 1:             # "a circular shape eight"
+        shapes -= {'circle'}
+    need(len(shapes) == 1, 'I can draw a circle, a square, a triangle, a star or an eight.')
+    need(not ('bigger' in d.flags and 'smaller' in d.flags), AGAIN_PLEASE)
+    need(not d.bad_amount or not d.unit and shapes == {'eight'}, 'How big? Please say it in centimetres.')
+    if d.unit:
+        need(d.unit != 'degree', 'How big? Please say it in centimetres.')
+        return [Command('draw', shapes.pop(), (round(d.amount * UNITS[d.unit], 6),))]
+    size = 'bigger' if 'bigger' in d.flags else 'smaller' if d.flags & {'smaller', 'little'} else ''
+    return [Command('draw', f'{shapes.pop()} {size}'.strip())]
+
+
+# --- several things on the table -------------------------------------------------------------------
+
+def relation(d):
+    """(next_to / left_of ..., position of the word, position of the thing it refers to) or None."""
+    for i, word in enumerate(d.words):
+        flag, way = word.get('flag'), word.get('direction')
+        where = {'near': 'next_to', 'behind': 'behind', 'front': 'front_of'}.get(flag) or \
+            {'left': 'left_of', 'right': 'right_of', 'back': 'behind', 'forward': 'front_of'}.get(way)
+        if where is None:
+            continue
+        before = [w.text for w in d.words[:i]]
+        if flag in ('behind', 'front', 'near') and not word.hindi or 'of' in [w.text for w in d.words[i + 1:i + 4]]:
+            after = (j for j in range(i + 1, len(d.words)) if refers(d.words[j]))       # "left of the red cube"
+        elif set(before) & {'ke', 'ki', 'se'}:
+            after = (j for j in reversed(range(i)) if refers(d.words[j]))               # "laal cube ke left mein"
+        else:
+            continue
+        thing = next(after, None)
+        if thing is not None:
+            return where, i, thing
+    words = [w.text for w in d.words]
+    if d.unit and ('avay' in words or 'from' in words or 'dur' in words) and len(d.colours) == 2:
+        return 'next_to', len(words), d.colours[0 if 'dur' in words and not words.count('se') else 1][0]
+    return None
+
+
+def refers(word):
+    return word.get('colour') or word.get('flag') in ('wall', 'obstacle') or word.text == BOX or word.get('other_colour') == 'yellow'
+
+
+def put_at(d):
+    found = relation(d)
+    if not found and len(d.colours) == 2 and ('up' in d.directions or d.flags & {'on_hindi', 'on_english'}):
+        return stack(d)
+    need(found, 'Next to what? Say for example, next to the blue cube.')
+    where, _, at = found
+    word = d.words[at]
+    thing = word.get('colour') + '_cube' if word.get('colour') else 'wall' if word.get('flag') == 'wall' else 'obstacle'
+    others = {c for i, c in d.colours if i != at}
+    need(len(others) <= 1 and not (others and others == {word.get('colour')}), 'One cube at a time, please. Red, green or blue?')
+    need(not d.other_colour or thing == 'obstacle', f'I do not have a {d.other_colour} cube. I can take red, green or blue.')
+    need(not d.bad_amount and d.unit != 'degree', 'How far? Please say it in centimetres.')
+    cube = f'{others.pop()}_cube ' if others else ''
+    need(cube or not intent_model().unknown(d.words), AGAIN_PLEASE)
+    return [Command('put_at', f'{cube}{where} {thing}', (round(d.amount * UNITS[d.unit], 6),) if d.unit else ())]
+
+
+def swap(d):
+    colours = {c for _, c in d.colours}
+    need(not d.other_colour and len(colours) == 2, 'Which two cubes? For example, swap the red and the blue cube.')
+    return [Command('swap', ' '.join(f'{c}_cube' for c in ('red', 'green', 'blue') if c in colours))]
+
+
+def together(action):
+    """Something with all three cubes: a tower or a line."""
+    def build(d):
+        need(d.flags & {'cube', 'all', action.removesuffix('_up')}, AGAIN_PLEASE)
+        need(not intent_model().unknown(d.words), AGAIN_PLEASE)
+        return [Command(action)]
+    return build
+
+
+def push(d):
+    thing = thing_named(d, '') if d.colours else 'obstacle' if d.flags & {'obstacle', 'cube'} else None
+    need(thing and (d.other_colour in (None, 'yellow')), 'Push what? I can push the yellow box or a cube.')
+    need(not d.bad_amount and d.unit != 'degree', 'How far? Please say it in centimetres.')
+    ways = d.directions & {'left', 'right'} or d.directions & {'forward', 'back'}
+    need(len(ways) <= 1, 'One direction at a time, please.')
+    need(ways or d.flags & {'out_of_way', 'remove'}, 'Push it where? Left, right, forward or back?')
+    need(not intent_model().unknown(d.words), AGAIN_PLEASE)
+    aside = 'out_of_way' in d.flags and not d.directions & {'left', 'right'}
+    return [Command('push', f'{thing} {"aside" if aside or not ways else ways.pop()}',
+                    (round(d.amount * UNITS[d.unit], 6),) if d.unit else ())]
+
+
+def point(d):
+    return [Command('point_at', thing_named(d, 'Point at what? At a cube, the wall or the box?'))]
+
+
+def where(d):
+    if not d.colours and 'cube' in d.flags and not names_box(d) and not any(w.text == BOX for w in d.words):
+        return [Command('answer', 'table')]                 # "where are the cubes"
+    return [Command('answer', f"where {thing_named(d, AGAIN_PLEASE)}")]
+
+
+def question(about, flags):
+    def build(d):
+        need(not flags or d.flags & flags or any(w.text in flags for w in d.words), AGAIN_PLEASE)
+        need(not intent_model().unknown(d.words), AGAIN_PLEASE)
+        return [Command('answer', about)]
+    return build
+
+
+def refine(d):
+    size = d.flags & {'bigger', 'smaller'}
+    need(len(size) == 1 and not intent_model().unknown(d.words), AGAIN_PLEASE)
+    return [Command('refine', size.pop())]
 
 
 def wave(d):
@@ -396,5 +715,9 @@ BUILD = {
     'wall_add': wall('add'), 'wall_remove': wall('remove'),
     'learn': skill('learn'), 'do': skill('do'), 'practise': skill('practise'),
     'save': simple(set(), '', 'save'), 'forget': simple(set(), '', 'forget'),
+    'put_at': put_at, 'swap': swap, 'tower': together('tower'), 'line_up': together('line_up'), 'push': push, 'point': point,
+    'where': where, 'holding': question('holding', {'hand', 'gripper', 'cube', 'what', 'hold', 'holding', 'caring'}),
+    'table': question('table', {fold(w) for w in 'table tebal mej मेज़ see around front saamne samne'.split()} | {'cube', 'front', 'what'}),
+    'last': question('last', set()), 'previous': simple(set(), '', 'go_to_pose', 'previous'), 'refine': refine,
 }
 __all__ = ['parse', 'SKILL_NAMES', 'understand', 'Unclear']

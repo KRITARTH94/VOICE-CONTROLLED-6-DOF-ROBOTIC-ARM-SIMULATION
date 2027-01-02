@@ -3,7 +3,7 @@ english,Please go to your home position,right,go_to_pose home
 english,Return home,right,go_to_pose home
 english,Take the arm back home,right,go_to_pose home
 english,Stand up straight,right,go_to_pose upright
-english,Get into the upright position,refused,I did not understand that. Please say it again.
+english,Get into the upright position,right,go_to_pose upright
 english,Move to the left by twelve centimetres,right,move_by 0.0 0.12 0.0
 english,Shift right 7 cm,right,move_by 0.0 -0.07 0.0
 english,Go up a bit,right,move_by 0.0 0.0 0.02
@@ -11,7 +11,7 @@ english,Lower the arm by five centimetres,right,move_by 0.0 0.0 -0.05
 english,Move ahead fifteen centimeters,right,move_by 0.15 0.0 0.0
 english,Go backwards by eight centimetres,right,move_by -0.08 0.0 0.0
 english,Move upward twenty centimetres,right,move_by 0.0 0.0 0.2
-english,Slide the arm left,refused,I did not understand that. Please say it again.
+english,Slide the arm left,right,move_by 0.0 0.05 0.0
 english,Rotate the base forty degrees to the left,right,move_joint joint_1 0.698132
 english,Turn the wrist down fifteen degrees,right,move_joint joint_5 0.261799
 english,Bend the elbow up twenty degrees,right,move_joint joint_3 -0.349066
@@ -42,7 +42,7 @@ english,Repeat the last command,right,repeat
 english,Put up a wall on the left,right,wall add left
 english,Build a wall in the middle of the table,right,wall add middle
 english,Take the wall away,right,wall remove
-english,What are you able to do,refused,I did not understand that. Please say it again.
+english,What are you able to do,right,help
 english,Which commands do you know,right,help
 english,Don't move,right,stop
 english,Stop right there,right,stop
@@ -99,7 +99,7 @@ hindi,हिलो मत,right,stop
 hindi,लाल डिब्बा उठाओ और फिर उसे बाएँ रख दो,right,pick red_cube; place left
 hindi,हाथ खोलो उसके बाद घर जाओ,right,gripper open; go_to_pose home
 hindi,दस सेंटीमीटर ऊपर जाओ फिर पाँच सेंटीमीटर आगे जाओ फिर रुको,right,stop
-mixed,ghar chale jao,refused,I did not understand that. Please say it again.
+mixed,ghar chale jao,right,go_to_pose home
 mixed,arm ko home pe le aao,right,go_to_pose home
 mixed,seedhe khade ho jao,right,go_to_pose upright
 mixed,baayen das centimeter jao,right,move_by 0.0 0.1 0.0
@@ -154,7 +154,7 @@ unrelated,Tell me a joke,right,I did not understand that. Please say it again.
 unrelated,The red car is parked outside,right,I did not understand that. Please say it again.
 unrelated,I left my keys at home,right,I did not understand that. Please say it again.
 unrelated,Open the window,right,I did not understand that. Please say it again.
-unrelated,Close the door behind you,right,I did not understand that. Please say it again.
+unrelated,Close the door behind you,right,"Next to what? Say for example, next to the blue cube."
 unrelated,Pick up the phone,right,I did not understand that. Please say it again.
 unrelated,Turn on the lights,right,I did not understand that. Please say it again.
 unrelated,My hand hurts,right,I did not understand that. Please say it again.
@@ -162,7 +162,7 @@ unrelated,The wall is painted blue,right,I did not understand that. Please say i
 unrelated,She went up the stairs,right,I did not understand that. Please say it again.
 unrelated,Play some music,right,I did not understand that. Please say it again.
 unrelated,How is the weather in Delhi,right,I did not understand that. Please say it again.
-unrelated,Turn down the volume,right,"Turn what? For example, turn the base left thirty degrees."
+unrelated,Turn down the volume,right,I did not understand that. Please say it again.
 unrelated,आज मौसम कैसा है,right,I did not understand that. Please say it again.
 unrelated,मुझे भूख लगी है,right,I did not understand that. Please say it again.
 unrelated,दरवाज़ा खोलो,right,I did not understand that. Please say it again.

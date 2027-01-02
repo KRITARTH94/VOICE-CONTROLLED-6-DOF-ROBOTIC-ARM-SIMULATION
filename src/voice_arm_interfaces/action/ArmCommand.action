@@ -2,6 +2,7 @@
 string command                                # for example "move_by", "pick", "run_trajectory"
 string target                                 # a pose, joint, object or place name
 float64[] values                              # an offset, angle or position
+string pace                                   # "slower" or "faster": only for this request
 trajectory_msgs/JointTrajectory trajectory    # only for "run_trajectory" and "check_trajectory"
 ---
 bool success

@@ -28,6 +28,20 @@ fetch_hub() {
   rm -rf "$tmp"
 }
 
+# fetch_files <folder in models/> <Hugging Face project> <version> <file[=new name]>...
+fetch_files() {
+  local name=$1 project=$2 version=$3 tmp file; shift 3
+  [ -d "models/$name" ] && { echo "$name: already here"; return; }
+  tmp=$(mktemp -d -p models)
+  mkdir "$tmp/out"
+  for file in "$@"; do
+    curl -fsSL --retry 3 -o "$tmp/out/${file#*=}" "https://huggingface.co/$project/resolve/$version/${file%%=*}" ||
+      { echo "$name: FAILED" >&2; rm -rf "$tmp"; return 1; }
+  done
+  mv "$tmp/out" "models/$name" && echo "$name: downloaded"
+  rm -rf "$tmp"
+}
+
 # This one has to be converted first. That needs PyTorch, so it happens in a throwaway environment.
 convert_tiny() {
   local name=whisper-tiny-hinglish tmp
@@ -52,9 +66,19 @@ for name in vosk-model-small-en-in-0.4 vosk-model-small-en-us-0.15 vosk-model-sm
   fetch $name & jobs+=($!)
 done
 convert_tiny & jobs+=($!)
+# For free speech: the small language model (1.3 GB). Everything else works without it.
+fetch_files qwen3.5-2b unsloth/Qwen3.5-2B-GGUF f6d5376be1edb4d416d56da11e5397a961aca8ae \
+  Qwen3.5-2B-Q4_K_M.gguf=model.gguf & jobs+=($!)
 if [ "${1:-}" = all ]; then
   fetch_hub whisper-small Systran/faster-whisper-small & jobs+=($!)
   fetch_hub whisper-small-hinglish jatinbishla/whisper-small-hinglish-lora ct2-int8 & jobs+=($!)
+  # only for training/train_intent.py
+  fetch_files e5-small intfloat/multilingual-e5-small 614241f622f53c4eeff9890bdc4f31cfecc418b3 \
+    onnx/model_qint8_avx512_vnni.onnx=model.onnx onnx/tokenizer.json=tokenizer.json & jobs+=($!)
+  for file in cached_decode.onnx encode.onnx preprocess.onnx tokens.txt uncached_decode.onnx; do shruti+=("hi/sherpa-onnx/$file=$file"); done
+  fetch_files shruti-hi udgamlabs/Shruti-ONNX a15d53d46583a36213432797e4f5318d9f552437 "${shruti[@]}" & jobs+=($!)
+  fetch_files svarupa DewaCodes/svarupa-asr-0.6b-v1-sherpa-onnx-int8 35cd497f7c4c376a49a6ae8df908d3035d145d82 \
+    encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt & jobs+=($!)
 fi
 status=0
 for job in "${jobs[@]}"; do wait "$job" || status=1; done

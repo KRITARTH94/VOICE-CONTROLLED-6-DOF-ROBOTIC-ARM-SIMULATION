@@ -8,15 +8,15 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 from .kinematics import ArmKinematics, load_urdf, rpy_matrix
-from .objects import TABLE_TOP
-from .pick_place import OPEN
+from .objects import CUBE_SIZE, OPEN, TABLE_TOP
 
 SPACING = 0.03              # metres between neighbouring sample points
 FAR = 0.10                  # metres; no exact distance is needed beyond this
 
 
 class ArmShape:
-    def __init__(self, urdf_text=None):
+    def __init__(self, urdf_text=None, carrying=False):
+        """carrying: also cover a cube between the fingers."""
         urdf_text = urdf_text or load_urdf()
         self.kinematics = ArmKinematics(urdf_text)
         self.points = {}
@@ -31,6 +31,8 @@ class ArmShape:
                 points = points + [0, side * (0.006 + OPEN), 0.05]
                 name = 'gripper_base'
             self.points[name] = np.concatenate([self.points.get(name, np.zeros((0, 3))), points])
+        if carrying:
+            self.points['tcp'] = thin_out(box_triangles([CUBE_SIZE - 0.004] * 3).reshape(-1, 3), 0.01)
         self.balls = {}                                             # {link: (middle, radius)}
         for name, points in self.points.items():
             middle = (points.min(axis=0) + points.max(axis=0)) / 2

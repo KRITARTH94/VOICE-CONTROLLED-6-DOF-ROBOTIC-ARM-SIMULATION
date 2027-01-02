@@ -2,7 +2,9 @@
 
 ## Phase 9: A neural network that plans the path (IN PROGRESS)
 
-**Next step:** move the prototype into `training/` and `voice_arm/path_net.py`, train 3 seeds, then build it into `planner.py`.
+**Next step:** read `logs/check_path_gazebo.log` (fourth run, after error 006), stop the simulation, run `python training/rl_paths.py`, add the checks to `scripts/run_checks.sh`. Then phase 10 (push). Phase 11 is already begun: `abilities.json`, the new abilities and their check `check_table_tasks.py` are done; still missing: the language model, more speech engines.
+
+- Network trained with 3 seeds and built into `planner.py`: 99.7% of 300 unseen blocked problems with boxes 10 mm bigger (worst seed 99.3%).
 
 - Done first: Gazebo requests are repeated up to 4 times; every refused movement and every error of a node is written to `logs/errors/`.
 

@@ -6,3 +6,7 @@ One file for each error that came up since phase 9, with its cause and what was 
 |---|---|---|---|
 | [001](001-gazebo-no-second-try.md) | 9 | Gazebo's create and remove service sometimes doesn't answer | fixed |
 | [002](002-files-not-excluded.md) | 9 | Private files were not excluded from git | fixed |
+| [003](003-circular-import.md) | 9 | Circular import after the planner got the distance estimate | fixed |
+| [004](004-slow-repaired-paths.md) | 9 | Some detours took 8.5 s instead of 4 s | fixed |
+| [005](005-stale-shared-memory.md) | 9 | "The controller did not answer" for every movement: shared memory of killed programs | fixed |
+| [006](006-carried-cube-in-the-wrong-place.md) | 9 | MoveIt saw the carried cube in the wrong place, so free paths were refused | fixed |

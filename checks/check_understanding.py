@@ -5,31 +5,40 @@
 import csv
 from math import radians
 import os
+import re
 import sys
 
 from report import report, save_rows
 from voice_arm.commands import Command
-from voice_arm.understand import parse, Unclear
+from voice_arm.understand import fold_name, parse, Unclear
 
 ROOT = os.environ['VOICE_ARM_DIR']
 
 
 def expected(text):
-    """'pick red_cube; move_by 0 0 0.1' -> list of Command, or None for "none"."""
+    """The notation of data/test/README.md -> list of Command, or None for "none"."""
     if text == 'none':
         return None
-    out = []
-    for part in text.split(';'):
-        action, *rest = part.split()
-        if action == 'move_by':
-            out.append(Command(action, '', tuple(float(v) for v in rest)))
-        elif action == 'move_joint':
-            out.append(Command(action, rest[0], (round(radians(float(rest[1])), 6),)))
-        elif action == 'do':
-            out.append(Command(action, rest[0], tuple(rest[1:])))
-        else:
-            out.append(Command(action, ' '.join(rest)))
-    return out
+    if text.startswith('remember '):
+        name, _, steps = text.removeprefix('remember ').partition(' = ')
+        return [Command('remember', fold_name(name), tuple(one_step(s) for s in steps.split(' + ')))]
+    return [one_step(part) for part in text.split(';')]
+
+
+def one_step(text):
+    action, *rest = text.split()
+    times, pace = 1, ''
+    while rest and (rest[-1][0] == '~' or re.fullmatch(r'x\d+', rest[-1])):
+        word = rest.pop()
+        times, pace = (times, word[1:]) if word[0] == '~' else (int(word[1:]), pace)
+    if action == 'move_by':
+        return Command(action, '', tuple(float(v) for v in rest), times, pace)
+    if action == 'move_joint':
+        return Command(action, rest[0], (round(radians(float(rest[1])), 6),), times, pace)
+    if action == 'do':
+        return Command(action, rest[0], tuple(rest[1:]), times, pace)
+    numbers = tuple(float(v) for v in rest if re.fullmatch(r'[\d.]+', v))
+    return Command(action, ' '.join(v for v in rest if not re.fullmatch(r'[\d.]+', v)), numbers, times, pace)
 
 
 def outcome(sentence, wanted):

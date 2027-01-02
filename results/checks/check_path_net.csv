@@ -1,0 +1,5 @@
+check,result,measured
+"network alone, boxes 10 mm bigger",PASS,"99.7% of 300 blocked problems (target 97%), 0.5 ms per plan"
+faster than up and over,PASS,"median 1.95 s, up and over 3.26 s with 100.0% free"
+looks at the boxes,PASS,61.3% with the boxes of another problem
+"3 random seeds, boxes 10 mm bigger",PASS,"middle 99.7%, worst 99.3%"

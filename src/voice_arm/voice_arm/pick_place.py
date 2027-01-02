@@ -2,15 +2,13 @@
 import numpy as np
 
 from .errors import MotionError
-from .objects import CUBE_REST_Z, CUBE_SIZE, CUBES
+from .objects import CLOSED, CUBE_REST_Z, CUBE_SIZE, CUBES, GRIP, OPEN
 from .planner import down_rotation
 
-# In Gazebo a finger pushed exactly onto its end stop (0 or 0.04 m) stays stuck, so stay inside.
-OPEN, CLOSED = 0.038, 0.001
-GRIP = CUBE_SIZE / 2 - 0.002        # 2 mm less than half the cube; closing fully made it creep
 GRASP_Z = 0.070                     # height of the tcp when gripping a cube on the table
 HOVER_Z = 0.170
 STACK_ERROR = 0.015                 # further off than this, a stacked cube counts as fallen
+LOST = 0.03                         # further than this from the hand, the cube isn't held any more
 PLACES = {'left': (0.35, 0.28), 'middle': (0.35, 0.10), 'right': (0.35, -0.28)}
 
 
@@ -41,15 +39,14 @@ class PickPlace:
         if other:
             raise MotionError(f'The {other.replace("_", " ")} is on top of the {label}.')
         # Plan the way there before moving anything, so an impossible request changes nothing.
-        rotation = down_rotation(self.planner, self.table.yaw(name))
-        approach = self._above(x, y, rotation, level)
+        rotation, approach = self._way_to(x, y, level, self.table.yaw(name), OPEN, name)
         self.driver.move_gripper(OPEN)
         self.driver.run(approach)
         self.planner.allow_touch(name, True)
         try:
             self._line_to([x, y, GRASP_Z + level], rotation)
             self.driver.move_gripper(GRIP)
-            self.planner.attach(name)
+            self.planner.attach(name, self.driver.q())
             self.table.held = name
             self._line_to([x, y, HOVER_Z + level], rotation)
         finally:
@@ -60,7 +57,17 @@ class PickPlace:
             raise MotionError(f'The {label} slipped out of my hand.')
         return f'I have the {label}.'
 
+    def check_hand(self):
+        """Notice it if the held cube is not between the fingers any more."""
+        held = self.table.held
+        if held:
+            hand = self.planner.kinematics.tcp(self.driver.q())[0]
+            if np.linalg.norm(self.table.position(held) - hand) > LOST:
+                self._let_go()
+                raise MotionError(f'I lost the {held.replace("_", " ")} on the way.')
+
     def place(self, place, values):
+        self.check_hand()
         held = self.table.held
         if held is None:
             raise MotionError('I am not holding anything.')
@@ -75,12 +82,44 @@ class PickPlace:
         other = self.table.blocked_by(x, y)
         if other:
             raise MotionError(f'The {other.replace("_", " ")} is already there.')
-        self._put_down(x, y, self.planner.down, 0.0)
+        self.put_on_table(x, y)
         return 'It is on the table.'
+
+    def put_on_table(self, x, y):
+        """Put the held cube on a spot that is known to be free."""
+        self.check_hand()
+        rotation, _ = self._way_to(x, y, 0.0, 0.0, OPEN)
+        self._put_down(x, y, rotation, 0.0)
+
+    def _way_to(self, x, y, level, yaw, opening, name=None):
+        """(hand rotation, plan to the place above). If something stands beside the cube, turn the hand by 90 degrees."""
+        reason = None
+        for turn in (yaw, yaw + np.pi / 2, yaw - np.pi / 2):
+            rotation = down_rotation(self.planner, turn)
+            try:
+                approach = self._above(x, y, rotation, level)
+                above = np.array(approach.points[-1].positions)
+                if self._fits([x, y, GRASP_Z + level + 0.001], rotation, above, opening, name):
+                    return rotation, approach
+                reason = reason or MotionError('I would hit something there.')
+            except MotionError as error:
+                reason = reason or error
+        raise reason
+
+    def _fits(self, position, rotation, start, opening, name):
+        """True if the open hand has room around the cube."""
+        if name:
+            self.planner.allow_touch(name, True)
+        try:
+            return not self.planner.in_collision(self.planner.solve_ik(position, rotation, start), opening)
+        finally:
+            if name:
+                self.planner.allow_touch(name, False)
 
     def stack(self, target):
         """'red_cube blue_cube' puts the red one on the blue one. 'blue_cube': the held one goes there."""
         *first, base = target.split()
+        self.check_hand()
         held = self.table.held
         top = first[0] if first else held
         if top is None:

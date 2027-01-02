@@ -17,9 +17,9 @@ class ArmClient:
     def wait_ready(self, timeout=60):
         return self.actions.wait_for_server(timeout) and self.stopper.wait_for_service(timeout)
 
-    def send(self, command, target='', values=(), trajectory=None):
+    def send(self, command, target='', values=(), trajectory=None, pace=''):
         """Send one command and wait for its end. Returns (success, message)."""
-        goal = ArmCommand.Goal(command=command, target=target, values=[float(v) for v in values],
+        goal = ArmCommand.Goal(command=command, target=target, values=[float(v) for v in values], pace=pace,
                                trajectory=trajectory or JointTrajectory())
         # The answer "accepted" comes at once. If not, the other node has just died.
         handle = wait_for(self.actions.send_goal_async(goal), timeout=30)

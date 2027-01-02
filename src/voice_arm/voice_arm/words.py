@@ -4,7 +4,7 @@
 The word lists are in data/commands/words.csv. Add a spelling there if a word is not recognised.
 """
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 import os
 import re
@@ -69,7 +69,7 @@ FILLER = {fold(w) for w in 'the please robot now ok okay kripya zara plz कृ�
 
 
 # Hindi words that are also English ones. They don't show which language a sentence is in.
-ENGLISH_TOO = {fold(w) for w in 'do me or hi par per age band char hat to so us tab tel bus pay hero'.split()}
+ENGLISH_TOO = {fold(w) for w in 'a do me or hi par per age band char hat to so us tab tel bus pay hero'.split()}
 
 
 @dataclass(frozen=True)
@@ -78,6 +78,7 @@ class Word:
     text: str
     meanings: tuple = ()
     hindi: bool = False
+    said: str = field(default='', compare=False)        # as it was written
 
     def get(self, kind):
         return dict(self.meanings).get(kind)
@@ -119,7 +120,7 @@ class WordList:
         if found is None and len(key) >= 6 and key not in self.hindi:     # one wrong letter in a long word
             near = [k for k in self.long if abs(len(k) - len(key)) <= 1 and _distance(k, key) == 1]
             found = self.entries[near[0]] if len({str(self.entries[k]) for k in near}) == 1 else None
-        return Word(key, tuple((found or {}).items()), key in self.hindi)
+        return Word(key, tuple((found or {}).items()), key in self.hindi, text)
 
 
 def _bones(word):
@@ -172,6 +173,8 @@ def _value(words):
             return float(texts[0])
         number = words[0].get('number')
         return float(number) if number is not None else None
+    if texts == ['half', 'a']:
+        return 0.5
     if texts[0] in ('sadhe',):              # "saadhe teen" is three and a half
         rest = _value(words[1:])
         return rest + 0.5 if rest is not None else None

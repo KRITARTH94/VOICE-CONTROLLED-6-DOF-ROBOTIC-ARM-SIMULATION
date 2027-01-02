@@ -32,6 +32,8 @@ class Command:
     action: str                 # the same names the motion and skill nodes use
     target: str = ''
     values: tuple = ()
+    times: int = 1              # how often to do it
+    pace: str = ''              # 'slower' or 'faster': only this once
 
 
 class Unclear(Exception):

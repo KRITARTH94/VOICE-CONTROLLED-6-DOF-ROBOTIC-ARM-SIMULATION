@@ -39,7 +39,7 @@ def simplify(words):
             token = 'xnum'
         elif 'unit' in kinds:
             token = 'xdegree' if kinds['unit'] == 'degree' else 'xlength'
-        elif word.text in ('raise', 'lover'):   # these are also about speed
+        elif word.text in ('raise', 'lover', 'lift'):   # also about speed, or a cube
             token = word.text + ' xway'
         elif 'direction' in kinds or 'colour' in kinds or 'joint' in kinds or 'number' in kinds \
                 or 'place' in kinds or 'other_colour' in kinds:
@@ -53,14 +53,20 @@ def simplify(words):
     return ' '.join(out)
 
 
-def examples(folder=DATA):
-    """All example sentences: (intent, sentence). words.csv is not one of them."""
+def examples(folder=DATA, varied=True):
+    """All example sentences: (intent, sentence). words.csv is not one of them.
+
+    varied=False leaves out the ones made by scripts/make_examples.py."""
     rows = []
     for path in sorted(glob.glob(os.path.join(folder, '*.csv'))):
-        if os.path.basename(path) != 'words.csv':
+        if os.path.basename(path) != 'words.csv' and (varied or os.path.basename(path) != 'varied.csv'):
             with open(path, encoding='utf-8') as f:
                 rows += [(r['intent'].strip(), r['sentence'].strip()) for r in csv.DictReader(f)]
     return rows
+
+
+def unknown_words(words, vocabulary):
+    return [w.text for w in words if w.text not in vocabulary and not w.meanings and not w.text.replace('.', '').isdigit()]
 
 
 class IntentModel:
@@ -83,8 +89,7 @@ class IntentModel:
 
     def unknown(self, words):
         """The words that are in no example of a command and in no word list."""
-        return [w.text for w in words if w.text not in self.vocabulary and not w.meanings
-                and not w.text.replace('.', '').isdigit()]
+        return unknown_words(words, self.vocabulary)
 
     def classify(self, words):
         """(intent, True if sure enough)"""
@@ -92,6 +97,9 @@ class IntentModel:
         best = int(chances.argmax())
         limit = SURE_WITH_UNKNOWN if self.unknown(words) else SURE
         return str(self.pipeline.classes_[best]), chances[best] >= limit
+
+    def sureness(self, words):
+        return float(self.pipeline.predict_proba([simplify(words)])[0].max())
 
     def save(self, path=MODEL_FILE):
         import joblib

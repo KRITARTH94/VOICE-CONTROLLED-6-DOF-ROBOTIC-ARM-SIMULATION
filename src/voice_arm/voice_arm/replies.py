@@ -7,20 +7,32 @@ import re
 
 from .commands import DIRECTIONS, JOINTS
 
-HELP = ('I can move, turn, open and close my hand, pick up, place and stack cubes, draw, wave, '
-        'and build a wall. What shall I do?')
+HELP = ('I can move, turn, open and close my hand, pick up, place, stack, swap and push things, build a tower, '
+        'draw, wave, point, and tell you what is on the table. What shall I do?')
 JOINT_NAMES = {joint: name for name, (joint, _) in reversed(JOINTS.items()) if not name.startswith('joint')}
 
 
+RELATIONS = {'next_to': 'next to', 'left_of': 'to the left of', 'right_of': 'to the right of', 'front_of': 'in front of', 'behind': 'behind'}
+
+
 def describe(command):
-    """'pick up the red cube' for Command('pick', 'red_cube')."""
+    """'pick up the red cube' for Command('pick', 'red_cube'), with "three times" or "slower" if that was asked for."""
+    return _describe(command) + (f', {command.pace}' if command.pace else '') + (f', {command.times} times' if command.times > 1 else '')
+
+
+def thing(name):
+    return 'the box' if name == 'obstacle' else f"the {name.replace('_', ' ')}"
+
+
+def _describe(command):
     action, target, values = command.action, command.target.replace('_', ' '), command.values
     if action == 'go_to_pose':
-        return 'go home' if target == 'home' else 'stand upright'
+        return {'home': 'go home', 'upright': 'stand upright'}.get(target, 'go back to where I was')
     if action == 'move_by':
         size = max(map(abs, values))
-        way = next(name for name, d in DIRECTIONS.items() if all(abs(size * a - b) < 1e-9 for a, b in zip(d, values)))
-        return f'move {way} {100 * size:g} cm'
+        ways = [name for name in ('left', 'right', 'up', 'down', 'forward', 'back')
+                if sum(a * b for a, b in zip(DIRECTIONS[name], values)) > 1e-9]
+        return f"move {' and '.join(ways)} {100 * size:g} cm"
     if action == 'move_joint':
         name, signs = JOINT_NAMES[command.target], {j: s for j, s in JOINTS.values()}[command.target]
         way = next(w for w, sign in signs.items() if sign * values[0] > 0)
@@ -36,8 +48,26 @@ def describe(command):
             'add a wall ' + ('in the middle' if place == 'middle' else f'on the {place}')
     if action == 'do' and values:
         return f"do {target} at the {values[0].replace('_', ' ')}"
-    return {'pick': f'pick up the {target}', 'gripper': f'{target} the gripper', 'draw': f'draw a {target}',
-            'set_speed': f'go {target}', 'save': 'save the lesson', 'forget': 'forget the lesson',
+    size = f' {100 * values[0]:g} cm' if values and not isinstance(values[0], str) and action in ('put_at', 'push', 'draw') else ''
+    if action == 'put_at':
+        *cube, where, other = command.target.split()
+        return f"put {thing(cube[0]) if cube else 'it'}{size} {RELATIONS[where]} {thing(other)}"
+    if action == 'push':
+        what, way = command.target.split()
+        return f"push {thing(what)} {'out of the way' if way == 'aside' else way}{size}"
+    if action == 'swap':
+        return 'swap ' + ' and '.join(map(thing, command.target.split()))
+    if action == 'draw':
+        shape, *bigger = target.split()
+        return f"draw a {' '.join([*('big' if b == 'bigger' else 'small' for b in bigger), shape])}{' of' if size else ''}{size}".replace('a eight', 'an eight')
+    if action == 'answer':
+        return f"say where {thing(command.target.split()[1])} is" if target.startswith('where') else \
+            {'holding': 'say what is in my hand', 'table': 'say what is on the table', 'last': 'say what I did last'}[target]
+    if action == 'remember':
+        return f'remember "{target}": ' + ', then '.join(map(describe, values))
+    return {'point_at': f'point at {thing(command.target)}', 'tower': 'build a tower', 'line_up': 'put the cubes in a line',
+            'refine': f'make it {target}', 'repeat': 'do that again', 'pick': f'pick up the {target}', 'gripper': f'{target} the gripper', 'draw': f'draw a {target}',
+            'set_speed': f'go {target} from now on', 'save': 'save the lesson', 'forget': 'forget the lesson',
             'help': 'say what I can do'}.get(action, f'{action} {target}'.strip())
 
 
@@ -46,7 +76,8 @@ NAMES = {
     'wall left': 'दीवार', 'wall middle': 'दीवार', 'wall right': 'दीवार', 'object': 'चीज़',
     'left': 'बाएँ', 'right': 'दाएँ', 'up': 'ऊपर', 'down': 'नीचे', 'open': 'खोल', 'close': 'बंद कर',
     'base': 'बेस', 'shoulder': 'कंधा', 'elbow': 'कोहनी', 'forearm': 'बाजू', 'wrist': 'कलाई', 'hand': 'हाथ',
-    'circle': 'गोला', 'square': 'चौकोर', 'home': 'घर', 'upright': 'सीधा', 'yellow': 'पीला', 'black': 'काला',
+    'circle': 'गोला', 'square': 'चौकोर', 'triangle': 'तिकोना', 'star': 'तारा', 'eight': 'आठ', 'home': 'घर', 'box': 'बक्सा', 'wall': 'दीवार',
+    'bigger': 'बड़ा', 'smaller': 'छोटा', 'upright': 'सीधा', 'yellow': 'पीला', 'black': 'काला',
     'white': 'सफ़ेद', 'orange': 'नारंगी', 'pink': 'गुलाबी',
 }
 C = '(.+? cube|obstacle|wall \\w+)'
@@ -65,13 +96,26 @@ HINDI = [(re.compile(pattern), hindi) for pattern, hindi in [
     (f'I have the {C}\\.', '{0} उठा लिया।'),
     ('It is on the table\\.', 'रख दिया।'),
     (f'The {C} is on the {C}\\.', '{0} अब {1} के ऊपर है।'),
-    ('That was a (circle|square)\\.', 'यह {0} था।'),
+    ('That was an? (circle|square|triangle|star|eight)\\.', 'यह {0} था।'),
+    (f'The {C} is there\\.', '{0} वहाँ रख दिया।'),
+    (f'The {C} and the {C} have changed places\\.', '{0} और {1} की जगह बदल दी।'),
+    ('The tower is ready\\.', 'टावर तैयार है।'),
+    ('The cubes are in a line\\.', 'डिब्बे एक लाइन में हैं।'),
+    ('I am back where I was\\.', 'मैं पहले वाली जगह पर आ गया।'),
+    (f'That is the ({C}|box|wall)\\.', 'वह {0} है।'),
+    ('My hand is empty\\.', 'मेरा हाथ ख़ाली है।'),
+    (f'I have the {C} in my hand\\.|The {C} is in my hand\\.', '{0}{1} मेरे हाथ में है।'),
+    ('The table is empty\\.', 'मेज़ ख़ाली है।'),
+    (f'The ({C}|box|wall) is (.+) centimetres in front of me, straight ahead\\.', '{0} सामने है, {2} सेंटीमीटर दूर।'),
+    (f'The ({C}|box|wall) is (.+) centimetres in front of me, (.+) centimetres to the (.+)\\.',
+     '{0} मेरे सामने {2} सेंटीमीटर पर है, {3} सेंटीमीटर {4}।'),
+    ('On the table I see (.+)\\.', 'मेज़ पर {0} है।'),
     ('Hello!', 'नमस्ते!'),
     ('The wall is there\\.', 'दीवार लगा दी।'),
     ('The wall is gone\\.', 'दीवार हटा दी।'),
     ('Speed (\\d+) percent\\.', 'गति {0} प्रतिशत।'),
-    (re.escape(HELP), 'मैं चल सकता हूँ, घूम सकता हूँ, हाथ खोल और बंद कर सकता हूँ, डिब्बे उठा और रख सकता हूँ, '
-                      'चित्र बना सकता हूँ और दीवार लगा सकता हूँ। क्या करूँ?'),
+    (re.escape(HELP), 'मैं चल सकता हूँ, घूम सकता हूँ, हाथ खोल और बंद कर सकता हूँ, चीज़ें उठा, रख, बदल और धकेल सकता हूँ, '
+                      'टावर बना सकता हूँ, चित्र बना सकता हूँ, इशारा कर सकता हूँ और बता सकता हूँ कि मेज़ पर क्या है। क्या करूँ?'),
     # not possible
     (f'The {C} is already there\\.', 'वहाँ पहले से {0} है।'),
     (f'The {C} is on top of the {C}\\.', '{1} के ऊपर {0} रखा है।'),
@@ -94,6 +138,20 @@ HINDI = [(re.compile(pattern), hindi) for pattern, hindi in [
     ('Something is in the way.*', 'रास्ते में कुछ है और दूसरा रास्ता नहीं मिला।'),
     ('I cannot reach my arm\\..*', 'मेरा हाथ जवाब नहीं दे रहा। क्या सिमुलेशन चल रहा है?'),
     ('The simulation did not answer\\.', 'सिमुलेशन ने जवाब नहीं दिया।'),
+    ('I have not moved yet\\.', 'मैं अभी हिला नहीं हूँ।'),
+    ('There is no box on the table\\.', 'मेज़ पर कोई बक्सा नहीं है।'),
+    (f'There is no free place there, next to the ({C}|box|wall)\\.', '{0} के पास जगह ख़ाली नहीं है।'),
+    ('There is no free place left on the table\\.', 'मेज़ पर कोई ख़ाली जगह नहीं है।'),
+    ('That is too close\\. .*', 'यह बहुत पास है। बीच से बीच तक कम से कम पाँच सेंटीमीटर चाहिए।'),
+    (f'The {C} did not stay where I put it\\.', '{0} वहाँ टिका नहीं।'),
+    ('I can only swap cubes that stand alone on the table\\.', 'मैं सिर्फ़ मेज़ पर अकेले रखे डिब्बे बदल सकता हूँ।'),
+    ('I see no cube that stands on the table\\.', 'मुझे मेज़ पर कोई डिब्बा नहीं दिखता।'),
+    ('I could not put the cubes in a line\\.', 'मैं डिब्बों को लाइन में नहीं लगा सका।'),
+    ('I cannot point there\\.', 'मैं वहाँ इशारा नहीं कर सकता।'),
+    ('I can draw things from 4 to 40 centimetres\\.', 'मैं 4 से 40 सेंटीमीटर तक बना सकता हूँ।'),
+    ('I did this: .*', 'मैंने यह किया।'),
+    ('I have not done anything yet\\.', 'मैंने अभी कुछ नहीं किया।'),
+    ('What shall I change\\? .*', 'क्या बदलूँ? पहले मुझसे कुछ बनवाओ या कोई सीखा हुआ काम करवाओ।'),
     # not clear
     ('I did not understand that\\. Please say it again\\.', 'समझ नहीं आया। फिर से बोलिए।'),
     ('I did not hear a command\\.', 'मैंने कोई आदेश नहीं सुना।'),
@@ -121,7 +179,19 @@ HINDI = [(re.compile(pattern), hindi) for pattern, hindi in [
     ('I have joints one to six\\.', 'मेरे जोड़ एक से छह तक हैं।'),
     ('(Open|Close) what\\? .*', 'क्या {0} दूँ? मैं अपना हाथ {0} सकता हूँ।'),
     ('I can add or remove a wall on the table\\.', 'मैं मेज़ पर दीवार लगा या हटा सकता हूँ।'),
-    ('I can draw a circle or a square\\.', 'मैं गोला या चौकोर बना सकता हूँ।'),
+    ('I can draw a circle, a square.*', 'मैं गोला, चौकोर, तिकोना, तारा या आठ बना सकता हूँ।'),
+    ('How big\\? Please say it in centimetres\\.', 'कितना बड़ा? सेंटीमीटर में बोलिए।'),
+    (f'I lost the {C} on the way\\.', '{0} रास्ते में मेरे हाथ से गिर गया।'),
+    ('Next to what\\? .*', 'किसके पास? जैसे, नीले डिब्बे के पास रखो।'),
+    ('One thing at a time, please\\.', 'एक बार में एक चीज़।'),
+    ('Push it where\\? .*', 'किधर धकेलूँ? बाएँ, दाएँ, आगे या पीछे?'),
+    ('Push what\\? .*', 'क्या धकेलूँ? मैं पीला बक्सा या कोई डिब्बा धकेल सकता हूँ।'),
+    ('Point at what\\? .*', 'किसकी तरफ़ इशारा करूँ? डिब्बा, दीवार या बक्सा?'),
+    ('The yellow box is too wide for my hand.*', 'पीला बक्सा मेरे हाथ के लिए बहुत चौड़ा है, पर मैं उसे धकेल सकता हूँ।'),
+    ('What about "(.+)"\\? .*', 'और "{0}" का क्या? दूसरे शब्दों में फिर से बोलिए।'),
+    ('When you say that, what shall I do\\? .*', 'जब आप यह कहें, तो मैं क्या करूँ? जैसे, जब मैं कहूँ चाय, तो घर जाओ।'),
+    ('Which two cubes\\? .*', 'कौन से दो डिब्बे? जैसे, लाल और नीले डिब्बे की जगह बदलो।'),
+    ('(-?[\\d.]+) is not possible there\\. I can do ([\\d.]+) to ([\\d.]+)\\.', '{0} नहीं हो सकता। {1} से {2} तक हो सकता है।'),
     # learning
     ('Show me (\\w+)\\. .*', 'मुझे {0} दिखाओ। हो जाए तो बोलो, सेव करो।'),
     ('I learned (\\w+)\\.|I learned (\\w+) from .*', 'मैंने सीख लिया।'),
@@ -141,11 +211,19 @@ HINDI = [(re.compile(pattern), hindi) for pattern, hindi in [
 ]]
 
 
+def translate(words):
+    """'a red cube and a wall' -> the Hindi names."""
+    if words.lower() in NAMES:
+        return NAMES[words.lower()]
+    parts = re.split(r'(, | and )', re.sub(r'\ban? ', '', words))
+    return ''.join({' and ': ' और '}.get(p, NAMES.get(p, p)) for p in parts) if len(parts) > 1 else NAMES.get(parts[0], words)
+
+
 def in_hindi(text):
     """The Hindi version of a reply. Rare technical messages have none and stay English."""
     for pattern, hindi in HINDI:
         found = pattern.fullmatch(text)
         if found:
-            words = [NAMES.get(g.lower(), g) if g else '' for g in found.groups()]
+            words = [translate(g) if g else '' for g in found.groups()]
             return hindi.format(*words)
     return text

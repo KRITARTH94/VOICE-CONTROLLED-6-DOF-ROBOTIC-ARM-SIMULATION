@@ -14,6 +14,7 @@ from rclpy.duration import Duration
 from rclpy.executors import ExternalShutdownException, SingleThreadedExecutor
 from rclpy.node import Node
 from rclpy.parameter import Parameter
+from rcl_interfaces.srv import SetParameters
 from sensor_msgs.msg import JointState
 from tf2_msgs.msg import TFMessage
 from trajectory_msgs.msg import JointTrajectoryPoint
@@ -92,6 +93,15 @@ class Probe(Node):
 
     def q(self, names=ARM):
         return np.array([self.joints[j] for j in names])
+
+    def set_parameter(self, node, name, value):
+        """Change a setting of a running node, for example /motion path_network."""
+        client = self.create_client(SetParameters, f'{node}/set_parameters')
+        if not client.wait_for_service(30):
+            raise TimeoutError(f'{node} does not answer')
+        answer = wait(client.call_async(SetParameters.Request(parameters=[Parameter(name, value=value).to_parameter_msg()])))
+        if not answer.results[0].successful:
+            raise RuntimeError(answer.results[0].reason)
 
     def send(self, client, names, target, seconds):
         goal = FollowJointTrajectory.Goal()

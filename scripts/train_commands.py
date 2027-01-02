@@ -20,9 +20,10 @@ ROOT = os.environ['VOICE_ARM_DIR']
 
 def test_sentences():
     out = set()
-    for name in ('typed', 'spoken', 'live'):
+    for name in ('typed', 'spoken', 'live', 'appendix', 'free', 'learning'):
         with open(os.path.join(ROOT, 'data', 'test', name + '.csv'), encoding='utf-8') as f:
-            out |= {' '.join(w.text for w in split_words(r['sentence'])) for r in csv.DictReader(f)}
+            out |= {' '.join(w.text for w in split_words(r[k])) for r in csv.DictReader(f)
+                    for k in ('sentence', 'other', 'another') if r.get(k)}
     return out
 
 
@@ -35,9 +36,11 @@ def training_rows():
 
 # What each kind of command turns into. "place" with a colour starts with a pick.
 ACTIONS = {'home': 'go_to_pose', 'upright': 'go_to_pose', 'move': 'move_by', 'turn': 'move_joint', 'open': 'gripper',
-           'close': 'gripper', 'faster': 'set_speed', 'slower': 'set_speed', 'wall_add': 'wall', 'wall_remove': 'wall'}
+           'close': 'gripper', 'faster': 'set_speed', 'slower': 'set_speed', 'wall_add': 'wall', 'wall_remove': 'wall',
+           'point': 'point_at', 'where': 'answer', 'holding': 'answer', 'table': 'answer', 'last': 'answer', 'previous': 'go_to_pose'}
 TARGETS = {'home': 'home', 'upright': 'upright', 'open': 'open', 'close': 'close', 'faster': 'faster',
-           'slower': 'slower', 'wall_add': 'add', 'wall_remove': 'remove'}
+           'slower': 'slower', 'wall_add': 'add', 'wall_remove': 'remove',
+           'where': 'where', 'holding': 'holding', 'table': 'table', 'last': 'last', 'previous': 'previous'}
 
 
 def fits(wanted, commands):

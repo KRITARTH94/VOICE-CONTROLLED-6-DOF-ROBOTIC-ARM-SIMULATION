@@ -24,7 +24,8 @@ def make_driver(monkeypatch, answer):
     monkeypatch.setattr(driver_module, 'ActionClient', lambda *args, **kwargs: client)
     monkeypatch.setattr(driver_module, 'ANSWER_TIME', 0.05)
     listener = SimpleNamespace(get_clock=lambda: None, create_subscription=lambda *args: None)
-    return driver_module.Driver(None, None, listener)
+    node = SimpleNamespace(create_publisher=lambda *args: SimpleNamespace(publish=lambda message: None))
+    return driver_module.Driver(node, None, listener)
 
 
 def test_late_motion_is_cancelled(monkeypatch):

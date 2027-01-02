@@ -1,4 +1,4 @@
-"""Movements with a fixed form: a circle or a square in the air, and waving."""
+"""Movements with a fixed form: shapes in the air, and waving."""
 import numpy as np
 from rclpy.duration import Duration
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
@@ -7,7 +7,9 @@ from .errors import MotionError
 from .kinematics import ARM_JOINTS
 
 CENTRE = np.array([0.42, 0.0, 0.36])    # the shapes stand upright here, facing the front of the arm
-SIZE = 0.08                             # radius of the circle, half a side of the square
+SHAPES = 'circle', 'square', 'triangle', 'star', 'eight'
+SIZE = 0.08                             # half the width of a shape
+FACTORS = {'bigger': 1.5, 'smaller': 0.6}
 STEP = 0.05                             # seconds between two points of a path
 TOOL_SPEED = 0.25                       # m/s at full speed
 WAVE_POSE = np.array([0.0, -0.5, 0.8, 0.0, 0.6, 0.0])   # the hand is up and points forward
@@ -20,22 +22,35 @@ def ease(n):
     return t ** 3 * (10 - 15 * t + 6 * t ** 2)
 
 
-def outline(shape):
-    """Corner points and lengths: list of functions from 0..1 to a point (x, y, z), with their length."""
-    if shape == 'circle':
-        def circle(s):
-            angle = 2 * np.pi * np.asarray(s)[:, None]
-            return CENTRE + SIZE * np.concatenate([0 * angle, np.sin(angle), np.cos(angle)], axis=1)
-        return [(circle, 2 * np.pi * SIZE)]
-    corners = [CENTRE + SIZE * np.array([0, y, z]) for y, z in ((-1, 1), (1, 1), (1, -1), (-1, -1), (-1, 1))]
-    return [(lambda s, a=a, b=b: a + (b - a) * np.asarray(s)[:, None], 2 * SIZE)
-            for a, b in zip(corners[:-1], corners[1:])]
+def corners(shape):
+    """Corner points (y, z) of a shape that is 2 wide, in drawing order. y points to the left."""
+    if shape == 'square':
+        return np.array([(-1, 1), (1, 1), (1, -1), (-1, -1), (-1, 1)], float)
+    count, step = (3, 1) if shape == 'triangle' else (5, 2)         # a star joins every second of five points
+    angles = np.pi / 2 + 2 * np.pi * step / count * np.arange(count + 1)
+    points = np.column_stack([np.cos(angles), np.sin(angles)])
+    points /= np.abs(points[:, 0]).max()
+    return points - [0, (points[:, 1].max() + points[:, 1].min()) / 2]
 
 
-def drawing(planner, shape, start):
+def outline(shape, half=SIZE):
+    """List of (function from 0..1 to points (x, y, z), its length). half: half the width, of an eight half the height."""
+    if shape in ('circle', 'eight'):
+        def curve(s):
+            angle = 2 * np.pi * np.asarray(s, float)
+            y, z = (np.sin(angle), np.cos(angle)) if shape == 'circle' else (0.5 * np.sin(2 * angle), np.cos(angle))
+            return CENTRE + half * np.column_stack([0 * angle, y, z])
+        points = curve(np.linspace(0, 1, 200))
+        return [(curve, np.linalg.norm(np.diff(points, axis=0), axis=1).sum())]
+    at = [CENTRE + half * np.array([0, *p]) for p in corners(shape)]
+    return [(lambda s, a=a, b=b: a + (b - a) * np.asarray(s)[:, None], np.linalg.norm(b - a))
+            for a, b in zip(at[:-1], at[1:])]
+
+
+def drawing(planner, shape, start, half=SIZE):
     """Joint angles (N, 6) every STEP seconds that draw the shape with the gripper pointing down."""
     points = []
-    for line, length in outline(shape):
+    for line, length in outline(shape, half):
         seconds = 1.875 * length / (TOOL_SPEED * planner.speed)     # 1.875: top speed / mean speed of ease()
         points.append(line(ease(max(8, int(np.ceil(seconds / STEP)) + 1)))[1 if points else 0:])
     q = [planner.solve_ik(points[0][0], planner.down, start)]

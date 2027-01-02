@@ -1,7 +1,7 @@
 """The one node that moves the arm. Everything else sends it ArmCommand requests.
 
 command          target               values              what it does
-go_to_pose       home / upright                           move to a named pose
+go_to_pose       home / upright / previous                move to a named pose, or to where the last command began
 move_by                               dx dy dz (m)        straight line by an offset
 move_to                               x y z (m)           tool to a point, gripper pointing down
 move_to_pose                          x y z and quaternion    tool to a full pose, straight if possible
@@ -11,13 +11,20 @@ gripper          open / close
 pick             red_cube ...
 place            left / middle / right, or x y as values  put down the held object
 stack            red_cube blue_cube                       put the first cube on the second
-draw             circle / square                          draw it in the air
+put_at           red_cube left_of blue_cube   distance (m)   put it next to something (next_to, left_of, right_of,
+                                                          front_of, behind a cube, the wall or the obstacle)
+swap             red_cube blue_cube                       exchange their places
+tower / line_up                                           with all three cubes
+point_at         red_cube / wall / obstacle               aim the hand at it
+answer           where red_cube / holding / table         say it, nothing moves
+draw             circle / square / triangle / star / eight, bigger or smaller, or width (m) as value
 wave                                                      wave with the hand
 wall             add left / add middle / add right / remove    a wall on the table
 run_trajectory                        (trajectory field)  check a path, then follow it
 check_trajectory                      (trajectory field)  only check it
 set_speed        faster / slower, or 0.1 to 1.0 as value
 
+`pace` slower or faster counts only for one request.
 A request is refused with a reason if it can't be done safely; then nothing moves.
 The service /arm/stop interrupts any motion at any time.
 """
@@ -42,9 +49,14 @@ from .kinematics import ARM_JOINTS
 from .listener import Listener
 from .objects import CUBES, TABLE_TOP, WALL_SIZE, WALLS
 from .path_check import check_trajectory
+from .path_net import NET_FILE
 from .pick_place import PickPlace
 from .planner import NAMED_POSES, Planner
 from .table import Table
+from .table_tasks import TableTasks
+
+
+PACES = {'slower': 0.4, 'faster': 2.0}
 
 
 class MotionNode(Node):
@@ -57,7 +69,11 @@ class MotionNode(Node):
         self.table = Table(self.listener, self.planner)
         self.listener.start()
         self.hand = PickPlace(self.driver, self.planner, self.table)
+        self.tasks = TableTasks(self.hand)
+        self.previous = None                                # joint angles before the last movement
         self.busy = threading.Lock()
+        self.declare_parameter('path_network', NET_FILE)    # '' plans without the network
+        self.declare_parameter('fast', True)                # full speed where there is room
         self.commands = {
             'go_to_pose': self.go_to_pose, 'move_by': self.move_by, 'move_to': self.move_to,
             'move_to_pose': self.move_to_pose,
@@ -65,6 +81,10 @@ class MotionNode(Node):
             'pick': lambda r: self.hand.pick(r.target),
             'place': lambda r: self.hand.place(r.target, list(r.values)),
             'stack': lambda r: self.hand.stack(r.target),
+            'put_at': lambda r: self.tasks.put_at(r.target, r.values),
+            'swap': lambda r: self.tasks.swap(r.target),
+            'tower': lambda r: self.tasks.tower(), 'line_up': lambda r: self.tasks.line_up(),
+            'point_at': lambda r: self.tasks.point_at(r.target), 'answer': lambda r: self.tasks.answer(r.target),
             'draw': self.draw, 'wave': self.wave, 'wall': self.wall,
             'run_trajectory': self.run_trajectory, 'check_trajectory': self.check_only,
             'set_speed': self.set_speed,
@@ -83,10 +103,16 @@ class MotionNode(Node):
             result.message = 'I am still busy with the last command.'
             goal.abort()
             return result
+        speed, began = self.planner.speed, None
         try:
             self.driver.stop_requested.clear()
+            self.planner.use_network(self.get_parameter('path_network').value)
+            self.planner.fast = self.get_parameter('fast').value
+            if goal.request.pace:
+                self.planner.speed = float(np.clip(speed * PACES.get(goal.request.pace, 1.0), 0.1, 1.0))
+                self.planner.fast = self.planner.fast and goal.request.pace != 'slower'
             self.table.update()
-            action = self.commands.get(goal.request.command)
+            action, began = self.commands.get(goal.request.command), self.driver.q()
             if action is None:
                 raise MotionError(f'I do not know the command {goal.request.command}.')
             result.message = action(goal.request)
@@ -101,6 +127,10 @@ class MotionNode(Node):
             result.message = 'Something went wrong inside me. Please check the log.'
             error_log.write('motion', error_log.describe_request(goal.request), result.message, error)
         finally:
+            if goal.request.command != 'set_speed':
+                self.planner.speed = speed
+            if began is not None and np.abs(self.driver.q() - began).max() > 0.01:
+                self.previous = began
             self.busy.release()
         self.get_logger().info(f'{goal.request.command} {goal.request.target}: {result.message}')
         if result.success:
@@ -123,6 +153,11 @@ class MotionNode(Node):
     # --- the simple commands -------------------------------------------------------------------
 
     def go_to_pose(self, request):
+        if request.target == 'previous':
+            if self.previous is None:
+                raise MotionError('I have not moved yet.')
+            self.driver.run(self.planner.plan_joints(self.driver.q(), self.previous))
+            return 'I am back where I was.'
         if request.target not in NAMED_POSES:
             raise MotionError(f'I do not know the pose {request.target}.')
         self.driver.run(self.planner.plan_joints(self.driver.q(), NAMED_POSES[request.target]))
@@ -180,10 +215,16 @@ class MotionNode(Node):
     # --- shapes and walls ----------------------------------------------------------------------
 
     def draw(self, request):
-        if request.target not in ('circle', 'square'):
-            raise MotionError('I can draw a circle or a square.')
-        self.follow(shapes.drawing(self.planner, request.target, self.driver.q()))
-        return f'That was a {request.target}.'
+        shape, _, size = request.target.partition(' ')
+        if shape not in shapes.SHAPES:
+            raise MotionError('I can draw a circle, a square, a triangle, a star or an eight.')
+        half = self.numbers(request, 1)[0] / 2 if len(request.values) else shapes.SIZE * shapes.FACTORS.get(size, 1.0)
+        if not 0.02 <= half <= 0.20:
+            raise MotionError('I can draw things from 4 to 40 centimetres.')
+        self.follow(shapes.drawing(self.planner, shape, self.driver.q(), half))
+        if shape == 'eight':
+            return 'That was an eight.'
+        return f'That was a {shape}.'
 
     def wave(self, _):
         if self.table.held:

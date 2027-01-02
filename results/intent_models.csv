@@ -1,0 +1,8 @@
+model,seed,dev_right,dev_wrong,dev_commands,dev_started,typed_right,typed_wrong,typed_commands,typed_started,appendix_right,appendix_wrong,appendix_commands,appendix_started,free_right,free_wrong,free_commands,free_started,ms
+tfidf,0,224,2,230,1,150,0,150,0,61,0,70,0,131,6,150,1,0.7
+net,0,220,2,230,2,150,0,150,0,59,0,70,0,128,6,150,1,0.3
+net,1,219,2,230,2,150,0,150,0,59,0,70,0,127,6,150,1,0.3
+net,2,218,2,230,2,150,0,150,0,59,0,70,0,127,6,150,1,0.3
+e5,0,222,2,230,1,150,0,150,0,59,0,70,0,129,6,150,1,7.0
+e5,1,220,2,230,1,150,0,150,0,59,0,70,0,126,6,150,1,7.0
+e5,2,219,2,230,1,150,0,150,0,59,0,70,0,127,6,150,1,4.2

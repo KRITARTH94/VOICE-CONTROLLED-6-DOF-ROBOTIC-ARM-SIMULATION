@@ -1,0 +1,99 @@
+way,scene,start,goal,done,planner,seconds,object_moved_mm,off_path_mm,cube_slipped_mm
+RRTConnect,0,right,left,True,RRTConnect,3.12,0.012,0.88,0.0
+network,0,right,left,True,network,3.14,0.009,1.599,0.0
+"network, fast",0,right,left,True,network,2.04,0.009,2.303,0.0
+random weights,0,right,left,True,RRTConnect,7.24,0.024,1.962,0.0
+RRTConnect,1,right,left,True,RRTConnect,4.0,0.014,2.035,0.0
+network,1,right,left,True,network,2.72,0.013,1.967,0.0
+"network, fast",1,right,left,True,network,1.74,0.012,1.525,0.0
+random weights,1,right,left,True,RRTConnect,6.68,0.013,0.632,0.0
+RRTConnect,2,left,right,True,RRTConnect,4.9,0.022,1.734,0.0
+network,2,left,right,True,network,2.66,0.005,0.992,0.0
+"network, fast",2,left,right,True,network,1.76,0.025,1.774,0.0
+random weights,2,left,right,True,repaired,7.38,0.023,1.217,0.0
+RRTConnect,3,right,middle,True,RRTConnect,4.54,0.005,0.609,0.0
+network,3,right,middle,True,network,2.24,0.005,0.997,0.0
+"network, fast",3,right,middle,True,network,1.62,0.024,1.975,0.0
+random weights,3,right,middle,True,RRTConnect,3.74,0.008,0.728,0.0
+RRTConnect,4,right,middle,True,RRTConnect,2.8,0.006,0.931,0.0
+network,4,right,middle,True,network,2.5,0.003,0.993,0.0
+"network, fast",4,right,middle,True,network,1.74,0.006,1.967,0.0
+random weights,4,right,middle,True,RRTConnect,6.88,0.008,1.348,0.0
+RRTConnect,5,left,right,True,RRTConnect,4.48,0.009,1.274,0.0
+network,5,left,right,True,network,3.0,0.005,1.149,0.0
+"network, fast",5,left,right,True,network,2.02,0.016,2.518,0.0
+random weights,5,left,right,True,repaired,7.56,0.004,1.942,0.0
+RRTConnect,6,left,right,True,RRTConnect,6.7,0.003,1.34,0.0
+network,6,left,right,True,network,3.0,0.007,1.922,0.0
+"network, fast",6,left,right,True,network,2.02,0.004,2.572,0.0
+RRTConnect,7,left,blue_cube,True,RRTConnect,6.06,0.023,0.899,0.0
+network,7,left,blue_cube,True,network,2.74,0.009,1.223,0.0
+"network, fast",7,left,blue_cube,True,network,1.9,0.009,2.472,0.0
+RRTConnect,8,right,green_cube,True,RRTConnect,2.24,0.011,0.983,0.0
+network,8,right,green_cube,True,network,1.94,0.011,0.958,0.0
+"network, fast",8,right,green_cube,True,network,1.42,0.008,1.85,0.0
+RRTConnect,9,right,left,True,RRTConnect,3.76,0.004,0.669,0.0
+network,9,right,left,True,network,3.18,0.009,1.934,0.0
+"network, fast",9,right,left,True,network,2.1,0.009,2.001,0.0
+RRTConnect,10,left,right,True,RRTConnect,3.8,0.01,1.371,0.0
+network,10,left,right,True,network,2.86,0.023,1.343,0.0
+"network, fast",10,left,right,True,network,1.86,0.001,2.502,0.0
+RRTConnect,11,right,left,True,RRTConnect,3.18,0.009,0.882,0.0
+network,11,right,left,True,network,2.64,0.007,1.731,0.0
+"network, fast",11,right,left,True,network,1.82,0.011,1.704,0.0
+RRTConnect,12,right,middle,True,RRTConnect,2.8,0.015,0.367,0.0
+network,12,right,middle,True,network,2.24,0.015,0.997,0.0
+"network, fast",12,right,middle,True,network,2.22,0.01,0.997,0.0
+RRTConnect,13,right,left,True,RRTConnect,4.48,0.02,1.059,0.0
+network,13,right,left,True,network,3.14,0.009,1.296,0.0
+"network, fast",13,right,left,True,network,2.04,0.008,2.077,0.0
+RRTConnect,14,right,left,True,RRTConnect,5.28,0.026,0.692,0.0
+network,14,right,left,True,network,3.1,0.011,0.981,0.0
+"network, fast",14,right,left,True,network,2.06,0.013,2.266,0.0
+RRTConnect,15,left,right,True,RRTConnect,4.84,0.009,1.663,0.0
+network,15,left,right,True,network,3.02,0.009,1.166,0.0
+"network, fast",15,left,right,True,network,2.04,0.003,2.365,0.0
+RRTConnect,16,left,right,True,RRTConnect,4.4,0.014,1.14,0.0
+network,16,left,right,True,network,2.66,0.02,1.199,0.0
+"network, fast",16,left,right,True,network,1.76,0.008,2.131,0.0
+RRTConnect,17,middle,right,True,RRTConnect,3.16,0.008,0.581,0.0
+network,17,middle,right,True,network,2.2,0.003,0.909,0.0
+"network, fast",17,middle,right,True,network,1.48,0.004,1.63,0.0
+RRTConnect,18,right,left,True,RRTConnect,5.14,0.008,1.561,0.0
+network,18,right,left,True,network,3.04,0.006,1.206,0.0
+"network, fast",18,right,left,True,network,2.04,0.007,2.372,0.0
+RRTConnect,19,middle,right,True,RRTConnect,4.28,0.006,1.44,0.0
+network,19,middle,right,True,network,2.86,0.018,1.233,0.0
+"network, fast",19,middle,right,True,network,2.0,0.009,2.481,0.0
+RRTConnect,20,left,blue_cube,True,RRTConnect,4.12,0.002,2.308,0.0
+network,20,left,blue_cube,True,network,2.8,0.006,1.108,0.0
+"network, fast",20,left,blue_cube,True,network,2.0,0.011,2.191,0.0
+RRTConnect,21,middle,right,True,RRTConnect,3.86,0.018,0.565,0.0
+network,21,middle,right,True,network,2.28,0.006,1.556,0.0
+"network, fast",21,middle,right,True,network,2.32,0.005,1.025,0.0
+RRTConnect,22,right,middle,True,RRTConnect,4.54,0.01,0.483,0.0
+network,22,right,middle,True,network,2.88,0.014,1.374,0.0
+"network, fast",22,right,middle,True,network,2.04,0.006,2.423,0.0
+RRTConnect,23,left,right,True,RRTConnect,5.0,0.021,0.828,0.0
+network,23,left,right,True,network,2.66,0.006,0.874,0.0
+"network, fast",23,left,right,True,network,1.76,0.017,1.774,0.0
+"RRTConnect, carrying",0,right,left,True,RRTConnect,3.18,0.008,0.511,1.587
+"network, fast, carrying",0,right,left,True,RRTConnect,10.02,0.03,0.581,0.776
+"RRTConnect, carrying",1,right,left,True,RRTConnect,3.6,0.025,0.43,0.335
+"network, fast, carrying",1,right,left,True,network,1.74,0.021,1.566,0.4
+"RRTConnect, carrying",2,left,right,True,RRTConnect,3.94,0.006,0.932,0.416
+"network, fast, carrying",2,left,right,True,network,1.74,0.003,1.816,0.637
+"RRTConnect, carrying",3,right,middle,True,RRTConnect,6.18,0.008,1.43,0.759
+"network, fast, carrying",3,right,middle,True,RRTConnect,4.96,0.012,0.933,0.523
+"RRTConnect, carrying",4,right,middle,True,RRTConnect,2.6,0.008,1.127,0.295
+"network, fast, carrying",4,right,middle,True,RRTConnect,4.72,0.008,1.372,1.374
+"RRTConnect, carrying",5,left,right,True,RRTConnect,4.74,0.007,1.033,1.114
+"network, fast, carrying",5,left,right,True,RRTConnect,8.44,0.008,1.613,2.432
+"RRTConnect, carrying",6,left,right,True,RRTConnect,3.44,0.009,2.22,1.043
+"network, fast, carrying",6,left,right,True,RRTConnect,6.06,0.724,1.581,1.166
+"RRTConnect, carrying",7,left,blue_cube,True,RRTConnect,4.24,0.014,2.055,0.409
+"network, fast, carrying",7,left,blue_cube,True,RRTConnect,13.66,0.009,1.614,0.999
+"RRTConnect, carrying",8,right,green_cube,True,RRTConnect,3.9,0.009,1.139,1.431
+"network, fast, carrying",8,right,green_cube,True,network,1.44,0.005,1.887,1.541
+"RRTConnect, carrying",9,right,left,True,RRTConnect,3.1,0.048,0.995,560.05
+"network, fast, carrying",9,right,left,True,RRTConnect,4.94,0.073,2.841,560.483

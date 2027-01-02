@@ -10,3 +10,6 @@ cffi==2.1.1
 pycparser==3.12
 srt==3.5.3
 websockets==17.4
+# the small language model for free speech (compiled during the installation, a few minutes) and two engines to compare
+llama-cpp-python==0.3.38
+sherpa-onnx==2.0.4

@@ -1,0 +1,6 @@
+planner,free_percent,free_10mm_percent,free_15mm_percent,median_seconds
+direct path,0.0,0.0,0.0,1.54
+"up and over, small lift",88.67,85.0,82.0,2.71
+"up and over, big lift",100.0,100.0,100.0,3.26
+network,100.0,99.67,99.0,1.95
+"network, boxes of another problem",67.0,61.33,58.0,1.89

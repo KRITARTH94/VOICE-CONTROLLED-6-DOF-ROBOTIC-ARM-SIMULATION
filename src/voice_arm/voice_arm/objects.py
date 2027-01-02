@@ -1,4 +1,4 @@
-"""The things on the table: sizes, start places and their Gazebo models."""
+"""The things on the table: sizes, start places and their Gazebo models. Also how far the fingers open for them."""
 TABLE_TOP = 0.040
 
 CUBE_SIZE, CUBE_MASS = 0.04, 0.08
@@ -8,6 +8,10 @@ CUBES = {  # name: (x, y, colour)
     'green_cube': (0.45, 0.00, '0.10 0.65 0.15 1'),
     'blue_cube': (0.45, -0.20, '0.10 0.25 0.85 1'),
 }
+
+# How far each finger opens (m). In Gazebo a finger pushed exactly onto its end stop (0 or 0.04 m) stays
+# stuck, so stay inside. GRIP is 2 mm less than half the cube; closing fully made it creep.
+OPEN, CLOSED, GRIP = 0.038, 0.001, CUBE_SIZE / 2 - 0.002
 
 # The loose box for the obstacle test in Phase 6. It is only spawned when needed.
 OBSTACLE = 'obstacle'
