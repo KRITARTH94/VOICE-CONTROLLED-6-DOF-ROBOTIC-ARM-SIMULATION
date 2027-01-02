@@ -109,6 +109,8 @@ def read_commands(words):
     words = [Word('thoda', (('flag', 'little'),), True) if w.text == 'jara' and words[i + 1:] and words[i + 1].text in ('sa', 'aur') else w
              for i, w in enumerate(words)]                      # "zara" alone only means please
     words = [w for w in words if w.text not in FILLER]
+    if [w.text for w in words[:2]] == ['go', fold('ahead')] and len(words) > 3 and not words[2].get('number') and not words[2].get('direction'):
+        words = words[2 + (words[2].text == 'and'):]            # "go ahead and wave" has nothing to do with forward
     words = [w for i, w in enumerate(words) if not (w.text == 'right' and words[i + 1:] and     # "right beside" is no direction
                                                     (words[i + 1].get('flag') in ('near', 'behind') or words[i + 1].text in EXACTLY))]
     if not any(w.text != ',' for w in words):
@@ -343,7 +345,7 @@ def at_another_pace(words):
     paces = {w.get('flag') for w in words} & {'slow', 'fast'}
     if len(paces) != 1:
         return None
-    if any(a.get('flag') == 'slow' and b.text == fold('down') for a, b in zip(words, words[1:])):       # "slow down a little"
+    if any((a.get('flag'), b.text) in (('slow', fold('down')), ('fast', fold('up'))) for a, b in zip(words, words[1:])):     # "slow down a little"
         return None
     rest = list(words)
     for i in reversed([i for i, w in enumerate(words) if w.get('flag') in paces]):
@@ -620,8 +622,9 @@ def speed(guess):
         up = {'fast', 'more'} & d.flags or {'speed'} <= d.flags and 'up' in d.directions
         down = {'slow', 'less'} & d.flags
         up = up and 'less' not in d.flags
+        down = down or 'speed' in d.flags and 'down' in d.directions and not up
         texts = {w.text for w in d.words}
-        if 'negation' in d.flags or 'tu' in texts or texts & VERY and texts & IS:       # "too fast", "itna tez kyun"
+        if 'negation' in d.flags or 'no' in texts or 'tu' in texts or texts & VERY and texts & IS:       # "too fast", "itna tez kyun"
             up, down = down, up
         need(not (up and down), AGAIN_PLEASE)
         need(up or down or d.flags & {'speed'} or d.words[0].text == 'aram', AGAIN_PLEASE)
@@ -650,6 +653,8 @@ def relation(d):
     """(next_to / left_of ..., position of the word, position of the thing it refers to) or None."""
     for i, word in enumerate(d.words):
         flag, way = word.get('flag'), word.get('direction')
+        if word.text == fold('next') and [w.text for w in d.words[i + 1:i + 2]] != ['to']:       # "your next job"
+            continue
         if flag == 'together' and i and d.words[i - 1].text == 'ke':        # "neele ke saath"
             flag = 'near'
         where = {'near': 'next_to', 'behind': 'behind', 'front': 'front_of'}.get(flag) or \
@@ -758,6 +763,11 @@ def home(d):
     return [Command('go_to_pose', 'home')]
 
 
+def previous(d):
+    need(not d.directions - {'back'} and not intent_model().unknown(d.words), AGAIN_PLEASE)
+    return [Command('go_to_pose', 'previous')]
+
+
 def wave(d):
     need(d.flags & {'wave', 'hand', 'greet', 'shake_hand'}, AGAIN_PLEASE)
     return [Command('wave')]
@@ -798,6 +808,6 @@ BUILD = {
     'put_at': put_at, 'swap': swap, 'tower': together('tower'), 'line_up': together('line_up'), 'push': push, 'point': point,
     'where': where, 'holding': question('holding', {'hand', 'gripper', 'cube', 'what', 'hold', 'holding', 'caring'}),
     'table': question('table', {fold(w) for w in 'table tebal mej मेज़ see around front saamne samne'.split()} | {'cube', 'front', 'what'}),
-    'last': question('last', set()), 'previous': simple(set(), '', 'go_to_pose', 'previous'), 'refine': refine,
+    'last': question('last', set()), 'previous': previous, 'refine': refine,
 }
 __all__ = ['parse', 'SKILL_NAMES', 'understand', 'Unclear']

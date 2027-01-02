@@ -142,7 +142,9 @@ def word_list():
     return WordList()
 
 
-ENGLISH_ONLY = {'pile': 'heap', 'piled': 'heap', 'piles': 'heap', 'whats': 'what', "what's": 'what'}     # "pile" would be "peele", yellow
+# Spelled differently before the folding, because they would turn into another word: "pile" into "peele" (yellow),
+# "kaam" (work) into "kam" (less).
+NOT_THE_SAME = {'pile': 'heap', 'piled': 'heap', 'piles': 'heap', 'whats': 'what', "what's": 'what', 'kaam': 'karya', 'काम': 'karya'}
 
 
 def split_words(sentence):
@@ -153,7 +155,7 @@ def split_words(sentence):
     text = re.sub(r'(?<!\d)\.|\.(?!\d)|[!?;:"।|()]', ' ', text)
     text = re.sub(r'(?<!\d),|,(?!\d)', ' , ', text)
     look_up = word_list().look_up
-    return [Word(',') if t == ',' else look_up(ENGLISH_ONLY.get(t, t)) for t in text.split()]
+    return [Word(',') if t == ',' else look_up(NOT_THE_SAME.get(t, t)) for t in text.split()]
 
 
 def read_number(words):
