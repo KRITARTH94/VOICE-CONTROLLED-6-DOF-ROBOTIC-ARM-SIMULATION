@@ -3,7 +3,7 @@
     engine = make_engine('vosk')
     engine.transcribe(samples)          16-bit, 16 kHz, one channel -> text
 
-checks/compare_engines.py compares them. DEFAULT_ENGINE is the one that was best with my voice.
+checks/compare_engines.py compares them. DEFAULT_ENGINE is the best one that is there.
 """
 import json
 import multiprocessing
@@ -21,7 +21,7 @@ MODEL_DIR = os.path.join(os.environ.get('VOICE_ARM_DIR', '.'), 'models')
 VOSK_ENGLISH, VOSK_HINDI = 'vosk-model-small-en-us-0.15', 'vosk-model-small-hi-0.22'
 ENGINES = ['vosk', 'whisper-small-hinglish', 'whisper-small', 'whisper-tiny-hinglish',
            'shruti-hi', 'svarupa', 'vosk-then-whisper-tiny', 'vosk-then-shruti-hi', 'vosk-then-svarupa']
-DEFAULT_ENGINE = 'vosk-then-whisper-tiny'
+MINE = 'whisper-tiny-mine'  # trained on your own voice by scripts/train_voice.sh, which keeps it only if it beats the others
 THREADS = 4                 # for the Whisper models
 MIN_CONFIDENCE = 0.6        # Vosk: a word below this counts as not heard
 # Whisper expects words like the ones it has just read. This tells it what the talk is about.
@@ -102,16 +102,17 @@ class Whisper:
 class Sherpa:
     """Two newer recognisers for Indian speech, run with sherpa-onnx.
 
-    The files of udgamlabs/Shruti-ONNX have the form of a Moonshine model, those of DewaCodes/svarupa-asr-0.6b a transducer."""
+    The files of udgamlabs/Shruti-ONNX have the form of a Moonshine model, those of DewaCodes/svarupa-asr-0.6b a
+    transducer that listens piece by piece."""
 
     def __init__(self, name, threads=THREADS):
-        from sherpa_onnx import OfflineRecognizer
+        from sherpa_onnx import OfflineRecognizer, OnlineRecognizer
         at = lambda file: os.path.join(model_path(name), file)                                          # noqa: E731
         self.before, self.after = (0.5, 1.5) if name == 'svarupa' else (0.0, 0.3)       # seconds of silence it needs
         if name == 'svarupa':
-            self.model = OfflineRecognizer.from_transducer(
-                at('encoder.int8.onnx'), at('decoder.int8.onnx'), at('joiner.int8.onnx'), at('tokens.txt'),
-                num_threads=threads, model_type='nemo_transducer')
+            self.model = OnlineRecognizer.from_transducer(
+                tokens=at('tokens.txt'), encoder=at('encoder.int8.onnx'), decoder=at('decoder.int8.onnx'), joiner=at('joiner.int8.onnx'),
+                num_threads=threads)
         else:
             self.model = OfflineRecognizer.from_moonshine(
                 at('preprocess.onnx'), at('encode.onnx'), at('uncached_decode.onnx'), at('cached_decode.onnx'), at('tokens.txt'),
@@ -121,6 +122,11 @@ class Sherpa:
         quiet = [np.zeros(int(RATE * s), np.float32) for s in (self.before, self.after)]
         stream = self.model.create_stream()
         stream.accept_waveform(RATE, np.concatenate([quiet[0], samples.astype(np.float32) / 32768, quiet[1]]))
+        if hasattr(self.model, 'is_ready'):
+            stream.input_finished()
+            while self.model.is_ready(stream):
+                self.model.decode_stream(stream)
+            return self.model.get_result(stream).strip()
         self.model.decode_stream(stream)
         return stream.result.text.strip()
 
@@ -138,16 +144,26 @@ class VoskThen:
         return self.second.transcribe(samples) if text in ('', UNKNOWN) else text
 
 
-def make_engine(name=DEFAULT_ENGINE, threads=THREADS):
+def make_engine(name, threads=THREADS):
     if name == 'vosk':
         return VoskPair()
     if name.startswith('vosk-then-'):
-        return VoskThen(name.removeprefix('vosk-then-').replace('whisper-tiny', 'whisper-tiny-hinglish'))
+        second = name.removeprefix('vosk-then-')
+        return VoskThen('whisper-tiny-hinglish' if second == 'whisper-tiny' else second)
     if name in ('shruti-hi', 'svarupa'):
         return Sherpa(name, threads)
-    if name == 'whisper-tiny-hinglish':         # it was trained to write Hindi in Roman letters
+    if name in ('whisper-tiny-hinglish', MINE):         # it was trained to write Hindi in Roman letters
         return Whisper(name, language='en', prompt='roman', threads=threads)
     return Whisper(name, threads=threads)
+
+
+def best_engine():
+    """Your own model if there is one, otherwise the one that was best on my recordings, otherwise the small one."""
+    there = [name for name in (MINE, 'svarupa') if os.path.isdir(os.path.join(MODEL_DIR, name))]
+    return f"vosk-then-{[*there, 'whisper-tiny'][0]}"
+
+
+DEFAULT_ENGINE = best_engine()
 
 
 # --- the same in a process of its own ------------------------------------------------------------

@@ -48,7 +48,7 @@ def main():
     ears, assistant = node.ears, node.assistant
     attempts = []                       # what came out of each sentence that was heard
     hear, stop = assistant.hear, assistant.stop
-    assistant.hear = lambda text: attempts.append((text, hear(text)))
+    assistant.hear = lambda text, sound=None: attempts.append((text, hear(text)))       # the sound is dropped here
     # A stop word is caught before the whole sentence is recognised, so it arrives here instead.
     assistant.stop = lambda *a, **k: (attempts.append((k.get('heard', 'stop'), expected('stop'))), stop(*a, **k))
 

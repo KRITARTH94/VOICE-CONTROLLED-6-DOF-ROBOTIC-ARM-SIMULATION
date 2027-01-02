@@ -1,8 +1,8 @@
 check,result,measured
-other ways to say it,PASS,"84 of 120 right (70%, target 60%), before 32; 3 wrong actions, before 2"
-not learned,INFO,6 of 41 corrections: 2 of them to protect the frozen tests
-frozen tests,PASS,"443 right now, 441 before, 0 lost []"
-one lesson,PASS,"1.44 s in the middle, 2.84 s at most (target 3 s)"
+other ways to say it,PASS,"92 of 120 right (77%, target 60%), before 43; 5 wrong actions, before 2"
+not learned,INFO,5 of 38 corrections: 1 of them to protect the frozen tests
+frozen tests,PASS,"453 right now, 451 before, 0 lost"
+one lesson,PASS,"1.15 s in the middle, 1.66 s at most (target 3 s)"
 harmful corrections,PASS,"3 of 3 refused, nothing changed: True"
-after a restart,PASS,"37 sentences, 10 words and 1 command(s) are still there"
+after a restart,PASS,"35 sentences, 10 words and 1 command(s) are still there"
 forget my data,PASS,the folder is gone

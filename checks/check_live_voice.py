@@ -2,6 +2,7 @@
 
     python checks/check_live_voice.py            my recordings, if there are any
     python checks/check_live_voice.py --computer    computer voices
+    --engine=NAME       another engine than the one in use, see ENGINES in speech.py
 
 The sound is fed in at the speed of a real microphone. Measured: the time from the end of the speech to
 the first movement, how fast a spoken "stop" works, and the speed of the simulation meanwhile.
@@ -74,10 +75,10 @@ def main():
     executor.add_node(node)
     threading.Thread(target=executor.spin, daemon=True).start()
     microphone = PretendMicrophone()
-    node.listen(microphone)
+    node.listen(microphone, next((a.split('=')[1] for a in sys.argv if a.startswith('--engine=')), None))
     accepted = []
     hear = node.assistant.hear
-    node.assistant.hear = lambda text: accepted.append(hear(text)) or accepted[-1]
+    node.assistant.hear = lambda text, sound=None: accepted.append(hear(text)) or accepted[-1]
     node.typed('go home')
     node.assistant.wait_idle(60)
     accepted.clear()
@@ -105,28 +106,45 @@ def main():
         wait(lambda: microphone.spoken_until, 15)
         return microphone.spoken_until
 
+    def at_rest():
+        """Wait until nothing has moved for half a second. Otherwise the end of the last movement counts as the next one."""
+        quiet = time.monotonic()
+        end = quiet + 30
+        while time.monotonic() - quiet < 0.5 and time.monotonic() < end:
+            if speed() > MOVING or not node.assistant.idle():
+                quiet = time.monotonic()
+            time.sleep(0.005)
+
     began = time.monotonic(), p.now()
     delays, wrong = [], []
     for voice, sentence, name, wanted in SENTENCES:
+        at_rest()
         accepted.clear()
         ended = speak(voice, sentence, name)
-        if wait(lambda: speed() > MOVING, 8):
+        if wait(lambda: accepted, 8) and wait(lambda: speed() > MOVING, 8):
             delays.append(time.monotonic() - ended)
+            print(f'  {name}: moves after {delays[-1]:.2f} s', flush=True)
         node.assistant.wait_idle(60)
         if accepted != [expected(wanted)]:
             wrong.append(sentence)
-        wait(lambda: speed() < MOVING, 5)
     factor = (p.now() - began[1]) / (time.monotonic() - began[0])
 
-    rests = []
+    rests, stops, stop = [], [], node.assistant.stop
+    node.assistant.stop = lambda *a, **k: (stops.append((time.monotonic(), speed())), stop(*a, **k))
     for what in STOPS:
         node.typed('stand up' if not rests else 'go home')
-        wait(lambda: speed() > 0.3, 10)
+        moving = wait(lambda: speed() > 0.3, 10)
+        accepted.clear()
+        stops.clear()
         ended = speak(*what)
-        if wait(lambda: speed() < MOVING, 6) and wait(node.assistant.idle, 2):
-            rests.append(time.monotonic() - ended)
-    node.typed('go home')
-    node.assistant.wait_idle(60)
+        if moving and wait(lambda: speed() < MOVING, 6) and wait(node.assistant.idle, 2):
+            if stops and stops[0][1] > MOVING:          # it was still moving when the word was understood
+                rests.append(time.monotonic() - ended)
+            print(f'  {what[2]}: ' + (f'understood {stops[0][0] - ended:+.2f} s from the end of the word, at {stops[0][1]:.2f} rad/s' if stops else 'not heard'), flush=True)
+    at_rest()
+    for line in ('put it on the left', 'go home'):      # so that the next run finds an empty hand
+        node.typed(line)
+        node.assistant.wait_idle(60)
     kind = 'my recordings' if mine else 'computer voices'
     finish(p, [
         (f'spoken commands understood, {kind}', None, f'{len(SENTENCES) - len(wrong)} of {len(SENTENCES)}'

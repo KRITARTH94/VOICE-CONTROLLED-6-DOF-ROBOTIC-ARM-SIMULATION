@@ -1,7 +1,7 @@
 check,result,measured
 everyday words,PASS,"48 of 48 right (target 44), 0 wrong actions (target 1 at most); 43 without the language model; 0 wrong questions"
-new abilities,PASS,"21 of 22 right (target 18), 0 wrong actions (target 22 at most); 21 without the language model; 1 wrong questions"
+new abilities,PASS,"21 of 22 right (target 18), 0 wrong actions; 21 without the language model; 1 wrong questions"
 150 own sentences,PASS,"143 of 150 right (target 135), 3 wrong actions (target 3 at most); 140 without the language model; 3 wrong questions"
 60 unrelated sentences,PASS,"59 of 60 right (target 59), 1 wrong actions (target 1 at most); 59 without the language model; 9 wrong questions"
 older typed sentences,PASS,"149 of 150 right (target 146), 0 wrong actions (target 0 at most); 149 without the language model; 0 wrong questions"
-time of the language model,INFO,"3.2 s in the middle, 6.7 s at most, without a simulation"
+time of the language model,INFO,"3.3 s in the middle, 6.7 s at most, without a simulation"

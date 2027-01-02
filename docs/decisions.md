@@ -27,3 +27,6 @@ One line each: what, and why.
 - 2027-01-02: While writing a check I saw two of the frozen "everyday" sentences in the output of `head`. I did not use them: their unusual colour word is in no example and in no word list.
 - 2027-01-02: ROS messages use UDP on 127.0.0.1 instead of shared memory (error 011). I did not delete the broken file in `/dev/shm`, because it is outside this project.
 - 2027-01-02: `demo/scripted_demo.py` now expects "I do not have a yellow cube" instead of "Which cube?" for a yellow cube. The arm still refuses, only the answer says more.
+- 2027-01-02: The second speech engine is now Svarupa instead of the small Whisper: 45 of 45 recordings right instead of 43, 0 wrong actions with both, 30 of 30 instead of 26 of 30 in the live chain, at most 1.8 s until the arm moves. Unrelated speech: 1 of 85 starts something with both. Shruti was worse (41 of 45).
+- 2027-01-02: The small Whisper had 44 of 45 before. With today's understanding it has 43, because one wrongly heard word is no longer accepted as "ghar". I didn't change anything for that, because these recordings are test data.
+- 2027-01-02: Checks use a temporary memory folder, so that they can't change what the arm learned from you.

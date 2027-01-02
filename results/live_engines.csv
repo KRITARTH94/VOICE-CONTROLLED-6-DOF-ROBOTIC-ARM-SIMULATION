@@ -1,0 +1,3 @@
+engine,right,of,seconds_median,seconds_longest
+vosk-then-svarupa,30,30,1.14,1.75
+vosk-then-whisper-tiny,26,30,1.02,1.77

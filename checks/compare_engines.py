@@ -1,10 +1,12 @@
 """Part 1 check: which speech engine understands me best? Nothing moves.
 
     python checks/compare_engines.py            my recordings (checks/record_sentences.py)
+    python checks/compare_engines.py --only=svarupa,shruti-hi      only these, the others keep the text they heard
     python checks/compare_engines.py --computer computer voices, only to test the program
 
 Each engine hears the same recordings. What counts is the action that comes out, not the spelling.
 """
+import csv
 from concurrent.futures import ProcessPoolExecutor
 import os
 import subprocess
@@ -83,9 +85,17 @@ def main():
                 model_path(name.removeprefix('vosk-then-').replace('whisper-tiny', 'whisper-tiny-hinglish').replace('-hinglish-hinglish', '-hinglish')) else []
         except FileNotFoundError:
             print(f'{name}: not downloaded, left out')
-    rows = listen_to_all(engines, folder, sentences)
+    only = next((a.removeprefix('--only=').split(',') for a in sys.argv if a.startswith('--only=')), None)
+    wanted = {r['id']: r['expected'] for r in sentences}
+    rows, prefix = [], 'computer_voice' if computer else 'my_voice'
+    if only:                                    # the others keep their last measurement
+        with open(os.path.join(ROOT, 'results', f'{prefix}_engines_all.csv'), encoding='utf-8') as f:
+            rows = [[r['engine'], r['language'], r['id'], r['said'], r['heard'],        # judged again: the understanding may have changed
+                     *outcome(r['heard'], expected(wanted[r['id']])), float(r['seconds'])]
+                    for r in csv.DictReader(f) if r['engine'] not in only]
+    rows += listen_to_all([e for e in engines if not only or e in only], folder, sentences)
+    engines = [e for e in engines if any(r[0] == e for r in rows)]
     found, false = try_stop(folder, sentences)
-    prefix = 'computer_voice' if computer else 'my_voice'
     save_rows(f'{prefix}_engines_all.csv', ['engine', 'language', 'id', 'said', 'heard', 'outcome',
                                             'understood', 'seconds'], rows)
     results, table = [], []

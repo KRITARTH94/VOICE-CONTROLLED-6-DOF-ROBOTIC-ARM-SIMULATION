@@ -25,3 +25,4 @@ results/my_voice_engines_all.csv
 
 # what the arm learned from me
 memory/
+results/live_microphone.csv

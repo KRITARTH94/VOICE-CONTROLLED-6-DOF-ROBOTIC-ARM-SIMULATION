@@ -233,7 +233,7 @@ END
 ```
 
 **Names:** any name works, unless it already means something else to the arm ("stop", "red", "left"). `names.py` decides that.
-If Vosk doesn't know the word, Whisper listens to it, which takes a little longer.
+If Vosk doesn't know the word, the second recogniser listens to it, which takes a little longer.
 
 `skills/` is not on GitHub. To use a movement on another computer, copy its file into `skills/` there.
 

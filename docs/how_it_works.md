@@ -98,15 +98,17 @@ The way of one spoken sentence:
    of sound how likely it is speech. A sentence begins when that is high and ends after 0.6 s of silence.
    So no key has to be pressed.
 2. **Sound to text** (`speech.py`). Two ready-made recognisers work offline. Vosk is quick, but knows only the
-   commands on its list. If it hears no complete command, a small Whisper network listens to the same sound and
-   writes down whatever was said. With my voice they got 31 and 37 of 45 sentences right alone, and 44 together.
+   commands on its list. If it hears no complete command, a bigger network (Svarupa, trained on Indian speech) listens to
+   the same sound and writes down whatever was said. With my voice they got 31 and 41 of 45 sentences right alone, and all 45
+   together. A small Whisper network does this job if Svarupa isn't there, or after it was trained on your own voice
+   (`scripts/train_voice.sh`) and became better than Svarupa.
    This runs in a process of its own with low priority, so that the simulation gets the processor first.
 3. **Text to command** (`understand.py`). This part is trained in this project:
    - Hindi script is turned into Roman letters first (`words.py`), so लाल and "laal" become the same word.
    - Longer sentences are cut at words like "then" and "phir", and the steps are done in order.
    - A **text classifier** (`intent.py`) decides what *kind* of command each step is, for example "pick" or
      "move". It cuts the sentence into pieces of 2 to 5 letters. TF-IDF gives rare pieces more weight than
-     common ones. Logistic regression has learned from about 6,000 example sentences how much each piece speaks for each
+     common ones. Logistic regression has learned from about 7,000 example sentences how much each piece speaks for each
      kind. Because it looks at pieces and not whole words, a spelling it has never seen, such as "uthaao", still works.
      It was compared with a neural network, also with a large multilingual sentence encoder in front. The simple classifier
      was at least as good (`results/intent_models.csv`), so it stayed.

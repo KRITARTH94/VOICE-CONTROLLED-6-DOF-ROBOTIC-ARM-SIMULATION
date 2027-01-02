@@ -1,0 +1,10 @@
+training,seed,failures_15mm_percent,median_seconds,rl_seconds
+25 mm margin,0,9.0,1.911,
+"25 mm margin, then RL",0,7.33,1.805,107
+"25 mm, then 45 mm margin",0,1.0,1.958,
+25 mm margin,1,8.0,1.901,
+"25 mm margin, then RL",1,8.67,1.814,102
+"25 mm, then 45 mm margin",1,1.67,1.945,
+25 mm margin,2,7.67,1.901,
+"25 mm margin, then RL",2,6.67,1.836,104
+"25 mm, then 45 mm margin",2,1.0,1.95,

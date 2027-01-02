@@ -12,7 +12,7 @@ A simulated robot arm (my own SolidWorks design) that follows spoken or typed co
 - It learns by practice how to push a box that is too wide for its hand.
 - It understands free sentences in Hindi, English and a mix, and learns from every misunderstanding.
 
-Built with ROS 2 Lyrical, Gazebo Jetty, MoveIt 2, Vosk and Whisper (offline speech recognition), on Ubuntu 26.04.
+Built with ROS 2 Lyrical, Gazebo Jetty, MoveIt 2, Vosk, Svarupa and Whisper (offline speech recognition), on Ubuntu 26.04.
 Everything runs in simulation. There is no real arm yet.
 
 ## Status
@@ -26,11 +26,11 @@ Everything runs in simulation. There is no real arm yet.
 | 5 Voice control | **Partly** | Computer-made voices: 120 of 135 commands understood by Vosk (88.9%, target 90%), none of 45 nonsense sentences moved the arm. For my real voice see phase 8 |
 | 6 Learning movements | Yes, **except dragging with a mouse** | Copies a movement within 0.0008 rad; 10 of 10 new end points, at most 0.16 mm off; the practised path leaves the box alone (0.000 mm), the taught path knocks it 259 mm away. The RViz drag handle was only tested with a simulated mouse message |
 | 7 Demo, results, documentation | Yes | Scripted demo: 3 of 3 runs, 27 of 27 steps each |
-| 8 Hindi and English, live listening | **In progress** | Typed test sentences: 146 of 150 right (97.3%), 0 wrong actions; 0 of 40 unrelated sentences start anything. My voice, 45 recordings: 44 right (98%), 0 wrong actions; the arm starts 1.2 to 1.5 s after the end of the sentence on average, 2.4 s at most. **Live test: not done yet** |
+| 8 Hindi and English, live listening | **In progress** | Typed test sentences: 146 of 150 right (97.3%), 0 wrong actions; 0 of 40 unrelated sentences start anything. My voice, 45 recordings: 45 right (100%), 0 wrong actions; the arm starts 1.1 s after the end of the sentence (median), 1.8 s at most. **Live test: not done yet** |
 | 9 Network that plans paths | Yes | Alone it solves 99.7% of 300 unseen blocked problems with boxes 10 mm bigger (target 97%). In Gazebo 24 of 24 blocked scenes and 10 of 10 with a cube in the hand; median time 62% of RRTConnect's (target 75%) |
 | 10 Learning by doing | Yes | 20 new pushes of the box to the side: median error 1.5 mm (target 6), 20 of 20 within 10 mm, none fell. Back to the arm 2.0 mm (7 of 7), cubes 1.5 mm (20 of 20). Forward is out of reach. Taught movements: 5 of 5 scenes with the box in the way, and all six words change them by 19 to 39% (target 15%) |
-| 11 Free speech | In progress | |
-| 12 Learning from every command | In progress | 84 of 120 other ways to say it work after the lessons (70%, target 60%), 32 before; no frozen test got worse |
+| 11 Free speech | Yes | New sentences in everyday words: 48 of 48 right, 0 wrong; for the new abilities 21 of 22; 150 more 95% right, 2% wrong; 1 of 60 unrelated ones starts something. The language model answers in 5.1 s (median, 7.4 s at most) while the simulation runs at 0.95 of real time |
+| 12 Learning from every command | Yes, **except training on my real voice** | After the lessons 92 of 120 other ways to say it work (77%, target 60%), 43 before; 5 start something wrong, 2 before; no frozen test got worse; one lesson takes 1.7 s at most; 3 of 3 harmful corrections refused. Training the recogniser: 66% wrong words before, 33% after, with computer voices only |
 | 13 Everything together | In progress | |
 
 **Unfinished or not tested**

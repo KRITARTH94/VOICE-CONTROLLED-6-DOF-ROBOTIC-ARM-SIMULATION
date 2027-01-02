@@ -1,8 +1,8 @@
 """Fine-tunes the small recogniser (Whisper tiny) on your voice. Started by scripts/train_voice.sh.
 
 It uses the sounds of sentences that were understood and not called wrong (memory/sounds). Four fifths are for training.
-The rest is only for the test, before and after. The new model is kept only if it makes fewer mistakes there, and it is
-then used instead of the old one (models/whisper-tiny-mine). Nothing leaves this computer.
+The rest is only for the test. The new model (models/whisper-tiny-mine) is kept and used only if it makes fewer mistakes
+there than the old one and than svarupa, the bigger recogniser that the program uses otherwise. Nothing leaves this computer.
 
     python training/train_voice.py [--sounds folder] [--out folder] [--seeds 1] [--least 100] [--report name]
 """
@@ -42,14 +42,20 @@ def roman_words():
     return out
 
 
+def in_latin(text, table):
+    """The text in Latin letters: with the spelling of the word list, otherwise letter by letter."""
+    from voice_arm.words import to_roman
+    return ' '.join(table.get(w) or (to_roman(w) if DEVANAGARI.search(w) else w) for w in text.lower().split())
+
+
 def load(folder):
-    """[(samples, text)] of all sounds whose words can be written in Latin letters."""
+    """[(samples, text)] of all sounds."""
     table, out, seen = roman_words(), [], set()
     with open(os.path.join(folder, 'sentences.jsonl'), encoding='utf-8') as f:
         for row in map(json.loads, f):
-            text = ' '.join(table.get(w, w) for w in row['sentence'].lower().split())
+            text = in_latin(row['sentence'], table)
             path = os.path.join(folder, row['file'])
-            if DEVANAGARI.search(text) or '[unk]' in text or not os.path.exists(path) or row['file'] in seen:
+            if '[unk]' in text or not os.path.exists(path) or row['file'] in seen:
                 continue
             seen.add(row['file'])
             with wave.open(path) as w:
@@ -71,9 +77,12 @@ def mistakes(wanted, got):
 
 def error_rate(model_folder, data):
     """Word error rate of a finished model, exactly as the live mode uses it."""
-    from voice_arm.speech import Whisper
-    engine = Whisper(model_folder, language='en', prompt='roman')
-    pairs = [mistakes(text, engine.transcribe((sound * 32767).astype(np.int16))) for sound, text in data]
+    from voice_arm.speech import make_engine, Whisper
+    engine = make_engine('svarupa') if model_folder == 'svarupa' else Whisper(model_folder, language='en', prompt='roman')
+    table, pairs = roman_words(), []
+    for sound, text in data:
+        heard = engine.transcribe((sound * 32767).astype(np.int16))
+        pairs.append(mistakes(text, in_latin(heard, table)))         # svarupa writes Hindi in its own letters
     return sum(e for e, _ in pairs) / max(1, sum(n for _, n in pairs))
 
 
@@ -152,26 +161,29 @@ def main():
     test, learn = data[:len(data) // 5], data[len(data) // 5:]
     before = error_rate('whisper-tiny-hinglish', test)
     print(f'{len(learn)} recordings to learn from, {len(test)} for the test. Mistakes before: {100 * before:.1f}% of the words', flush=True)
+    bigger = error_rate('svarupa', test) if os.path.isdir(os.path.join(ROOT, 'models', 'svarupa')) else None
+    if bigger is not None:
+        print(f'The bigger recogniser makes {100 * bigger:.1f}% mistakes', flush=True)
     rows, best = [], None
     with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'models')) as folder:
         for seed in range(args.seeds):
             out = os.path.join(folder, str(seed))
             convert(*train(learn, seed), out)
             after = error_rate(out, test)
-            rows.append([seed, len(learn), len(test), round(100 * before, 2), round(100 * after, 2)])
+            rows.append([seed, len(learn), len(test), round(100 * before, 2), round(100 * after, 2), '' if bigger is None else round(100 * bigger, 2)])
             print(f'seed {seed}: {100 * after:.1f}% after the training', flush=True)
             if best is None or after < best[0]:
                 best = after, out
         if args.report:
             sys.path.insert(0, os.path.join(ROOT, 'checks'))
             from probe import save_rows
-            save_rows(f'{args.report}.csv', ['seed', 'learned_from', 'tested_on', 'word_errors_before_percent', 'word_errors_after_percent'], rows)
-        if best[0] < before:
+            save_rows(f'{args.report}.csv', ['seed', 'learned_from', 'tested_on', 'word_errors_before_percent', 'word_errors_after_percent', 'word_errors_svarupa_percent'], rows)
+        if best[0] < min(before, 1.0 if bigger is None else bigger):
             shutil.rmtree(args.out, ignore_errors=True)
             shutil.move(best[1], args.out)
             print(f'Better, so I keep it: {os.path.relpath(args.out, ROOT)}. Delete that folder to go back.')
         else:
-            print('Not better, so I keep the old model.')
+            print("Not better than what is used now, so I don't keep it.")
 
 
 if __name__ == '__main__':

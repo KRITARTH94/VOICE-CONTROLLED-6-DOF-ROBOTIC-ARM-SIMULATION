@@ -69,6 +69,9 @@ convert_tiny & jobs+=($!)
 # For free speech: the small language model (1.3 GB). Everything else works without it.
 fetch_files qwen3.5-2b unsloth/Qwen3.5-2B-GGUF f6d5376be1edb4d416d56da11e5397a961aca8ae \
   Qwen3.5-2B-Q4_K_M.gguf=model.gguf & jobs+=($!)
+# The recogniser for everything that Vosk doesn't know (0.7 GB). Without it, the small Whisper does this.
+fetch_files svarupa DewaCodes/svarupa-asr-0.6b-v1-sherpa-onnx-int8 35cd497f7c4c376a49a6ae8df908d3035d145d82 \
+  encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt & jobs+=($!)
 if [ "${1:-}" = all ]; then
   fetch_hub whisper-small Systran/faster-whisper-small & jobs+=($!)
   fetch_hub whisper-small-hinglish jatinbishla/whisper-small-hinglish-lora ct2-int8 & jobs+=($!)
@@ -77,8 +80,6 @@ if [ "${1:-}" = all ]; then
     onnx/model_qint8_avx512_vnni.onnx=model.onnx onnx/tokenizer.json=tokenizer.json & jobs+=($!)
   for file in cached_decode.onnx encode.onnx preprocess.onnx tokens.txt uncached_decode.onnx; do shruti+=("hi/sherpa-onnx/$file=$file"); done
   fetch_files shruti-hi udgamlabs/Shruti-ONNX a15d53d46583a36213432797e4f5318d9f552437 "${shruti[@]}" & jobs+=($!)
-  fetch_files svarupa DewaCodes/svarupa-asr-0.6b-v1-sherpa-onnx-int8 35cd497f7c4c376a49a6ae8df908d3035d145d82 \
-    encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt & jobs+=($!)
 fi
 status=0
 for job in "${jobs[@]}"; do wait "$job" || status=1; done

@@ -1,8 +1,10 @@
 """Shared helper for the checks: reads the simulation and sends plain joint trajectories."""
 import atexit
 import os
+import shutil
 import signal
 import subprocess
+import tempfile
 import threading
 import time
 
@@ -18,6 +20,11 @@ from rcl_interfaces.srv import SetParameters
 from sensor_msgs.msg import JointState
 from tf2_msgs.msg import TFMessage
 from trajectory_msgs.msg import JointTrajectoryPoint
+
+own_memory = None
+if 'VOICE_ARM_MEMORY' not in os.environ:            # a check must not change what the arm learned from you
+    own_memory = os.environ['VOICE_ARM_MEMORY'] = tempfile.mkdtemp(prefix='voice_arm_memory_')
+    atexit.register(shutil.rmtree, own_memory, ignore_errors=True)
 
 from report import report, save_rows  # noqa: F401  (the checks import save_rows from here)
 from voice_arm.arm_client import ArmClient
@@ -137,6 +144,8 @@ def shutdown(probe):
 def finish(probe, results, part=''):
     """Print a pass/fail table and leave with the matching exit code."""
     code = report(results, part)
+    if own_memory:
+        shutil.rmtree(own_memory, ignore_errors=True)
     # Leave directly: tearing down ROS while its background thread runs can crash Python.
     os._exit(code)
 

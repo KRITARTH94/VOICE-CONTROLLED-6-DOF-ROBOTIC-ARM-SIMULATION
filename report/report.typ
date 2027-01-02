@@ -109,7 +109,10 @@ In Gazebo, with blocked scenes of walls, box and cubes:
 == Is reinforcement learning needed here?
 For the path network the cost can be differentiated, so trial and error should not be needed. To be sure, a copy of the network was trained further with trial and error: 12 random variations of each path, scored with the exact collision check and the time of the movement, and the network pulled towards the good ones.
 #let rl = res("path_rl.csv")
-#figure(show-table(rl.first().keys().map(k => k.replace("_", " ")), rl.map(r => r.values())), caption: [Reinforcement learning against plain training with a wider margin, on the 300 frozen problems.])
+#let mid(name, key) = { let v = rl.filter(r => r.training == name).map(r => float(r.at(key))).sorted(); v.at(calc.floor(v.len() / 2)) }
+#figure(show-table(("Training", "seed", "failures with boxes 15 mm bigger, %", "median movement, s", "time for RL, s"), rl.map(r => (r.training, r.seed, r.failures_15mm_percent, r.median_seconds, r.rl_seconds)), columns: (1fr, auto, auto, auto, auto)),
+  caption: [Reinforcement learning against plain training with a wider margin, on the 300 frozen problems.])
+In the middle of three seeds, trial and error changed the failures from #mid("25 mm margin", "failures_15mm_percent")% to #mid("25 mm margin, then RL", "failures_15mm_percent")%. Continuing the plain training with a wider margin gave #mid("25 mm, then 45 mm margin", "failures_15mm_percent")%. Trial and error made the movements a little shorter (#mid("25 mm margin, then RL", "median_seconds") s instead of #mid("25 mm margin", "median_seconds") s), because time was part of its score. So reinforcement learning isn't needed here, and the project doesn't use it for paths.
 
 = Learning a movement
 
@@ -151,10 +154,13 @@ where $C_j = -R$ is the cost that network $j$ expects, $sigma$ their spread, and
 = Understanding speech
 
 == When does somebody speak, and what?
-A tiny ready-made network says for every 32 ms of sound how likely it is speech. A sentence ends after 0.6 s of silence. Two recognisers then turn it into text: Vosk is quick and knows only the commands on its list. If it hears none of them, a small Whisper network @whisper listens to the same sound.
+A tiny ready-made network says for every 32 ms of sound how likely it is speech. A sentence ends after 0.6 s of silence. Two recognisers then turn it into text: Vosk is quick and knows only the commands on its list. If it hears none of them, a second recogniser listens to the same sound: Svarupa, a transducer network that was trained on Indian speech and works on pieces of 1.1 s. Before, this was a small Whisper network @whisper. It is still used if Svarupa isn't downloaded.
 #let engines = res("my_voice_engines.csv")
 #figure(show-table(("Engine", "English", "Hindi", "mixed", "right", "of", "wrong actions", "seconds"), engines.map(r => (r.engine, r.english, r.hindi, r.mixed, r.right, r.of, r.wrong_actions, r.seconds_median))),
-  caption: [45 recordings of one person. What counts is the action that comes out. The program uses `vosk-then-whisper-tiny`.])
+  caption: [45 recordings of one person. What counts is the action that comes out. The program uses `vosk-then-svarupa`. Every engine was judged with the same version of the program.])
+#let live = res("live_engines.csv")
+#figure(show-table(("Engine, live with the moving arm", "understood", "of", "seconds to the movement", "longest"), live.map(r => (r.engine, r.right, r.of, r.seconds_median, r.seconds_longest))),
+  caption: [Six recordings played five times to the running program. The time counts from the end of the speech to the first movement and must stay below 3 s.])
 
 == From text to a plan: three stages
 One list (`data/abilities.json`) describes everything that the arm can do, and each detail with its allowed values. The classifier, the language model, the safety check and the help text all use it. A plan is a list of steps, for example `{"do": "put_at", "cube": "red", "where": "behind", "thing": "blue"}`.

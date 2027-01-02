@@ -1,8 +1,12 @@
 check,result,measured
 "my_voice, vosk",INFO,"31 of 45 right (69%): English 12, Hindi 12, mixed 7; 0 wrong actions; 0.16 s per sentence, longest 0.99 s, plus 0.6 s to notice the end"
-"my_voice, whisper-small-hinglish",INFO,"31 of 45 right (69%): English 8, Hindi 14, mixed 9; 0 wrong actions; 3.19 s per sentence, longest 6.35 s, plus 0.6 s to notice the end"
+"my_voice, whisper-small-hinglish",INFO,"31 of 45 right (69%): English 8, Hindi 14, mixed 9; 1 wrong actions; 3.19 s per sentence, longest 6.35 s, plus 0.6 s to notice the end"
 "my_voice, whisper-small",INFO,"13 of 45 right (29%): English 0, Hindi 9, mixed 4; 3 wrong actions; 4.20 s per sentence, longest 8.55 s, plus 0.6 s to notice the end"
-"my_voice, whisper-tiny-hinglish",INFO,"37 of 45 right (82%): English 13, Hindi 12, mixed 12; 0 wrong actions; 0.74 s per sentence, longest 1.23 s, plus 0.6 s to notice the end"
-"my_voice, vosk-then-whisper-tiny",PASS,"44 of 45 right (98%): English 15, Hindi 15, mixed 14; 0 wrong actions; 0.30 s per sentence, longest 2.77 s, plus 0.6 s to notice the end"
+"my_voice, whisper-tiny-hinglish",INFO,"36 of 45 right (80%): English 12, Hindi 12, mixed 12; 0 wrong actions; 0.74 s per sentence, longest 1.23 s, plus 0.6 s to notice the end"
+"my_voice, shruti-hi",INFO,"31 of 45 right (69%): English 8, Hindi 14, mixed 9; 1 wrong actions; 0.19 s per sentence, longest 4.16 s, plus 0.6 s to notice the end"
+"my_voice, svarupa",INFO,"41 of 45 right (91%): English 13, Hindi 15, mixed 13; 0 wrong actions; 0.50 s per sentence, longest 1.28 s, plus 0.6 s to notice the end"
+"my_voice, vosk-then-whisper-tiny",INFO,"43 of 45 right (96%): English 15, Hindi 14, mixed 14; 0 wrong actions; 0.20 s per sentence, longest 1.88 s, plus 0.6 s to notice the end"
+"my_voice, vosk-then-shruti-hi",INFO,"41 of 45 right (91%): English 15, Hindi 15, mixed 11; 0 wrong actions; 0.18 s per sentence, longest 4.76 s, plus 0.6 s to notice the end"
+"my_voice, vosk-then-svarupa",PASS,"45 of 45 right (100%): English 15, Hindi 15, mixed 15; 0 wrong actions; 0.16 s per sentence, longest 2.68 s, plus 0.6 s to notice the end"
 "my_voice, stop listener",INFO,"2 of 2 stop words heard, 0 false alarms in 43 other sentences "
 threads per engine,INFO,4

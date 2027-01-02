@@ -42,3 +42,21 @@ def test_whisper_only_listens_if_vosk_knows_nothing(vosk, result):
     engine = VoskThen.__new__(VoskThen)
     engine.vosk, engine.second = Says(vosk), Says('whisper')
     assert engine.transcribe(None) == result
+
+
+def test_the_best_engine_that_is_there(tmp_path, monkeypatch):
+    from voice_arm import speech
+    monkeypatch.setattr(speech, 'MODEL_DIR', str(tmp_path))
+    assert speech.best_engine() == 'vosk-then-whisper-tiny'
+    (tmp_path / 'svarupa').mkdir()
+    assert speech.best_engine() == 'vosk-then-svarupa'
+    (tmp_path / speech.MINE).mkdir()
+    assert speech.best_engine() == 'vosk-then-whisper-tiny-mine'
+
+
+def test_which_model_is_second(monkeypatch):
+    from voice_arm import speech
+    monkeypatch.setattr(speech, 'VoskThen', lambda second: second)
+    assert speech.make_engine('vosk-then-whisper-tiny') == 'whisper-tiny-hinglish'
+    assert speech.make_engine('vosk-then-whisper-tiny-mine') == speech.MINE
+    assert speech.make_engine('vosk-then-svarupa') == 'svarupa'
