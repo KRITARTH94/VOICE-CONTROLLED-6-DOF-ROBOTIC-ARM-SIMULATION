@@ -50,3 +50,11 @@ def test_schema_and_help_cover_everything():
 
 def test_command_has_defaults():
     assert Command('wave') == Command('wave', '', (), 1, '')
+
+
+def test_the_readme_shows_every_ability():
+    """If this fails: python scripts/make_command_table.py"""
+    with open(os.path.join(ROOT, 'README.md'), encoding='utf-8') as f:
+        readme = f.read()
+    missing = [row for row in help_table() if f'| {" | ".join(row)} |' not in readme]
+    assert not missing

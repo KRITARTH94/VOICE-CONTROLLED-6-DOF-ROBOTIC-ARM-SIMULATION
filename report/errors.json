@@ -1,0 +1,50 @@
+[
+ {
+  "number": "001",
+  "phase": "9",
+  "summary": "Gazebo's create and remove service sometimes doesn't answer",
+  "state": "fixed"
+ },
+ {
+  "number": "002",
+  "phase": "9",
+  "summary": "Private files were not excluded from git",
+  "state": "fixed"
+ },
+ {
+  "number": "003",
+  "phase": "9",
+  "summary": "Circular import after the planner got the distance estimate",
+  "state": "fixed"
+ },
+ {
+  "number": "004",
+  "phase": "9",
+  "summary": "Some detours took 8.5 s instead of 4 s",
+  "state": "fixed"
+ },
+ {
+  "number": "005",
+  "phase": "9",
+  "summary": "\"The controller did not answer\" for every movement: shared memory of killed programs",
+  "state": "fixed"
+ },
+ {
+  "number": "006",
+  "phase": "9",
+  "summary": "MoveIt saw the carried cube in the wrong place, so free paths were refused",
+  "state": "fixed"
+ },
+ {
+  "number": "007",
+  "phase": "12",
+  "summary": "\"When I say tea time, ...\" failed because of the comma",
+  "state": "fixed"
+ },
+ {
+  "number": "008",
+  "phase": "10",
+  "summary": "The arm could never move again after stopping exactly at a joint limit",
+  "state": "fixed"
+ }
+]

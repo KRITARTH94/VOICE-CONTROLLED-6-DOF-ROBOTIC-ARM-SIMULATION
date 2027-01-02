@@ -117,7 +117,7 @@ def main():
                           f'{curve[-1][2]} wrong actions, before {curve[0][2]}'))
     results.append(('not learned', None, f'{len(refused)} of {corrected} corrections: {len([1 for _, a in refused if 'forget' in a])} of them to protect the frozen tests'))
     lost = memory._lost()
-    results.append(('frozen tests', not lost and len(memory._right_ones() & known) == len(known), f'{len(memory._right_ones())} right now, {len(known)} before, {len(lost)} lost {lost[:3]}'))
+    results.append(('frozen tests', not lost and len(memory._right_ones() & known) == len(known), f'{len(memory._right_ones())} right now, {len(known)} before, {len(lost)} lost{': ' + str(lost[:3]) if lost else ''}'))
     results.append(('one lesson', max(times) < 3, f'{statistics.median(times):.2f} s in the middle, {max(times):.2f} s at most (target 3 s)'))
     results.append(harmful(memory))
     memory.teach_command('tea time', [Command('pick', 'red_cube'), Command('place', 'left')])

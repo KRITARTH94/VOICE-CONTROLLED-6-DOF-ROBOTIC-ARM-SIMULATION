@@ -68,6 +68,58 @@ def obstacle_paths():
     save(figure, 'obstacle_paths.png')
 
 
+def path_times():
+    """How long each planner's movement takes in the same blocked scenes: one dot per scene, and the median."""
+    rows = [r for r in read('path_gazebo.csv') if r['done'] == 'True']
+    names = [('RRTConnect', 'RRTConnect'), ('network', 'network'), ('network, fast', 'network, full speed\nwhere there is room')]
+    figure, axes = plt.subplots(figsize=(7.5, 3.4))
+    for i, (way, _) in enumerate(names):
+        seconds = column([r for r in rows if r['way'] == way], 'seconds')
+        axes.scatter(seconds, np.full(len(seconds), i) + np.linspace(-0.16, 0.16, len(seconds)), s=22, color=BLUE if i else MUTED, alpha=0.6, linewidths=0)
+        middle = np.median(seconds)
+        axes.plot([middle, middle], [i - 0.32, i + 0.32], color=INK, linewidth=2.2)
+        axes.annotate(f'{middle:.2f} s', (middle, i - 0.34), ha='center', va='bottom', color=INK)
+    axes.set(yticks=range(len(names)), yticklabels=[n for _, n in names], xlabel='seconds of movement, measured in Gazebo', xlim=(0, None),
+             ylim=(len(names) - 0.5, -0.7), title='The same 24 blocked scenes (line: median)')
+    axes.grid(axis='y', visible=False)
+    save(figure, 'path_times.png')
+
+
+def push_learning():
+    """Error on pushes that were never practised, against the number of tries."""
+    rows = read('push_learning_side.csv')
+    figure, axes = plt.subplots(figsize=(7.5, 4))
+    seeds = sorted({r['seed'] for r in rows})
+    curves = {}
+    for i, seed in enumerate(seeds):
+        mine = [r for r in rows if r['seed'] == seed]
+        curves[seed] = column(mine, 'median_mm')
+        axes.plot(column(mine, 'tries'), curves[seed], color=BLUE, alpha=0.4, linewidth=1.4, marker='o', markersize=4,
+                  label='each random seed' if i == 0 else None)
+    if len({len(c) for c in curves.values()}) == 1:
+        axes.plot(column([r for r in rows if r['seed'] == seeds[0]], 'tries'), np.median(list(curves.values()), axis=0), color=BLUE,
+                  linewidth=2.8, label='middle seed')
+    axes.axhline(6, color=ORANGE, linewidth=1.5, linestyle='--', label='target 6 mm')
+    axes.set(xlabel='tries so far', ylabel='median error (mm)', ylim=(0, None), title='Pushing the box: 10 pushes that were never practised')
+    axes.legend(frameon=False)
+    save(figure, 'push_learning.png')
+
+
+def learning_over_time():
+    """Sentences that were never corrected, against the number of corrections of others."""
+    rows = read('learning_over_time.csv')
+    figure, axes = plt.subplots(figsize=(7.5, 4))
+    for name, colour, label in (('right', BLUE, 'understood'), ('refused', MUTED, 'not understood'), ('wrong_action', ORANGE, 'wrong action')):
+        share = 100 * column(rows, name) / column(rows, 'of')
+        axes.plot(column(rows, 'corrections'), share, color=colour, linewidth=2.4)
+        axes.annotate(label, (column(rows, 'corrections')[-1], share[-1]), xytext=(6, 0), textcoords='offset points', va='center', color=colour)
+    axes.axhline(60, color=INK, linewidth=1, linestyle=':')
+    axes.annotate('target 60%', (1, 60), xycoords=('axes fraction', 'data'), xytext=(-2, 5), textcoords='offset points', ha='right', color=MUTED)
+    axes.set(xlabel='corrected sentences', ylabel='share of 120 other sentences (%)', ylim=(0, 100), xlim=(0, column(rows, 'corrections')[-1] * 1.32),
+             title='Other ways to say the same, never corrected')
+    save(figure, 'learning_over_time.png')
+
+
 def dot_errors(filename, output, title, limit):
     """One dot per target, with the allowed error as a line."""
     rows = read(filename)
@@ -80,9 +132,11 @@ def dot_errors(filename, output, title, limit):
     save(figure, output)
 
 
-
 if __name__ == '__main__':
     learning_curves()
     obstacle_paths()
     dot_errors('random_targets.csv', 'random_targets.png', 'Distance to 30 random targets', 5)
     dot_errors('new_end_points.csv', 'new_end_points.png', 'Learned skill sent to 10 new end points', 5)
+    path_times()
+    push_learning()
+    learning_over_time()

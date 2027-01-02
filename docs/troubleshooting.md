@@ -69,6 +69,20 @@ First look in `logs/`. The simulation writes to `logs/sim.log`, each check to it
 | A recording ended up to 2 mm early | Fixed: "save it" waits until the arm stands still |
 | `That path would hit something.` | This is the safety check, not a fault. Say "practise ..." or take the object away |
 
+## Learning from you, and free speech
+
+| Problem | Fix |
+|---|---|
+| It learned something wrong | Say "galat" or "wrong", then say it right. Or delete the line in `memory/sentences.jsonl` and start again. "Forget my data" deletes everything |
+| `I did not learn that, because then I would forget other things.` | The lesson would have made a known sentence worse. Use other words, or make a command of your own: "when I say ..., ..." |
+| `I work without the language model.` | The file `models/qwen3.5-2b/model.gguf` is missing. Run `bash scripts/download_models.sh` (1.3 GB), or ignore it: all other sentences work |
+| The language model is slow or the computer is small | Start with `ros2 run voice_arm voice_node --no-llm` |
+| `That path would hit something.` for every push | Fixed: MoveIt saw the box at its old place, and with little tilt the last arm link touched it first ([decisions](decisions.md)) |
+| Every movement was refused after the arm had stopped at a joint limit | Fixed, see [error 008](errors/008-stuck-at-a-joint-limit.md) |
+| `The controller did not answer` for every movement after a crash | Fixed: `scripts/sim.sh` cleans the shared memory of killed programs ([error 005](errors/005-stale-shared-memory.md)) |
+
+All errors that came up since phase 9, with cause and proof, are in [errors/](errors/README.md).
+
 ## The original robot model
 
 The SolidWorks export had seven faults, for example an arm hanging upside down and only five moving joints. They are

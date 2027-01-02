@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Runs every check and writes results/summary.md. Takes about 15 minutes.
+# Runs every check and writes results/summary.md. Takes about an hour.
 #   scripts/run_checks.sh            all of them
 #   scripts/run_checks.sh offline    only those that need no simulation (1 minute)
 #   scripts/run_checks.sh sim        only those with the simulation
-#   scripts/run_checks.sh demo       the scripted demo without window, 3 times in a row
+#   scripts/run_checks.sh demo       both scripted demos without window, 3 times in a row
 cd "$(dirname "$0")/.."
 source env.sh
 mkdir -p logs results/checks
@@ -23,15 +23,19 @@ tests() {
 }
 
 if [ "$1" = demo ]; then
-  good=0
-  for i in 1 2 3; do
-    run "demo_$i" ./run_demo.sh --headless --no-mic --scripted && good=$((good + 1))
-    grep "steps right" "logs/demo_$i.log"
+  echo 'check,result,measured' > results/checks/demo.csv
+  for kind in "basics:scripted demo" "scripted:demo with free sentences"; do
+    good=0
+    for i in 1 2 3; do
+      run "demo_${kind%%:*}_$i" ./run_demo.sh --headless --no-mic --"${kind%%:*}" && good=$((good + 1))
+      grep "steps right" "logs/demo_${kind%%:*}_$i.log"
+    done
+    printf '%s 3 times,%s,%s of 3 runs without a failure\n' "${kind#*:}" \
+      "$([ $good = 3 ] && echo PASS || echo FAIL)" "$good" >> results/checks/demo.csv
+    [ $good = 3 ] || failed=1
   done
-  printf 'check,result,measured\nscripted demo 3 times without window,%s,%s of 3 runs without a failure\n' \
-    "$([ $good = 3 ] && echo PASS || echo FAIL)" "$good" > results/checks/demo.csv
   python scripts/make_summary.py
-  [ $good = 3 ]; exit
+  exit $failed
 fi
 
 if [ "$1" != sim ]; then                    # independent of each other, so all at once
@@ -41,6 +45,10 @@ if [ "$1" != sim ]; then                    # independent of each other, so all 
   run check_understanding python checks/check_understanding.py & jobs+=($!)
   run learning_curves python checks/learning_curves.py & jobs+=($!)
   for job in "${jobs[@]}"; do wait "$job" || failed=1; done
+  run check_learning_over_time python checks/check_learning_over_time.py || failed=1
+  # The exact collision check needs the training packages, the language model its file of 1.3 GB.
+  python -c 'import torch, fcl' 2> /dev/null && { run check_path_net python checks/check_path_net.py || failed=1; }
+  [ -f models/qwen3.5-2b/model.gguf ] && { run check_free_speech python checks/check_free_speech.py || failed=1; }
   run check_unrelated_speech python checks/check_unrelated_speech.py || failed=1
   run check_stop_words python checks/check_stop_words.py || failed=1      # by itself: it uses six cores
 fi
@@ -57,6 +65,9 @@ if [ "$1" != offline ]; then                # one after another: there is only o
     sleep 3
     run "$name" python "checks/$name.py" || failed=1
   done
+  for name in check_table_tasks check_adapt check_path_gazebo; do sleep 3; run "$name" python "checks/$name.py" || failed=1; done
+  run check_push_side python checks/check_push.py side || failed=1
+  [ -f models/qwen3.5-2b/model.gguf ] && { run check_llm_live python checks/check_llm_live.py || failed=1; }
   for part in shapes walls; do run "check_new_actions_$part" python checks/check_new_actions.py $part || failed=1; done
 fi
 python scripts/make_plots.py > logs/plots.log 2>&1 || { echo "FAILED  plots (logs/plots.log)"; failed=1; }

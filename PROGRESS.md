@@ -1,12 +1,24 @@
 # Progress
 
-## Phase 9: A neural network that plans the path (IN PROGRESS)
+## Phases 9 to 13: learning (IN PROGRESS)
 
-**Next step:** read `logs/check_path_gazebo.log` (fourth run, after error 006), stop the simulation, run `python training/rl_paths.py`, add the checks to `scripts/run_checks.sh`. Then phase 10 (push). Phase 11 is already begun: `abilities.json`, the new abilities and their check `check_table_tasks.py` are done; still missing: the language model, more speech engines.
+**Next step:** wait for `training/learn_push.py side 80 --resume` (`logs/learn_push_side.log`), remove the row with `"result": null` from
+`trained/push_tries.jsonl`, then `checks/check_push.py side` and `checks/check_adapt.py` with the simulation, then front and cube.
+Without the simulation: `training/rl_paths.py`, `checks/check_free_speech.py` (language model), `checks/compare_engines.py`,
+`scripts/train_voice.sh --test`. At the end both demos, all checks, fresh clone, report, tag v0.2.
 
-- Network trained with 3 seeds and built into `planner.py`: 99.7% of 300 unseen blocked problems with boxes 10 mm bigger (worst seed 99.3%).
+### Phase 9: A neural network that plans the path
 
-- Done first: Gazebo requests are repeated up to 4 times; every refused movement and every error of a node is written to `logs/errors/`.
+- 3 seeds, built into `planner.py`: 99.7% of 300 unseen blocked problems with boxes 10 mm bigger (worst seed 99.3%), 0.5 ms per plan.
+  Median movement 1.95 s, "up and over" 3.26 s. With the boxes of another problem only 61.3% are free, so it really looks at them.
+- Gazebo, 24 blocked scenes: all done, median 2.78 s against 4.47 s with RRTConnect (62%, target 75%), nothing moved more than 0.02 mm.
+  At full speed where there is room 2.02 s. Carrying a cube 10 of 10, 1.87 s against 4.75 s. Random weights: 6 of 6 arrive.
+- Requests to Gazebo are repeated up to 4 times; every refused movement and every error of a node is written to `logs/errors/`.
+
+### Phase 12: Learning from every command
+
+- `checks/check_learning_over_time.py`, third attempt: 84 of 120 other ways to say it work (70%, target 60%; 32 before). First attempt 51%,
+  second 70% but one harmful lesson was accepted. Frozen tests 443 right, 441 before. One lesson takes 1.44 s, 2.84 s at most.
 
 ## Phase 1: Check the VM and install (PASSED)
 

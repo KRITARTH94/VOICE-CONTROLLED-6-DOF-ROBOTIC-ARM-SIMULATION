@@ -232,14 +232,45 @@ if len(skill.versions) > 1:
 END
 ```
 
-**Add a new name:** add one word to `SKILL_NAMES` in `src/voice_arm/voice_arm/commands.py`. Choose a word that sounds
-unlike the commands. A test allows 14 to 16 names, because a longer list is harder to tell apart by ear; there are 15
-now.
+**Names:** any name works, unless it already means something else to the arm ("stop", "red", "left"). `names.py` decides that.
+If Vosk doesn't know the word, Whisper listens to it, which takes a little longer.
 
 `skills/` is not on GitHub. To use a movement on another computer, copy its file into `skills/` there.
 
 **Test:** `scripts/run_tests.sh`, then `checks/check_voice_learning.py` with the simulated arm. The checks use an
 empty skills folder of their own, so they don't touch yours.
+
+## Add an ability
+
+1. Describe it in `data/abilities.json`: its name, details with the allowed values, and how people say it. The language model and the
+   help text read this list.
+2. `abilities.py`: turn the step into a command (`to_command`) and back (`to_step`).
+3. `motion_node.py` or `table_tasks.py`: do it. Plan with `self.planner`, never send a path that wasn't checked.
+4. `understand.py`: read its details, and add example sentences as shown above. `replies.py`: describe it, also in Hindi.
+5. `scripts/run_tests.sh`. A test makes sure that every ability can be described, translated and turned back.
+
+## Train the path network again
+
+```bash
+scripts/setup_venv.sh train      # once: PyTorch for the processor, and the exact collision check
+scripts/train_paths.sh           # hours, not minutes. Don't run the simulation meanwhile
+python checks/check_path_net.py
+```
+It also practises on the problems that it missed on your table (`memory/missed_paths.jsonl`).
+
+## Practise pushing again
+
+Needed after a change of the gripper, the box or the friction. Delete `trained/push_tries.jsonl` first, because old tries would be wrong.
+
+```bash
+scripts/sim.sh start voice_arm arm.launch.py gui:=false skills:=false
+python training/learn_push.py side 80       # about 90 minutes for 3 random seeds; --resume goes on after a crash
+python checks/check_push.py side
+```
+
+## Train the recognition on your voice
+
+`scripts/train_voice.sh` works once 100 recordings are in `memory/sounds`. `scripts/train_voice.sh --test` tries it with computer voices.
 
 ## Save your change
 

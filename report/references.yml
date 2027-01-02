@@ -1,0 +1,52 @@
+dmp:
+  type: article
+  title: "Dynamical Movement Primitives: Learning Attractor Models for Motor Behaviors"
+  author: ["Ijspeert, Auke Jan", "Nakanishi, Jun", "Hoffmann, Heiko", "Pastor, Peter", "Schaal, Stefan"]
+  date: 2013
+  parent: {type: periodical, title: Neural Computation}
+  serial-number: {doi: "10.1162/NECO_a_00393"}
+pi2paper:
+  type: article
+  title: "A Generalized Path Integral Control Approach to Reinforcement Learning"
+  author: ["Theodorou, Evangelos", "Buchli, Jonas", "Schaal, Stefan"]
+  date: 2010
+  page-range: 3137-3181
+  parent: {type: periodical, title: Journal of Machine Learning Research, volume: 11}
+rrt:
+  type: article
+  title: "RRT-Connect: An Efficient Approach to Single-Query Path Planning"
+  author: ["Kuffner, James J.", "LaValle, Steven M."]
+  date: 2000
+  parent: {type: proceedings, title: IEEE International Conference on Robotics and Automation}
+  serial-number: {doi: "10.1109/ROBOT.2000.844730"}
+totg:
+  type: article
+  title: "Time-Optimal Trajectory Generation for Path Following with Bounded Acceleration and Velocity"
+  author: ["Kunz, Tobias", "Stilman, Mike"]
+  date: 2012
+  parent: {type: proceedings, title: "Robotics: Science and Systems VIII"}
+  serial-number: {doi: "10.15607/RSS.2012.VIII.027"}
+deepsets:
+  type: article
+  title: "Deep Sets"
+  author: ["Zaheer, Manzil", "Kottur, Satwik", "Ravanbakhsh, Siamak", "Poczos, Barnabas", "Salakhutdinov, Ruslan", "Smola, Alexander"]
+  date: 2017
+  parent: {type: repository, title: "arXiv:1703.06114"}
+whisper:
+  type: article
+  title: "Robust Speech Recognition via Large-Scale Weak Supervision"
+  author: ["Radford, Alec", "Kim, Jong Wook", "Xu, Tao", "Brockman, Greg", "McLeavey, Christine", "Sutskever, Ilya"]
+  date: 2022
+  parent: {type: repository, title: "arXiv:2212.04356"}
+thompson:
+  type: article
+  title: "A Tutorial on Thompson Sampling"
+  author: ["Russo, Daniel", "Van Roy, Benjamin", "Kazerouni, Abbas", "Osband, Ian", "Wen, Zheng"]
+  date: 2017
+  parent: {type: repository, title: "arXiv:1707.02038"}
+e5:
+  type: article
+  title: "Text Embeddings by Weakly-Supervised Contrastive Pre-training"
+  author: ["Wang, Liang", "Yang, Nan", "Huang, Xiaolong", "Jiao, Binxing", "Yang, Linjun", "Jiang, Daxin", "Majumder, Rangan", "Wei, Furu"]
+  date: 2022
+  parent: {type: repository, title: "arXiv:2212.03533"}
