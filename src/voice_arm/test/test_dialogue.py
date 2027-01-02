@@ -172,3 +172,25 @@ def test_forget_my_data_asks_first(talk):
     assert t.memory.sentences
     t('yes')
     assert t.memory.sentences == []
+
+
+def test_questions_are_also_asked_in_hindi():
+    from voice_arm.replies import in_hindi
+    for text, hindi in (('Did you mean: pick up the red cube, then put it down on the left?', 'लाल डिब्बा उठाना, फिर बाएँ रखना'),
+                        ('Did you mean: put the red cube 10 cm behind the blue cube?', 'लाल डिब्बे को नीले डिब्बे के पीछे रखना, 10 सेंटीमीटर'),
+                        ('Did you mean: wave, 3 times?', '3 बार हाथ हिलाना')):
+        assert hindi in in_hindi(text), in_hindi(text)
+
+
+def test_the_sound_is_kept_unless_it_was_wrong(talk):
+    import glob
+    import numpy as np
+    t, sound = talk(), np.zeros(1600, np.int16)
+    t.assistant.hear('move left', sound)
+    t.assistant.wait_idle(5)
+    t('move up')
+    assert len(glob.glob(t.memory.folder + '/sounds/*.wav')) == 1
+    t.assistant.hear('move right', sound)
+    t.assistant.wait_idle(5)
+    t('wrong')
+    assert len(glob.glob(t.memory.folder + '/sounds/*.wav')) == 1

@@ -70,4 +70,4 @@ class Ears:
                 return
             if number == self.round:
                 self.times.append((ended, time.monotonic(), text))
-                self.assistant.hear(text)
+                self.assistant.hear(text, sound)

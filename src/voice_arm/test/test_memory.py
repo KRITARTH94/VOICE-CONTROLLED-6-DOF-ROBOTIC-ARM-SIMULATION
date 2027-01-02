@@ -40,7 +40,8 @@ def test_it_survives_a_restart_and_can_be_forgotten(memory):
 
 @pytest.mark.parametrize('sentence, plan', [
     ('stop', [RED]), ('ruko', [RED]), ('pick up the red cube', [BLUE]), ('laal dibba uthao', [BLUE]),
-    ('move left', [Command('move_by', '', (0, -0.05, 0))])])
+    ('move left', [Command('move_by', '', (0, -0.05, 0))]), ('open the gripper', [Command('gripper', 'close')]),
+    ('zara haath khol dena', [Command('gripper', 'close')]), ('be quicker', [Command('set_speed', 'slower')])])
 def test_harmful_lessons_are_refused(memory, sentence, plan):
     before = commands(sentence)
     with pytest.raises(Refused):

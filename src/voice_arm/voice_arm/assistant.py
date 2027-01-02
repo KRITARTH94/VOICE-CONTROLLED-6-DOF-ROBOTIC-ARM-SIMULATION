@@ -90,6 +90,7 @@ class Assistant:
             todo = question.yes if answer else question.no or [Job('nothing', lambda: (True, question.answer))]
             return self._queue(sentence, todo, hindi)
         if self.memory:
+            self._keep_sound(dialogue.says_wrong(words) is not None)
             if dialogue.says_forget_data(words):
                 return self._queue(sentence, [Job('ask first', self._ask_to_forget)], hindi)
             rest = dialogue.says_wrong(words)
@@ -97,12 +98,18 @@ class Assistant:
                 return self._wrong(sentence, rest, hindi)
         return self._understand(Sentence(sentence, self.clock(), sound=sound), words, hindi)
 
+    def _keep_sound(self, wrong):
+        """The last sentence was carried out, and this one doesn't say that it was wrong. So its sound is a good example."""
+        latest = self.latest
+        if latest and latest.sound is not None:
+            if not wrong:
+                self.memory.keep_sound(latest.sound, latest.text)
+            latest.sound = None
+
     def _understand(self, heard, words, hindi):
         try:
-            commands = self.memory.recall(heard.text) if self.memory else None
-            if commands is None:
-                understood = understand(heard.text)
-                commands, hindi = understood.commands, understood.hindi
+            understood = (self.memory.understand if self.memory else understand)(heard.text)
+            commands, hindi = understood.commands, understood.hindi
             if commands[0].action == 'remember':
                 return self._queue(heard.text, [self._new_command(commands[0])], hindi)
             commands = self._with_repeats(commands)

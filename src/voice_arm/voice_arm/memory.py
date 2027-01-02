@@ -23,12 +23,13 @@ from .abilities import check, to_command, to_step
 from .commands import Command, Unclear
 from .intent import IntentModel, simplify, stored_model, use_model
 from .notation import expected
-from .understand import fold_name, parse, read_commands, says_stop, understand
+from .understand import is_hindi, NO_NUMBERS, parse, read_commands, says_stop, understand, Understood
 from .words import DATA, FILLER, split_words, Word, word_list
 
 HERE = os.environ.get('VOICE_ARM_DIR', '.')
 LIBRARY = os.path.join(HERE, 'trained', 'plans.jsonl')
 TESTS = 'typed', 'appendix', 'free'
+CLOSE, MOST_WORDS = 0.55, 9      # how alike a sentence and a lesson must be (0 to 1); longer sentences say too much else
 COUNTS = 5.0                    # how much more a sentence of yours counts than one that came with the program
 # Kind of command in the classifier for each action. Plans with several steps are remembered word for word only.
 INTENTS = {'go_to_pose home': 'home', 'go_to_pose upright': 'upright', 'go_to_pose previous': 'previous', 'move_by': 'move', 'move_joint': 'turn',
@@ -37,6 +38,11 @@ INTENTS = {'go_to_pose home': 'home', 'go_to_pose upright': 'upright', 'go_to_po
            **{a: a for a in ('pick', 'place', 'stack', 'wave', 'draw', 'repeat', 'help', 'learn', 'save', 'forget', 'do', 'practise', 'put_at',
                              'swap', 'tower', 'line_up', 'push', 'refine')}, 'point_at': 'point'}
 COLOURS = ('red', 'green', 'blue')
+
+
+# A word that can never mean this command.
+OPPOSITES = {('gripper', 'open'): 'close', ('gripper', 'close'): 'open', ('set_speed', 'faster'): 'slow', ('set_speed', 'slower'): 'fast',
+             ('wall', 'add'): 'remove'}
 
 
 class Refused(Unclear):
@@ -73,6 +79,7 @@ class Memory:
     def __init__(self, folder=None):
         self.folder = folder or os.environ.get('VOICE_ARM_MEMORY') or os.path.join(HERE, 'memory')
         self.lock, self.examples, self.known, self.library = threading.RLock(), None, None, None
+        self.fixed, self.lessons = None, None
         self._read()
         self._apply_words()
         if self.sentences:
@@ -126,6 +133,46 @@ class Memory:
         steps = self.commands.get(key) or next((s['plan'] for s in reversed(self.sentences) if s['key'] == key), None)
         return [to_command(check(step)) for step in steps] if steps else None
 
+    def understand(self, sentence):
+        """Everything together: your own words first, then the rules, then the nearest lesson. Raises Unclear."""
+        commands = self.recall(sentence)
+        if commands:
+            return Understood(commands, is_hindi(split_words(sentence)))
+        try:
+            return understand(sentence)
+        except Unclear as reason:
+            commands = self.nearest(sentence)
+            if commands is None:
+                raise
+            return Understood(commands, reason.hindi)
+
+    def nearest(self, sentence):
+        """The plan of the lesson that is most like this sentence, or None. Only asked if the rules refuse the sentence.
+
+        "say hi to my mum" is close to the lesson "say hi to my friends". Every colour, direction, number and "not"
+        must agree with the plan, so that a lesson about red is never used for blue."""
+        words = [w for w in split_words(sentence) if w.text not in FILLER]
+        if not self.sentences or not words or says_stop(words) or len(words) > MOST_WORDS:
+            return None
+        if any(w.get('flag') == 'negation' or w.get('unit') or w.get('number') and w.text not in NO_NUMBERS or w.text.isdigit() for w in words):
+            return None                         # "not", and numbers that a lesson can't know
+        vectorizer = stored_model().pipeline.steps[0][1]
+        with self.lock:
+            if self.lessons is None or self.lessons.shape[0] != len(self.sentences):
+                self.lessons = vectorizer.transform([simplify([w for w in split_words(s['sentence']) if w.text not in FILLER])
+                                                     for s in self.sentences])
+            near = np.asarray((self.lessons @ vectorizer.transform([simplify(words)]).T).todense()).ravel()
+            for i in np.argsort(-near):
+                if near[i] < CLOSE:
+                    return None
+                commands = [to_command(check(step)) for step in self.sentences[i]['plan']]
+                wanted = details_of(commands)
+                said = {kind: {w.get(kind) for w in words} - {None} for kind in wanted}
+                if all(said[kind] <= set(wanted[kind]) for kind in wanted) and not any(w.get('other_colour') for w in words) \
+                        and set(wanted['colour']) <= said['colour']:
+                    return commands
+        return None
+
     def similar(self, sentence, count=8):
         """The sentences most like this one, each with its steps: examples for the language model. Yours count first."""
         with self.lock:
@@ -167,13 +214,13 @@ class Memory:
         return bool(words) and not says_stop(words)
 
     def keep_sound(self, samples, sentence):
-        """The sound of a sentence that you confirmed, for scripts/train_voice.sh. 16000 samples a second."""
+        """The sound of a sentence that you confirmed, for scripts/train_voice.sh. 16 bit, 16000 samples a second."""
         folder = self._path('sounds')
         os.makedirs(folder, exist_ok=True)
         name = time.strftime('%Y%m%d-%H%M%S-') + f'{time.time_ns() % 1000000:06d}'
         with wave.open(os.path.join(folder, name + '.wav'), 'wb') as f:
             f.setparams((1, 2, 16000, 0, 'NONE', ''))
-            f.writeframes((np.clip(np.asarray(samples, float), -1, 1) * 32767).astype('<i2').tobytes())
+            f.writeframes(np.asarray(samples, '<i2').tobytes())
         with open(os.path.join(folder, 'sentences.jsonl'), 'a', encoding='utf-8') as f:
             f.write(json.dumps({'file': name + '.wav', 'sentence': sentence}, ensure_ascii=False) + '\n')
 
@@ -205,6 +252,9 @@ class Memory:
         if any(c.action in ('stop', 'remember') for c in commands):
             raise Refused('I cannot learn that.')
         self._must_not_contradict(words, commands)
+        fixed = self._came_with_the_program().get(plain(words))
+        if fixed and [to_command(s) for s in fixed] != list(commands):
+            raise Refused('That already means something. I do not change it.')
         with self.lock:
             before = self.sentences, dict(self.words)
             self._prepare()
@@ -233,6 +283,17 @@ class Memory:
             said = {w.get(kind) for w in words if w.get(kind)}
             if said and wanted[kind] and not said & set(wanted[kind]):
                 raise Refused(f'You said {sorted(said)[0]}. I do not learn that it means {wanted[kind][0]}.')
+        flags = {w.get('flag') for w in words}
+        for command in commands:
+            for (action, target), word in OPPOSITES.items():
+                if command.action == action and command.target.startswith(target) and word in flags:
+                    raise Refused(f'You said {word}. I do not learn that it means the opposite.')
+
+    def _came_with_the_program(self):
+        """{sentence: plan} of the examples. These never change."""
+        if self.fixed is None:
+            self.fixed = {plain(split_words(s)): steps for s, steps in self._library()}
+        return self.fixed
 
     def _new_words(self, words, commands):
         """One unknown word and one missing detail belong together: crimson means red.
@@ -258,6 +319,12 @@ class Memory:
         for word, (kind, _) in self.words.items():
             word_list().entries.get(word, {}).pop(kind, None)
 
+    def warm_up(self):
+        """Load everything that the first lesson needs, while nobody waits."""
+        self._prepare()
+        self.similar('go home')
+        self._came_with_the_program()
+
     def _prepare(self):
         """The examples that came with the program as numbers. Once, about 3 seconds; the assistant does it while it starts."""
         with self.lock:
@@ -274,6 +341,7 @@ class Memory:
         import scipy.sparse
         from sklearn.pipeline import make_pipeline
         self._prepare()
+        self.lessons = None
         mine = [(intent_of([to_command(s) for s in row['plan']]), split_words(row['sentence'])) for row in self.sentences]
         mine = [(i, ws) for i, ws in mine if i]
         if not mine:
@@ -305,7 +373,7 @@ class Memory:
         out = set()
         for sentence, wanted in self._tests():
             try:
-                right = understand(sentence).commands == wanted
+                right = self.understand(sentence).commands == wanted
             except Unclear:
                 right = wanted is None
             if right:

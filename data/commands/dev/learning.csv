@@ -1,0 +1,39 @@
+sentence,expected,other,another
+snatch the ruby cube,pick red_cube,snatch the ruby one,please snatch that ruby block
+bag the sapphire cube,pick blue_cube,bag me the sapphire one,bag the sapphire block quickly
+plonk it on the left,place left,plonk that down on the left,plonk it over to the left
+chuck it on the right,place right,chuck that on the right side,now chuck it on the right
+spread your claws,gripper open,spread the claws,spread your claws wide
+clench,gripper close,clench it,clench your claws
+return to base,go_to_pose home,return to your base,now return to base
+go back to sleep,go_to_pose home,you can go to sleep,go to sleep now
+on your feet,go_to_pose upright,get on your feet,up on your feet
+give everyone a hello,wave,give my brother a hello,hello to everyone
+step on it,set_speed faster,come on step on it,step on it a bit
+put your foot down,set_speed faster,put the foot down,put your foot down please
+easy tiger,set_speed slower,easy easy tiger,easy there tiger
+another round,repeat,another round please,one more round
+block the middle,wall add middle,block off the middle,please block the middle
+clear the blockade,wall remove,clear away the blockade,the blockade must go
+what is your job,help,tell me what your job is,what is your job here
+make a skyscraper,tower,build me a skyscraper,a skyscraper please
+make a train,line_up,make a train of cubes,make them into a train
+trace a loop,draw circle,trace a loop in the air,trace me a loop
+what is in your claws,answer holding,is there something in your claws,tell me what is in your claws
+genda rang ka dibba uthao,pick red_cube,genda rang wala uthao,zara genda rang ka dibba uthana
+mor rang ka dibba uthao,pick blue_cube,mor rang wala pakdo,woh mor rang ka dibba utha lo
+panja kholo,gripper open,apna panja kholo,zara panja khol do
+panja kaso,gripper close,apna panja kaso,panja kas lo
+ghar laut jao,go_to_pose home,wapas ghar laut jao,ab ghar laut jao
+so jao,go_to_pose home,ab so jao,chalo so jao
+seena taan ke raho,go_to_pose upright,seena taan lo,apna seena taan ke raho
+sabko namaskar bolo,wave,namaskar bolo sabko,papa ko namaskar bolo
+gaadi bhagao,set_speed faster,zara gaadi bhagao,ab gaadi bhagao
+haule haule,set_speed slower,zara haule haule,haule haule karo
+phir wahi kahani,repeat,wahi kahani phir se,phir wahi kahani karo
+parda hatao,wall remove,parda hata do,woh parda hatao
+beech mein parda lagao,wall add middle,beech mein ek parda lagao,parda laga do beech mein
+minar khadi karo,tower,ek minar khadi karo,minar khadi kar do
+rail gaadi banao,line_up,dibbon ki rail gaadi banao,rail gaadi bana do
+तंबू हटाओ,wall remove,तंबू हटा दो,वो तंबू हटाओ
+जम्हाई लो,gripper open,एक जम्हाई लो,ज़रा जम्हाई ले लो

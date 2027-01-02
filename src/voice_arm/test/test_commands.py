@@ -73,14 +73,16 @@ def test_unknown_words_are_left_out():
 def message_texts():
     """Every sentence the programs can answer, read from their source code."""
     folder = os.path.dirname(voice_arm.assistant.__file__)
-    for name in ('understand', 'pick_place', 'planner', 'path_check', 'table', 'motion_node', 'skill_node', 'shapes', 'abilities', 'table_tasks', 'refine'):
+    for name in ('understand', 'pick_place', 'planner', 'path_check', 'table', 'motion_node', 'skill_node', 'shapes', 'abilities', 'table_tasks', 'refine', 'memory', 'assistant'):
         with open(os.path.join(folder, name + '.py')) as f:
             tree = ast.parse(f.read())
         for node in ast.walk(tree):
-            if isinstance(node, ast.Call) and getattr(node.func, 'id', '') in ('MotionError', 'Unclear', 'need'):
+            if isinstance(node, ast.Call) and getattr(node.func, 'id', '') in ('MotionError', 'Unclear', 'Refused', 'need'):
                 texts = node.args[-1:]
             elif isinstance(node, ast.Return) and node.value is not None:
-                texts = [node.value]
+                texts = node.value.elts[-1:] if isinstance(node.value, ast.Tuple) else [node.value]
+            elif isinstance(node, ast.Call) and getattr(node.func, 'attr', '') in ('_ask', '_show'):
+                texts = [a for a in node.args if isinstance(a, (ast.JoinedStr, ast.Constant))]
             else:
                 continue
             for text in texts:

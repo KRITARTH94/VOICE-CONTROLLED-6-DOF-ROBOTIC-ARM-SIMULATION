@@ -201,6 +201,24 @@ HINDI = [(re.compile(pattern), hindi) for pattern, hindi in [
     ('I cannot push it like that\\.|I cannot reach that\\.', 'मैं उसे ऐसे नहीं धकेल सकता।'),
     (f'The {C} does not stand alone on the table\\.', '{0} मेज़ पर अकेला नहीं है।'),
     (f'The ({C}|box|wall) would be too far away there\\.', '{0} वहाँ बहुत दूर हो जाएगा।'),
+    # the conversation
+    ('Did you mean: (?P<plan>.+)\\?', 'क्या आपका मतलब है: {plan}?'),
+    ("Should '(.+)' mean: (?P<plan>.+)\\?", "क्या '{0}' का मतलब है: {plan}?"),
+    ('Okay\\. (.+) means: (?P<plan>.+)\\.', 'ठीक है। {0} का मतलब है: {plan}।'),
+    ('I learned that\\.(.*)', 'मैंने सीख लिया।'),
+    ('Sorry\\. What did you mean\\?', 'माफ़ कीजिए। आपका क्या मतलब था?'),
+    ('I have deleted everything that I learned from you\\.', 'आपसे जो भी सीखा था, सब मिटा दिया।'),
+    ('Shall I really delete everything that I learned from you\\?', 'क्या मैं सच में वह सब मिटा दूँ जो आपसे सीखा है?'),
+    ('Okay\\. I delete nothing\\.', 'ठीक है। मैं कुछ नहीं मिटाता।'),
+    ('Okay\\. Please say it in other words\\.', 'ठीक है। कृपया दूसरे शब्दों में कहिए।'),
+    ('That already means something.*', 'इसका पहले से एक मतलब है।'),
+    ('I did not learn that, because.*', 'यह मैंने नहीं सीखा, वरना मैं दूसरी बातें भूल जाता।'),
+    ('I cannot learn that\\.', 'यह मैं नहीं सीख सकता।'),
+    ('That sounds like stop\\..*', 'यह रुकने जैसा सुनाई देता है। रुको का मतलब हमेशा रुको है।'),
+    ('That name is too short\\..*', 'यह नाम बहुत छोटा है। कोई दूसरा नाम दीजिए।'),
+    ('You said (.+?)\\. I do not learn.*', 'आपने {0} कहा। उल्टा मतलब मैं नहीं सीखता।'),
+    ('I did this: (?P<plan>.+)\\.', 'मैंने यह किया: {plan}।'),
+    ('I have not done anything yet\\.', 'मैंने अभी कुछ नहीं किया।'),
     # learning
     ('I cannot do it any faster\\.', 'इससे तेज़ नहीं हो सकता।'),
     ('I can make it bigger.*', 'मैं इसे बड़ा, छोटा, ऊँचा, नीचा, तेज़ या धीमा कर सकता हूँ।'),
@@ -228,6 +246,50 @@ HINDI = [(re.compile(pattern), hindi) for pattern, hindi in [
 ]]
 
 
+# What `describe` says -> Hindi, for questions such as "Did you mean: ...?"
+X = '(red cube|green cube|blue cube|box|wall left|wall middle|wall right|wall)'
+PLANS = [(re.compile(pattern), hindi) for pattern, hindi in [
+    ('go home', 'घर जाना'), ('stand upright', 'सीधा खड़ा होना'), ('go back to where I was', 'पिछली जगह पर जाना'),
+    ('move (\\w+) and (\\w+) (.+) cm', '{2} सेंटीमीटर {0} और {1} जाना'), ('move (\\w+) (.+) cm', '{1} सेंटीमीटर {0} जाना'),
+    ('turn the (\\w+) (\\w+) (.+) degrees', '{0} को {2} डिग्री {1} घुमाना'),
+    ('pick up the (.+ cube)', '{0} उठाना'), ('put it down', 'नीचे रखना'), ('put it down in the middle', 'बीच में रखना'),
+    ('put it down on the (left|right)', '{0} रखना'), ('put it on the (\\w+ cube)', 'उसे {0} के ऊपर रखना'),
+    ('put the (\\w+ cube) on the (\\w+ cube)', '{0} को {1} के ऊपर रखना'),
+    ('remove the wall', 'दीवार हटाना'), ('add a wall in the middle', 'बीच में दीवार लगाना'), ('add a wall on the (\\w+)', '{0} दीवार लगाना'),
+    (f'put (it|the .+? cube)(?: (.+) cm)? (next to|to the left of|to the right of|in front of|behind) the {X}', '{0} को {3} {2} रखना, {1}'),
+    (f'push the {X} out of the way(.*)', '{0} को रास्ते से हटाना'), (f'push the {X} (\\w+)(?: (.+) cm)?', '{0} को {1} धकेलना, {2}'),
+    ('swap the (.+ cube) and the (.+ cube)', '{0} और {1} की जगह बदलना'),
+    ('draw an? (?:(big|small) )?(\\w+)(?: of (.+) cm)?', '{0} {1} बनाना, {2}'),
+    (f'say where the {X} is', 'बताना कि {0} कहाँ है'), ('say what is in my hand', 'बताना कि हाथ में क्या है'),
+    ('say what is on the table', 'बताना कि मेज़ पर क्या है'), ('say what I did last', 'बताना कि मैंने क्या किया'),
+    (f'point at the {X}', '{0} की ओर इशारा करना'), ('build a tower', 'टावर बनाना'), ('put the cubes in a line', 'डिब्बों को लाइन में लगाना'),
+    ('do that again', 'फिर से करना'), ('(open|close) the gripper', 'हाथ {0}ना'), ('go faster from now on', 'तेज़ चलना'),
+    ('go slower from now on', 'धीरे चलना'), ('say what I can do', 'बताना कि मैं क्या कर सकता हूँ'), ('wave', 'हाथ हिलाना'),
+    ('do (.+)', '{0} करना'), ('learn (.+)', '{0} सीखना'), ('practise (.+)', '{0} का अभ्यास करना')]]
+SMALL_WORDS = {'next to': 'के पास', 'to the left of': 'के बाएँ', 'to the right of': 'के दाएँ', 'in front of': 'के सामने', 'behind': 'के पीछे',
+               'it': 'उस', 'big': 'बड़ा', 'small': 'छोटा', 'forward': 'आगे', 'back': 'पीछे', 'slower': 'धीरे से', 'faster': 'तेज़ी से'}
+
+
+BEFORE_PARTICLE = re.compile('(लाल |हरा |नीला )?(डिब्बा|बक्सा)(?= (को|के|की|से|पर) )')      # "लाल डिब्बे को"
+
+
+def plan_in_hindi(text):
+    """'pick up the red cube, then go home' in Hindi."""
+    out = []
+    for step in text.split(', then '):
+        step, *how = re.split(', (?=slower|faster|\\d+ times)', step)
+        for pattern, hindi in PLANS:
+            found = pattern.fullmatch(step)
+            if found:
+                words = [SMALL_WORDS.get(g) or (f'{g} सेंटीमीटर' if f', {{{i}}}' in hindi else translate(g.removeprefix('the '))) if g else ''
+                         for i, g in enumerate(found.groups())]
+                step = hindi.format(*words).strip(' ,')
+                break
+        how = [SMALL_WORDS.get(h, h.replace(' times', ' बार')) for h in how]
+        out.append(' '.join([*how, step]))
+    return ', फिर '.join(out)
+
+
 def translate(words):
     """'a red cube and a wall' -> the Hindi names."""
     if words.lower() in NAMES:
@@ -242,5 +304,7 @@ def in_hindi(text):
         found = pattern.fullmatch(text)
         if found:
             words = [translate(g) if g else '' for g in found.groups()]
-            return hindi.format(*words)
+            plan = found.groupdict().get('plan')
+            return BEFORE_PARTICLE.sub(lambda m: m[0].replace('ा', 'े') if m[1] != 'लाल ' else m[0].replace('डिब्बा', 'डिब्बे'),
+                                       hindi.format(*words, plan=plan and plan_in_hindi(plan)))
     return text

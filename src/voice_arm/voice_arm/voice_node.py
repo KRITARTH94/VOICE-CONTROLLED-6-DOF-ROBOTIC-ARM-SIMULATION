@@ -20,6 +20,7 @@ from .arm_client import ArmClient
 from .assistant import Assistant, SKILL_ACTIONS
 from .cpu import leave_simulation_core
 from .ears import Ears
+from .memory import Memory
 from .screen import Screen
 from .speaker import Speaker
 
@@ -49,14 +50,26 @@ class Robot:
 
 
 class VoiceNode(Node):
-    def __init__(self, speak):
+    def __init__(self, speak, think=True):
         super().__init__('voice')
         self.ears = None
         self.screen = Screen()
         self.speaker = Speaker(speak, lambda: self.ears is not None and self.ears.person_talking)
-        self.assistant = Assistant(Robot(self), self.reply, self.screen)
+        self.assistant = Assistant(Robot(self), self.reply, self.screen, memory=Memory(), writer=self._writer(think))
+        threading.Thread(target=self.assistant.memory.warm_up, daemon=True).start()
         self.replies = self.create_publisher(String, '/voice/reply', 10)
         self.create_subscription(String, '/voice/text', lambda m: self.typed(m.data), 10)
+
+    def _writer(self, wanted):
+        """The language model, if its file is there. Everything else works without it."""
+        if not wanted:
+            return None
+        try:
+            from .llm import PlanWriter
+            return PlanWriter()
+        except (FileNotFoundError, ImportError) as error:
+            self.screen.note(f'{error}\nI work without the language model.')
+            return None
 
     def reply(self, text):
         text = self.speaker.say(text)
@@ -80,13 +93,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--no-mic', action='store_true', help='typed commands only')
     parser.add_argument('--quiet', action='store_true', help='no spoken replies')
+    parser.add_argument('--no-llm', action='store_true', help='without the language model')
     parser.add_argument('--wav', nargs='+', help='recognise these files instead of the microphone')
     parser.add_argument('--engine', help='speech engine, see ENGINES in speech.py')
     args, _ = parser.parse_known_args(rclpy.utilities.remove_ros_args(sys.argv)[1:])
 
     leave_simulation_core()
     rclpy.init()
-    node = VoiceNode(speak=not args.quiet)
+    node = VoiceNode(speak=not args.quiet, think=not args.no_llm)
     executor = SingleThreadedExecutor()
     executor.add_node(node)
     threading.Thread(target=executor.spin, daemon=True).start()
