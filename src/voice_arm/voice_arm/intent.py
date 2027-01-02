@@ -73,8 +73,9 @@ def unknown_words(words, vocabulary):
 
 
 class IntentModel:
-    def __init__(self, pipeline, vocabulary):
-        self.pipeline, self.vocabulary = pipeline, vocabulary
+    def __init__(self, pipeline, vocabulary, moving=frozenset()):
+        """moving: the words of the examples for "move". "tidy" is known, but not from there."""
+        self.pipeline, self.vocabulary, self.moving = pipeline, vocabulary, moving
 
     @classmethod
     def train(cls, rows):
@@ -88,11 +89,15 @@ class IntentModel:
         pipeline.fit([simplify(w) for w in words], [intent for intent, _ in rows])
         # Words of the unrelated sentences don't count as known.
         known = {w.text for (intent, _), ws in zip(rows, words) if intent != 'none' for w in ws}
-        return cls(pipeline, known)
+        moving = {w.text for (intent, _), ws in zip(rows, words) if intent == 'move' for w in ws}
+        return cls(pipeline, known, moving)
 
     def unknown(self, words):
         """The words that are in no example of a command and in no word list."""
         return unknown_words(words, self.vocabulary)
+
+    def not_about_moving(self, words):
+        return unknown_words(words, self.moving)
 
     def classify(self, words):
         """(intent, True if sure enough)"""
@@ -107,7 +112,7 @@ class IntentModel:
     def save(self, path=MODEL_FILE):
         import joblib
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        joblib.dump({'pipeline': self.pipeline, 'vocabulary': self.vocabulary}, path, compress=3)
+        joblib.dump({'pipeline': self.pipeline, 'vocabulary': self.vocabulary, 'moving': self.moving}, path, compress=3)
 
 
 _better = None          # the model after learning from you, see memory.py

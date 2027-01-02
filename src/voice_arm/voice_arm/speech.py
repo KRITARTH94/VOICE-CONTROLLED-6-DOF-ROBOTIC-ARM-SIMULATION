@@ -20,7 +20,7 @@ RATE = 16000
 MODEL_DIR = os.path.join(os.environ.get('VOICE_ARM_DIR', '.'), 'models')
 VOSK_ENGLISH, VOSK_HINDI = 'vosk-model-small-en-us-0.15', 'vosk-model-small-hi-0.22'
 ENGINES = ['vosk', 'whisper-small-hinglish', 'whisper-small', 'whisper-tiny-hinglish',
-           'vosk-then-whisper-tiny']
+           'shruti-hi', 'svarupa', 'vosk-then-whisper-tiny', 'vosk-then-shruti-hi', 'vosk-then-svarupa']
 DEFAULT_ENGINE = 'vosk-then-whisper-tiny'
 THREADS = 4                 # for the Whisper models
 MIN_CONFIDENCE = 0.6        # Vosk: a word below this counts as not heard
@@ -99,24 +99,52 @@ class Whisper:
         return ' '.join(s.text.strip() for s in segments if s.no_speech_prob < 0.8).strip()
 
 
-class VoskThenWhisper:
-    """Vosk first: it is quick, but it only knows the commands on its list. If it hears none of them,
-    the smallest Whisper model listens to the same sound. That one also writes down other sentences."""
+class Sherpa:
+    """Two newer recognisers for Indian speech, run with sherpa-onnx.
 
-    def __init__(self):
+    The files of udgamlabs/Shruti-ONNX have the form of a Moonshine model, those of DewaCodes/svarupa-asr-0.6b a transducer."""
+
+    def __init__(self, name, threads=THREADS):
+        from sherpa_onnx import OfflineRecognizer
+        at = lambda file: os.path.join(model_path(name), file)                                          # noqa: E731
+        self.before, self.after = (0.5, 1.5) if name == 'svarupa' else (0.0, 0.3)       # seconds of silence it needs
+        if name == 'svarupa':
+            self.model = OfflineRecognizer.from_transducer(
+                at('encoder.int8.onnx'), at('decoder.int8.onnx'), at('joiner.int8.onnx'), at('tokens.txt'),
+                num_threads=threads, model_type='nemo_transducer')
+        else:
+            self.model = OfflineRecognizer.from_moonshine(
+                at('preprocess.onnx'), at('encode.onnx'), at('uncached_decode.onnx'), at('cached_decode.onnx'), at('tokens.txt'),
+                num_threads=threads)
+
+    def transcribe(self, samples):
+        quiet = [np.zeros(int(RATE * s), np.float32) for s in (self.before, self.after)]
+        stream = self.model.create_stream()
+        stream.accept_waveform(RATE, np.concatenate([quiet[0], samples.astype(np.float32) / 32768, quiet[1]]))
+        self.model.decode_stream(stream)
+        return stream.result.text.strip()
+
+
+class VoskThen:
+    """Vosk first: it is quick, but it only knows the commands on its list. If it hears none of them,
+    another engine listens to the same sound, one that also writes down other sentences."""
+
+    def __init__(self, second):
         self.vosk = VoskPair()
-        self.whisper = make_engine('whisper-tiny-hinglish', threads=2)
+        self.second = make_engine(second, threads=2)
 
     def transcribe(self, samples):
         text = self.vosk.transcribe(samples)
-        return self.whisper.transcribe(samples) if text in ('', UNKNOWN) else text
+        return self.second.transcribe(samples) if text in ('', UNKNOWN) else text
 
 
 def make_engine(name=DEFAULT_ENGINE, threads=THREADS):
     if name == 'vosk':
         return VoskPair()
-    if name == 'vosk-then-whisper-tiny':
-        return VoskThenWhisper()
+    if name.startswith('vosk-then-'):
+        return VoskThen(name.removeprefix('vosk-then-').replace('whisper-tiny', 'whisper-tiny-hinglish'))
+    if name in ('shruti-hi', 'svarupa'):
+        return Sherpa(name, threads)
     if name == 'whisper-tiny-hinglish':         # it was trained to write Hindi in Roman letters
         return Whisper(name, language='en', prompt='roman', threads=threads)
     return Whisper(name, threads=threads)

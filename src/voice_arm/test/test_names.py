@@ -18,7 +18,8 @@ def test_learning_any_name(sentence, name):
     assert understand(sentence).commands == [Command('learn', name)]
 
 
-@pytest.mark.parametrize('sentence', ['learn stop', 'learn red', 'learn left', 'learn up', 'learn pick up the red cube', 'learn a movement called go home'])
+@pytest.mark.parametrize('sentence', ['learn stop', 'learn red', 'learn left', 'learn up', 'learn pick up the red cube', 'learn a movement called go home',
+                                      'learn to cook'])
 def test_names_that_sound_like_commands(sentence):
     try:
         assert understand(sentence).commands == [Command('stop')]

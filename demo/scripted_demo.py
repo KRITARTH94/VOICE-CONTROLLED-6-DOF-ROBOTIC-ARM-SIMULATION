@@ -1,6 +1,6 @@
-"""The scripted demo: about 3 minutes of typed commands, so it also works without a microphone.
+"""The first scripted demo: about 3 minutes of typed commands, so it also works without a microphone.
 
-Start it with:  ./run_demo.sh --scripted
+Start it with:  ./run_demo.sh --basics       (./run_demo.sh --scripted shows free sentences and learning)
 Every sentence goes through the same parser as speech. After each one the demo compares the answer
 and the scene with what should have happened, and it ends with an error if anything went wrong.
 """
@@ -25,7 +25,7 @@ from voice_arm.voice_node import VoiceNode                      # noqa: E402
 
 class Demo(VoiceNode):
     def __init__(self, speak):
-        super().__init__(speak)
+        super().__init__(speak, think=False)        # without the language model, so that it is the same every time
         self.replies_seen, self.steps = [], []
         self.table = Table(self)
 
@@ -89,12 +89,12 @@ def play(demo):
     demo.say('do sweep', 'That was sweep')
     demo.say('do sweep at the blue cube', 'That was sweep')
 
-    demo.title('Something is in the way: practise')
+    demo.title('Something is in the way: it finds its own way around')
     demo.say('go home', 'I am at home')
     add_obstacle(0.45, 0.0)
     time.sleep(2)
     box = demo.table.position(OBSTACLE)
-    demo.say('do sweep', 'would hit something')
+    demo.say('do sweep', 'around what is in the way')
     demo.say('practise sweep', 'I got better')
     demo.say('do sweep', 'That was sweep')
     time.sleep(0.5)
@@ -112,7 +112,7 @@ def play(demo):
     demo.say('go home', 'I am at home')
 
 
-def main():
+def run(play, name):
     options = argparse.ArgumentParser()
     options.add_argument('--quiet', action='store_true', help='no spoken replies')
     args = options.parse_args()
@@ -131,10 +131,10 @@ def main():
     good = sum(passed for _, passed, _ in demo.steps)
     wrong = '; '.join(f'{name}: {detail}' for name, passed, detail in demo.steps if not passed)
     print()
-    code = report([('scripted demo', good == len(demo.steps), f'{good} of {len(demo.steps)} steps right in '
+    code = report([(name, good == len(demo.steps), f'{good} of {len(demo.steps)} steps right in '
                     f'{time.time() - began:.0f} s. {wrong}')])
     os._exit(code)          # the audio and ROS threads don't need a long goodbye
 
 
 if __name__ == '__main__':
-    main()
+    run(play, 'scripted demo')

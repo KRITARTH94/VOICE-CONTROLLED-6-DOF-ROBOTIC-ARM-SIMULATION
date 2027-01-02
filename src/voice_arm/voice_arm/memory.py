@@ -356,7 +356,8 @@ class Memory:
             classifier.fit(scipy.sparse.vstack([x, vectorizer.transform([simplify(ws) for _, ws in mine])]), y + [i for i, _ in mine],
                            sample_weight=np.r_[np.ones(len(y)), np.full(len(mine), COUNTS)])
         vocabulary = stored.vocabulary | {w.text for _, ws in mine for w in ws}
-        use_model(IntentModel(make_pipeline(vectorizer, classifier), vocabulary))
+        moving = stored.moving | {w.text for i, ws in mine if i == 'move' for w in ws}
+        use_model(IntentModel(make_pipeline(vectorizer, classifier), vocabulary, moving))
 
     # --- the frozen tests stand guard ----------------------------------------------------------
 

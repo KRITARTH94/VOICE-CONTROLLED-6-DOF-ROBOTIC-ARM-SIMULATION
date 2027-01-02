@@ -2,7 +2,7 @@
 import pytest
 
 from voice_arm.grammar import UNKNOWN
-from voice_arm.speech import VoskModel, VoskPair, VoskThenWhisper
+from voice_arm.speech import VoskModel, VoskPair, VoskThen
 
 
 class PretendModel(VoskModel):
@@ -39,6 +39,6 @@ def test_whisper_only_listens_if_vosk_knows_nothing(vosk, result):
     class Says:
         def __init__(self, text):
             self.transcribe = lambda samples: text
-    engine = VoskThenWhisper.__new__(VoskThenWhisper)
-    engine.vosk, engine.whisper = Says(vosk), Says('whisper')
+    engine = VoskThen.__new__(VoskThen)
+    engine.vosk, engine.second = Says(vosk), Says('whisper')
     assert engine.transcribe(None) == result

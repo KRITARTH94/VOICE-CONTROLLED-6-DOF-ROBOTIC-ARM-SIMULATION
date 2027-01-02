@@ -79,7 +79,8 @@ def main():
     engines = []
     for name in ENGINES:
         try:
-            engines += [name] if name.startswith('vosk') or model_path(name) else []
+            engines += [name] if name.startswith('vosk') and name.count('-then-') == 0 or \
+                model_path(name.removeprefix('vosk-then-').replace('whisper-tiny', 'whisper-tiny-hinglish').replace('-hinglish-hinglish', '-hinglish')) else []
         except FileNotFoundError:
             print(f'{name}: not downloaded, left out')
     rows = listen_to_all(engines, folder, sentences)

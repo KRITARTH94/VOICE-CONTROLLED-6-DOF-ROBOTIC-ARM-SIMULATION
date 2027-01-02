@@ -16,6 +16,7 @@ AROUND = {fold(w) for w in (                                    # words around t
     'hai tum tumhe mujhe se ko lo jao called named name naam please remember as और').split()}
 
 
+NO_NAME = {fold(w) for w in 'to the your my how from about for'.split()}
 TEACH = {fold(w) for w in 'learn teach seekho sikho seekh सीखो सीख'.split()}
 
 
@@ -61,6 +62,8 @@ def new_name(words):
     """The name in "learn twirl", "let me teach you a movement called happy dance", "jhoola seekho". Raises Unclear."""
     texts = [w.text for w in words]
     called = [i for i, t in enumerate(texts) if t in CALLED]
+    if not called and any(a in TEACH and b in NO_NAME for a, b in zip(texts, texts[1:])):
+        raise Unclear('I can learn movements. For example, say learn twirl, and then move me.')     # "learn to cook"
     rest = words[called[-1] + 1:] if called and called[-1] + 1 < len(words) else words
     rest = [w for w in rest if w.text not in AROUND and w.text not in FILLER and w.text != ',']
     if not rest:

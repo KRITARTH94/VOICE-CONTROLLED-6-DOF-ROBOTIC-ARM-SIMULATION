@@ -50,6 +50,7 @@ VERY, IS = ({fold(w) for w in words.split()} for words in (
     'so very bahut itna itni itne बहुत इतना इतनी इतने', 'are is ho hai hain kyun rahe raha why है हो हैं क्यों रहे रहा'))
 # A name of a new command doesn't end before these: "when I say clean up ..."
 GO_ON = {fold(w) for w in 'up down off out on in it me of over and time'.split()}
+LIKING = [[fold('i'), fold(w)] for w in ('like', 'love', 'hate', 'see', 'saw', 'had', 'have')]
 MEANS = {fold(w) for w in 'means mean matlab मतलब'.split()}
 
 
@@ -335,6 +336,8 @@ def read_plain(words):
     intent, sure = intent_model().classify(words)
     if names_box(d) and not d.colours and 'out_of_way' in d.flags and not intent_model().unknown(words):
         intent, sure = 'push', True
+    if [w.text for w in words[:2]] in LIKING:                # "I like the blue block" asks for nothing
+        raise Unclear(AGAIN_PLEASE)
     if names.is_lesson(words):
         intent, sure = 'learn', True
     if intent == 'none' or not sure:
@@ -517,7 +520,7 @@ def move(d):
     need(len(ways) == 1 or len(ways) == 2 and sum(map(abs, offset)) == 2, 'One direction at a time, please.')
     need(len(d.words) > 1, 'Move where? For example, move left ten centimetres.')
     need(not d.bad_amount, 'How far? Please say it in centimetres.')
-    need(not intent_model().unknown(d.words) or d.unit, AGAIN_PLEASE)
+    need(not intent_model().not_about_moving(d.words) or d.unit, AGAIN_PLEASE)     # "tidy up"
     distance = d.amount * UNITS[d.unit] if d.unit else LITTLE['cm'] if 'little' in d.flags else DEFAULT_DISTANCE
     return [Command('move_by', '', tuple(round(distance * v, 6) for v in offset))]
 
