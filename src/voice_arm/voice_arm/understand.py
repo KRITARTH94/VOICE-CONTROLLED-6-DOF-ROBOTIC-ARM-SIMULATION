@@ -48,6 +48,7 @@ AFTER_DOING = {fold(w): do for do, forms in DOING.items() for w in forms.split()
 EXACTLY = {fold(w) for w in 'on in onto atop'.split()}          # "right on top", "right in front"
 START = {fold(w) for w in 'start starting started rest resting beginning शुरू शुरुआती आराम'.split()}
 ASKING = {fold(w) for w in 'is are was were does did has who whose why how what where which when'.split()}
+CAN = {fold(w) for w in 'sakte sakti sakta सकते सकती सकता'.split()}
 NO_NUMBERS = {fold(w) for w in 'for too to'.split()}
 VERY, IS = ({fold(w) for w in words.split()} for words in (
     'so very bahut itna itni itne बहुत इतना इतनी इतने', 'are is ho hai hain kyun rahe raha why है हो हैं क्यों रहे रहा'))
@@ -111,6 +112,9 @@ def read_commands(words):
     words = [w for w in words if w.text not in FILLER]
     if [w.text for w in words[:2]] == ['go', fold('ahead')] and len(words) > 3 and not words[2].get('number') and not words[2].get('direction'):
         words = words[2 + (words[2].text == 'and'):]            # "go ahead and wave" has nothing to do with forward
+    words = can_you(words)
+    if 'if' in [w.text for w in words[1:]] and words[-1].text == fold('mind'):        # "..., if you don't mind"
+        words = words[:[w.text for w in words].index('if', 1)]
     words = [w for i, w in enumerate(words) if not (w.text == 'right' and words[i + 1:] and     # "right beside" is no direction
                                                     (words[i + 1].get('flag') in ('near', 'behind') or words[i + 1].text in EXACTLY))]
     if not any(w.text != ',' for w in words):
@@ -123,12 +127,23 @@ def read_commands(words):
             continue
         if first.action == 'pick' and second.action == 'put_at' and '_cube ' not in second.target:     # "take red and put it behind blue"
             commands[i:i + 2] = [replace(second, target=f'{first.target} {second.target}')]
+        elif first.action == 'pick' and second.action == 'stack' and ' ' not in second.target and first.target != second.target:
+            commands[i:i + 2] = [replace(second, target=f'{first.target} {second.target}')]
     if len(commands) > MOST_STEPS:
         raise Unclear(f'That is too much at once. I can do {MOST_STEPS} steps.')
     # A lesson is a dialogue, so its commands can't be chained.
     if len(commands) > 1 and any(c.action in ('learn', 'save', 'forget') for c in commands):
         raise Unclear('Please say learning commands one at a time.')
     return commands
+
+
+def can_you(words):
+    """"Kya tum tower bana sakte ho" is a polite way to ask for a tower. "Kya kar sakte ho" is a question."""
+    texts = [w.text for w in words]
+    if texts[:1] != [fold('kya')] or not CAN & set(texts) or texts[1:2] == ['kar']:
+        return words
+    rest = [w for w in words[1:] if w.text not in CAN | {'tum', 'ap', 'ho', 'hai', 'hain'}]
+    return rest if any(w.get('colour') or w.get('flag') or w.get('direction') for w in rest) else words
 
 
 def fold_name(text):

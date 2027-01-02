@@ -1,0 +1,70 @@
+sentence,expected
+hey robot could you pass me the blue cube,pick blue_cube
+go on and take the green cube,pick green_cube
+mind picking up the red cube for me,pick red_cube
+I think I want the green cube now,pick green_cube
+how about you grab the blue one,pick blue_cube
+why don't you pick up the red one,none
+alright put it back where it was,none
+okay you can set it down now,place
+let's put this one over on the left,place left
+place the thing in the middle would you,place middle
+move the green cube somewhere to the right,pick green_cube; place right
+let's get the blue cube over to the left side,pick blue_cube; place left
+take that red cube and stick it on the blue one,stack red_cube blue_cube
+I want green sitting on top of blue,stack green_cube blue_cube
+could you slide the green cube in next to the red one,put_at green_cube next_to red_cube
+get the blue cube behind the wall,put_at blue_cube behind wall
+can the red and the green one swap spots,swap red_cube green_cube
+I fancy a tower,tower
+let's build a tower with all the blocks,tower
+can you make the cubes form a straight line,line_up
+that box is in the way can you push it aside,push obstacle aside
+give that yellow box a little push to the right,push obstacle right
+could you show me which one is the red cube,point_at red_cube
+let's see you draw a circle,draw circle
+try drawing a small triangle,draw triangle smaller
+wave to me please robot,wave
+we need a wall on the right,wall add right
+please take down the wall,wall remove
+I don't need the wall any more,none
+time to go home,go_to_pose home
+let's go back home,go_to_pose home
+stand nice and tall,go_to_pose upright
+come up a little bit,move_by 0 0 0.02
+could you go a little further to the right,move_by 0 -0.02 0
+go down just a tiny bit,move_by 0 0 -0.02
+now go seven centimetres to the left,move_by 0 0.07 0
+can you turn your base around to the left by forty degrees,move_joint joint_1 40
+let's open that gripper,gripper open
+now close your fingers,gripper close
+you can go a bit faster,set_speed faster
+a bit slower if you don't mind,set_speed slower
+whoa slow down,set_speed slower
+do it once more please,repeat
+can you do that one more time,repeat
+what kind of things can you do,help
+what are you holding there,answer holding
+what have you just done,answer last
+do you know where the blue cube is,answer where blue_cube
+can you tell me what is on the table,answer table
+अरे रोबोट ज़रा लाल डिब्बा पकड़ो,pick red_cube
+चलो अब नीला डिब्बा उठा लो,pick blue_cube
+ठीक है इसे नीचे रख दो,place
+अब इसको दाईं तरफ़ रखना,place right
+चलो एक टावर बनाते हैं,tower
+चलो अब घर चलते हैं,go_to_pose home
+यार थोड़ा धीरे चलो,set_speed slower
+अरे वाह एक बार और करो,repeat
+क्या तुम हरा डिब्बा उठा सकते हो,pick green_cube
+क्या तुम गोला बना सकते हो,draw circle
+arre zara laal dibba uthana,pick red_cube
+chalo ab isko neeche rakh do,place
+acha ab ghar chalo,go_to_pose home
+yaar thoda jaldi karo na,set_speed faster
+kya tum tower bana sakte ho,tower
+kya tum green cube ko left mein rakh sakte ho,pick green_cube; place left
+chalo ek star banate hain,draw star
+ab zara blue wale ko red ke upar rakh do,stack blue_cube red_cube
+bhai yeh box hata do raaste se,push obstacle aside
+mujhe batao table par kya hai,answer table

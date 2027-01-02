@@ -64,7 +64,7 @@ def fold(word):
 
 
 # Words that change nothing.
-FILLER = {fold(w) for w in 'neatly nicely kindly properly exactly simply carefully the please robot now ok okay kripya zara plz कृपया अब ab अच्छा achha acha '
+FILLER = {fold(w) for w in 'oho yaar yar यार hey whoa wow alright oh well somewhere neatly nicely kindly properly exactly simply carefully the please robot now ok okay kripya zara plz कृपया अब ab अच्छा achha acha '
           'द da just can could would you um uh'.split()}
 
 
@@ -144,7 +144,8 @@ def word_list():
 
 # Spelled differently before the folding, because they would turn into another word: "pile" into "peele" (yellow),
 # "kaam" (work) into "kam" (less).
-NOT_THE_SAME = {'pile': 'heap', 'piled': 'heap', 'piles': 'heap', 'whats': 'what', "what's": 'what', 'kaam': 'karya', 'काम': 'karya'}
+NOT_THE_SAME = {'pile': 'heap', 'piled': 'heap', 'piles': 'heap', 'whats': 'what', "what's": 'what', 'kaam': 'karya', 'काम': 'karya',
+                'अरे': 'oho', 'arre': 'oho', 'arey': 'oho'}        # not the English "are"
 
 
 def split_words(sentence):

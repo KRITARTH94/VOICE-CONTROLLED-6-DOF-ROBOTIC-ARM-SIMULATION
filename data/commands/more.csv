@@ -913,3 +913,90 @@ none,what was the name of that film
 none,the wall has a crack
 none,there is a picture on the wall
 none,which cube is the heaviest
+pick,mind grabbing the red cube for me
+pick,mind taking the green cube for me
+pick,mind lifting the blue cube for me
+pick,would you mind grabbing the red one
+pick,would you mind grabbing the green one
+pick,would you mind picking up the blue one
+pick,I think I want the red cube
+pick,I think I want the green cube
+pick,I think I want the blue cube
+pick,I think I will take the red one now
+pick,I think I will take the green one now
+pick,I think I will take the blue one now
+pick,how about you grab the red one
+pick,how about you grab the green one
+pick,how about you grab the blue one
+pick,how about lifting the red cube
+pick,how about lifting the green cube
+pick,how about grabbing the blue cube
+pick,maybe take the red cube
+pick,maybe take the green cube
+pick,maybe take the blue cube
+pick,let me see you grab the red cube
+pick,let me see you grab the green cube
+pick,let me see you grab the blue cube
+pick,ठीक है लाल डिब्बा उठा लो
+pick,ठीक है हरा डिब्बा उठा लो
+pick,ठीक है नीला डिब्बा उठा लो
+pick,chalo laal dibba uthate hain
+pick,chalo hara dibba uthate hain
+pick,chalo neela dibba uthate hain
+pick,क्या लाल डिब्बा उठाओगे
+pick,क्या हरा डिब्बा उठाओगे
+pick,क्या नीला डिब्बा उठाओगे
+place,ठीक है इसे नीचे रख दो
+place,theek hai isko neeche rakh do
+place,alright put that down now
+place,how about putting it on the left
+place,move the green cube somewhere on the right
+place,move the red cube somewhere to the left
+tower,I fancy a tower
+tower,I feel like seeing a tower
+tower,how about a tower
+tower,चलो एक टावर बनाते हैं
+tower,chalo tower banate hain
+line_up,how about a line of cubes
+line_up,chalo sab dibbe line mein lagate hain
+draw,how about a circle
+draw,I fancy a star
+draw,चलो एक तारा बनाते हैं
+draw,chalo ek gola banate hain
+wave,how about a wave
+wave,चलो सबको नमस्ते करते हैं
+slower,a bit slower if you do not mind
+slower,could you be a little slower
+slower,slow down please
+slower,slow down now
+faster,a bit faster if you do not mind
+faster,could you be a little quicker
+help,what kind of things can you do
+help,what sort of things can you do for me
+help,tell me the kind of things you can do
+holding,what are you holding there
+holding,what is that you are holding
+holding,what is that in your hand
+repeat,वाह एक बार और करो
+repeat,wah phir se karo
+repeat,nice do that again
+repeat,great one more time
+home,okay time to go home
+home,चलो अब घर चलते हैं
+home,chalo ghar chalte hain
+home,let us head home
+move,let us go up a bit
+move,चलो थोड़ा ऊपर चलते हैं
+turn,let us turn the base to the left
+none,do you mind
+none,I do not mind
+none,never mind
+none,I think it is late
+none,I think so
+none,how about lunch
+none,how about tomorrow
+none,theek hai
+none,ठीक है चलो
+none,I fancy a coffee
+none,things are going well
+none,what kind of food do you like
