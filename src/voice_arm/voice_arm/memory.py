@@ -263,7 +263,8 @@ class Memory:
         with self.lock:
             if self.examples is None:
                 from .intent import examples
-                rows = examples()
+                tests = {plain(split_words(t)) for t, _ in self._tests()}
+                rows = [(i, t) for i, t in examples() if plain(split_words(t)) not in tests]       # never train on them
                 vectorizer = stored_model().pipeline.steps[0][1]
                 self.examples = vectorizer.transform([simplify(split_words(s)) for _, s in rows]), [i for i, _ in rows]
                 self.known = self._right_ones()

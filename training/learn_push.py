@@ -15,6 +15,7 @@ import time
 import numpy as np
 import rclpy
 from scipy.spatial.transform import Rotation
+from sensor_msgs.msg import JointState
 from tf2_msgs.msg import TFMessage
 
 ROOT = os.environ['VOICE_ARM_DIR']
@@ -23,11 +24,13 @@ from probe import Probe, save_rows                                              
 from voice_arm import push                                                                  # noqa: E402
 from voice_arm.arm_client import ArmClient                                                  # noqa: E402
 from voice_arm.gazebo import add_obstacle, remove_model, set_pose                           # noqa: E402
+from voice_arm.kinematics import ARM_JOINTS, ArmKinematics                                    # noqa: E402
 from voice_arm.objects import CUBE_REST_Z, CUBES, OBSTACLE, OBSTACLE_SIZE, TABLE_TOP, WALLS     # noqa: E402
 
 EXAMS = 0, 24, 48, 80
 FROZEN = os.path.join(ROOT, 'data', 'test', 'pushes.json')
 FIRST = {'box': [0.65, 0.085, 0.0, 0.10, 0.0], 'cube': [0.30, 0.066, 0.0, 0.10, 0.0]}       # before anything is learned
+PARKED = -0.30, 0.40             # behind the arm, out of the way
 ASIDE = {'green_cube': (0.52, 0.28), 'blue_cube': (0.52, -0.28), 'red_cube': (0.56, 0.20)}  # the cubes wait here
 
 
@@ -66,6 +69,8 @@ class Table:
     def __init__(self, thing=OBSTACLE):
         self.probe, self.turned, self.thing = Probe('pushing'), {}, thing
         self.probe.create_subscription(TFMessage, '/object_poses', self._on_poses, 10)
+        self.kinematics, self.q = ArmKinematics(), None
+        self.probe.create_subscription(JointState, '/joint_states', self._on_joints, 10)
         self.probe.wait_ready(60)
         self.arm = ArmClient(self.probe)
         self.arm.wait_ready(30)
@@ -87,6 +92,14 @@ class Table:
             r = t.transform.rotation
             self.turned[t.child_frame_id] = np.array([r.x, r.y, r.z, r.w])
 
+    def hand(self):
+        return self.kinematics.tcp(self.q)[0]
+
+    def _on_joints(self, msg):
+        angles = dict(zip(msg.name, msg.position))
+        if all(j in angles for j in ARM_JOINTS):
+            self.q = np.array([angles[j] for j in ARM_JOINTS])
+
     def put(self, x, y):
         height = TABLE_TOP + OBSTACLE_SIZE[2] / 2 if self.thing == OBSTACLE else CUBE_REST_Z
         set_pose(self.thing, x, y, height + 0.001)
@@ -94,14 +107,13 @@ class Table:
 
     def push(self, start, goal, choices):
         """Put the thing on its start and push it. Returns (numbers used, outcome or None, message)."""
+        if np.linalg.norm(self.hand()[:2] - start) < 0.25:      # never put it down on the hand
+            self.put(*PARKED)
+            self.arm.send('go_to_pose', 'home')
         self.put(*start)
         message = ''
         for numbers in choices:
             ok, message = self.arm.send('push', self.thing, [*goal, *numbers])
-            if not ok and 'no path' in message:         # the thing was just put down right beside the hand
-                self.arm.send('go_to_pose', 'home')
-                self.put(*start)
-                ok, message = self.arm.send('push', self.thing, [*goal, *numbers])
             if ok:
                 self.probe.sleep(0.6)
                 turn = Rotation.from_quat(self.turned[self.thing]).as_matrix()
