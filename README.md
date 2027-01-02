@@ -28,7 +28,7 @@ Everything runs in simulation. There is no real arm yet.
 | 7 Demo, results, documentation | Yes | Scripted demo: 3 of 3 runs, 27 of 27 steps each |
 | 8 Hindi and English, live listening | **In progress** | Typed test sentences: 146 of 150 right (97.3%), 0 wrong actions; 0 of 40 unrelated sentences start anything. My voice, 45 recordings: 44 right (98%), 0 wrong actions; the arm starts 1.2 to 1.5 s after the end of the sentence on average, 2.4 s at most. **Live test: not done yet** |
 | 9 Network that plans paths | Yes | Alone it solves 99.7% of 300 unseen blocked problems with boxes 10 mm bigger (target 97%). In Gazebo 24 of 24 blocked scenes and 10 of 10 with a cube in the hand; median time 62% of RRTConnect's (target 75%) |
-| 10 Learning by doing | In progress | |
+| 10 Learning by doing | Yes | 20 new pushes of the box to the side: median error 1.5 mm (target 6), 20 of 20 within 10 mm, none fell. Back to the arm 2.0 mm (7 of 7), cubes 1.5 mm (20 of 20). Forward is out of reach. Taught movements: 5 of 5 scenes with the box in the way, and all six words change them by 19 to 39% (target 15%) |
 | 11 Free speech | In progress | |
 | 12 Learning from every command | In progress | 84 of 120 other ways to say it work after the lessons (70%, target 60%), 32 before; no frozen test got worse |
 | 13 Everything together | In progress | |

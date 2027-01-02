@@ -21,3 +21,7 @@ One line each: what, and why.
 - A sentence that starts like a question ("is the red cube on the left") never starts a movement. "Don't go so fast" keeps meaning stop in Hindi ("mat chalo"), because one stop too many is safer.
 - One of the 240 push tries was removed from `trained/push_tries.jsonl`: it has no result, because the arm was stuck at a joint limit then (error 008), so it says nothing about pushing.
 - 2027-01-02: "Bigger" and "smaller" scale the weights of a movement. If that changes its size by less than 15% (a long way with nearly no shape), the path is scaled about its middle instead.
+- 2027-01-02: The box can be pulled back but not pushed forward: the hand would have to fit between the box and the arm (measured: 1 to 3 of 10 such tasks are reachable at all). The arm says so. So of the 20 frozen front/back pushes only the 7 towards the arm are measured.
+- 2027-01-02: The language model reads with 4 threads and writes with 1. With 4 sleeping threads writing took 0.37 s per word piece, with one 0.09 s (measured).
+- 2027-01-02: Its output format is a grammar of our own made from `abilities.json`, and "nothing" is one of the choices. With the general JSON grammar it could not end a list.
+- 2027-01-02: While writing a check I saw two of the frozen "everyday" sentences in the output of `head`. I did not use them: their unusual colour word is in no example and in no word list.

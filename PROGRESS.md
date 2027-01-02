@@ -15,6 +15,15 @@ Without the simulation: `training/rl_paths.py`, `checks/check_free_speech.py` (l
   At full speed where there is room 2.02 s. Carrying a cube 10 of 10, 1.87 s against 4.75 s. Random weights: 6 of 6 arrive.
 - Requests to Gazebo are repeated up to 4 times; every refused movement and every error of a node is written to `logs/errors/`.
 
+### Phase 10: Learning by doing (PASSED)
+
+- Box to the side, 80 tries, 3 seeds on 10 frozen pushes: 3.7, 2.9 and 3.8 mm (12.1 mm before learning). All tries together on all 20 frozen pushes:
+  1.5 mm in the middle, 20 of 20 within 10 mm, none fell, nothing else moved.
+- Box back to the arm, 48 tries: 2.1, 2.1, 2.3 mm (10.9 before); check 2.0 mm, 7 of 7. Forward is out of reach (the hand doesn't fit behind the box).
+- Cubes, 48 tries: 2.0, 2.9, 1.6 mm (6.8 before); check 1.5 mm, 20 of 20.
+- Taught movements: 5 of 5 scenes with the box in the way without "practise", nothing touched. Bigger +35%, smaller -30%, higher +20%, lower -20%,
+  faster -23%, slower +39% (target 15%). The first run failed, because the check asked for an end point inside the box (error 009).
+
 ### Phase 12: Learning from every command
 
 - `checks/check_learning_over_time.py`, third attempt: 84 of 120 other ways to say it work (70%, target 60%; 32 before). First attempt 51%,

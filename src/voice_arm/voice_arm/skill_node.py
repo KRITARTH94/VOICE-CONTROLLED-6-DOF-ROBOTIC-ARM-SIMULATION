@@ -293,6 +293,8 @@ class SkillNode(Node):
         thing, _, way = request.target.partition(' ')
         if way not in ('left', 'right', 'forward', 'back', 'aside'):
             raise MotionError('Push it where? Left, right, forward or back?')
+        if way == 'forward' and thing == 'obstacle':         # the hand doesn't fit between the box and the arm
+            raise MotionError('I can push the box left, right or back, but not forward.')
         start = self.table.position(thing)[:2]
         goal = push.goal_of(start, way, float(request.values[0]) if len(request.values) else PUSH_DISTANCE)
         result = self._one_push(thing, goal)

@@ -1,0 +1,6 @@
+test,sentences,target,right_without_model,right_with_model,wrong_actions,wrong_questions
+everyday words,48,44,43,48,0,0
+new abilities,22,18,21,21,0,1
+150 own sentences,150,135,140,143,3,3
+60 unrelated sentences,60,59,59,59,1,9
+older typed sentences,150,146,149,149,0,0

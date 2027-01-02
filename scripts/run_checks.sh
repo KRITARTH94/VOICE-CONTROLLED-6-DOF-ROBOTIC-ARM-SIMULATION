@@ -66,7 +66,7 @@ if [ "$1" != offline ]; then                # one after another: there is only o
     run "$name" python "checks/$name.py" || failed=1
   done
   for name in check_table_tasks check_adapt check_path_gazebo; do sleep 3; run "$name" python "checks/$name.py" || failed=1; done
-  run check_push_side python checks/check_push.py side || failed=1
+  for what in side front cube; do run "check_push_$what" python checks/check_push.py "$what" || failed=1; done
   [ -f models/qwen3.5-2b/model.gguf ] && { run check_llm_live python checks/check_llm_live.py || failed=1; }
   for part in shapes walls; do run "check_new_actions_$part" python checks/check_new_actions.py $part || failed=1; done
 fi

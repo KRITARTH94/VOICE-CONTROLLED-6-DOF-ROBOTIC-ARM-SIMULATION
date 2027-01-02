@@ -185,6 +185,7 @@ HINDI = [(re.compile(pattern), hindi) for pattern, hindi in [
     (f'I lost the {C} on the way\\.', '{0} रास्ते में मेरे हाथ से गिर गया।'),
     ('Next to what\\? .*', 'किसके पास? जैसे, नीले डिब्बे के पास रखो।'),
     ('One thing at a time, please\\.', 'एक बार में एक चीज़।'),
+    ('I can push the box left, right or back, but not forward\\.', 'मैं बक्से को बाएँ, दाएँ या पीछे धकेल सकता हूँ, आगे नहीं।'),
     ('Push it where\\? .*', 'किधर धकेलूँ? बाएँ, दाएँ, आगे या पीछे?'),
     ('Push what\\? .*', 'क्या धकेलूँ? मैं पीला बक्सा या कोई डिब्बा धकेल सकता हूँ।'),
     ('Point at what\\? .*', 'किसकी तरफ़ इशारा करूँ? डिब्बा, दीवार या बक्सा?'),

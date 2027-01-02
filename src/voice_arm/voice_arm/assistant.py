@@ -10,11 +10,10 @@ import time
 from typing import Callable
 
 from . import dialogue, error_log
-from .abilities import check, to_command
 from .commands import Command, Unclear
 from .grammar import UNKNOWN
 from .replies import describe, HELP, in_hindi
-from .understand import AGAIN_PLEASE, is_hindi, said_all, says_stop, understand
+from .understand import AGAIN_PLEASE, from_steps, is_hindi, says_stop, understand
 from .words import split_words
 
 SKILL_ACTIONS = ('push', 'refine', 'keep', 'drop', 'learn', 'save', 'forget', 'do', 'practise')
@@ -194,11 +193,10 @@ class Assistant:
         """The language model makes a plan. It is checked like every other plan, and done only after "yes"."""
         steps = self.writer.plan(heard.text, self.memory.similar(heard.text) if self.memory else ())
         try:
-            commands = [to_command(check(step)) for step in steps or []]
-            if not commands:
-                return False, reason
-            said_all(heard.text, commands)
-        except (Unclear, KeyError, TypeError, ValueError):
+            commands = from_steps(heard.text, steps)
+        except Unclear:
+            return False, reason
+        if not commands:
             return False, reason
         heard.commands = commands
         learn = [Job('', lambda: self._learn(heard, commands, quiet=True))] if self.memory else []

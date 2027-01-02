@@ -209,8 +209,8 @@ class TableTasks:
         self.hand_must_be_free()
         name = self.find(name)
         box = name == OBSTACLE
-        low, high = push.LIMITS['box' if box else 'cube']
         start, goal = self.table.position(name)[:2], np.array(values[:2])
+        low, high = push.limits_of(push.kind_of(name, goal - start))
         if np.linalg.norm(goal - start) < 0.01 or name in WALLS:
             raise MotionError('I cannot push it like that.')
         if name in CUBES and (self.table.on_top_of(name) or abs(self.table.position(name)[2] - CUBE_REST_Z) > 0.01):

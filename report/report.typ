@@ -144,8 +144,9 @@ $ (1/5 sum_(j=1)^5 C_j) + sigma(C_1, ..., C_5) + 3 p_"fail" $
 where $C_j = -R$ is the cost that network $j$ expects, $sigma$ their spread, and $p_"fail"$ the risk of a failure, predicted by one more network.
 
 *What the safety check taught.* The first design tilted the hand by 0.3 to 0.6 rad. MoveIt refused these pushes, and it was right: the last link of the arm was up to 45 mm ahead of the fingers and touched the tall box first. Only the gripper may touch it, so the hand now tilts by 0.55 to 0.85 rad.
-#pic("push_learning.png", [Error on pushes that were never practised.], width: 74%)
-#checks-table("check_push_side")
+#pic("push_learning.png", [Error on pushes that were never practised. Thin: three random seeds, thick: the middle one.], width: 96%)
+#for what in ("side", "front", "cube") { checks-table("check_push_" + what) }
+*What it can't do.* Pushing the box forward is out of reach: the hand would have to fit between the box and the arm. The arm says so. For the cubes, a fixed push chosen by hand is already within 10 mm, but after 48 tries the error is less than half.
 
 = Understanding speech
 

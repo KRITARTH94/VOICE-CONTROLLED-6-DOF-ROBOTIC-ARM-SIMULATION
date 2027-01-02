@@ -1,0 +1,46 @@
+sentence,expected
+could you hand me that reddish thing over there,pick red_cube
+fetch the one that looks like grass,pick green_cube
+bring yourself a smidge closer to the table,move_by 0 0 -0.02
+everything into one pile please,tower
+kindly reorder the cubes so they form a queue,line_up
+my hand hurts,none
+what is the capital of france,none
+ज़रा वो लाल वाली चीज़ थमा दो,pick red_cube
+unhand that cube,gripper open
+the ocean coloured cube should go to the left,pick blue_cube; place left
+have a rest now at your usual place,go_to_pose home
+reach for the ceiling,go_to_pose upright
+greet the audience,wave
+i cannot see the green cube anywhere where is it,answer where green_cube
+did you grab something,answer holding
+put a divider on the left side,wall add left
+we are done with the divider,wall remove
+the yellow giant should move over to the right,push obstacle right
+park the green cube directly behind the blue one,put_at green_cube behind blue_cube
+can red and green change seats,swap red_cube green_cube
+blue up on green please,stack blue_cube green_cube
+trace a pentagram,none
+a teeny square please,draw square smaller
+loop the loop like a racing track eight,draw eight
+bahut dheemi ho tum,set_speed faster
+ghabrao mat aaram se karo,set_speed slower
+woh jo hara sa dabba hai usko uthana,pick green_cube
+samundar jaisa rang wala uthao,pick blue_cube
+apni jagah laut jao bhai,go_to_pose home
+diwaar ki ab kya zaroorat hata do,wall remove
+teeno ko ek ke upar ek jama do,tower
+usko wapas mez pe chhod dijiye,place
+kal cricket match hai,none
+mujhe bhookh lagi hai,none
+tumhara naam kya hai,none
+बाईं ओर एक आड़ लगा दो,wall add left
+ज़रा ऊपर उठना सात सेंटीमीटर,move_by 0 0 0.07
+नीला वाला लाल वाले की बगल में सरका दो,put_at blue_cube next_to red_cube
+twirl your base half a turn to the left,move_joint joint_1 180
+my neighbour has a red car,none
+just do whatever you like,none
+lift the thing,none
+swap them,none
+once again but this time slowly,repeat ~slower
+wave five times at my mother,wave x5

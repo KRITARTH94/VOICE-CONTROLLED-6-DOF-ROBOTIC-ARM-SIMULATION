@@ -1,0 +1,10 @@
+what,seed,tries,median_mm,within_10mm,failed,of
+front,0,0,10.84,0,0,7
+front,0,24,4.19,7,0,7
+front,0,48,2.09,7,0,7
+front,1,0,10.88,0,0,7
+front,1,24,2.2,7,0,7
+front,1,48,2.15,7,0,7
+front,2,0,10.97,0,0,7
+front,2,24,3.17,6,0,7
+front,2,48,2.29,7,0,7

@@ -30,16 +30,16 @@ from voice_arm.objects import CUBE_REST_Z, CUBES, OBSTACLE, OBSTACLE_SIZE, TABLE
 
 EXAMS = 0, 24, 48, 80
 FROZEN = os.path.join(ROOT, 'data', 'test', 'pushes.json')
-FIRST = {'box': [0.65, 0.085, 0.0, 0.10, 0.0], 'cube': [0.30, 0.066, 0.0, 0.10, 0.0]}       # before anything is learned
+FIRST = {'box side': [0.65, 0.085, 0.0, 0.10, 0.0], 'box front': [0.55, 0.085, 0.0, 0.10, 0.0], 'cube side': [0.30, 0.070, 0.0, 0.10, 0.0]}       # before anything is learned
 PARKED = -0.30, 0.40             # behind the arm, out of the way
 ASIDE = {'green_cube': (0.52, 0.28), 'blue_cube': (0.52, -0.28), 'red_cube': (0.56, 0.20)}  # the cubes wait here
 
 
-def random_task(rng, what='side'):
-    """Start and goal: 6 to 18 cm to the left or right, or 5 to 12 cm forward or back."""
+def random_task(rng, what='side', back=False):
+    """Start and goal: 6 to 18 cm to the left or right, or 5 to 12 cm forward or back (back=True: only back)."""
     while True:
         if what == 'front':
-            side, length, angle = rng.choice([-1, 1]), rng.uniform(0.05, 0.12), rng.uniform(-0.2, 0.2)
+            side, length, angle = -1 if back else rng.choice([-1, 1]), rng.uniform(0.05, 0.12), rng.uniform(-0.2, 0.2)
             start = np.array([rng.uniform(0.33, 0.47), rng.uniform(-0.12, 0.12)])
             goal = start + length * np.array([side * np.cos(angle), np.sin(angle)])
             if 0.33 < goal[0] < 0.47 and abs(goal[1]) < 0.14:
@@ -142,7 +142,8 @@ def main():
     rclpy.init()
     table = Table('green_cube' if what == 'cube' else OBSTACLE)
     kind = 'cube side' if what == 'cube' else f'box {what}'
-    exam, rows, began = frozen(what)[:10], [], time.time()
+    # Of the frozen pushes along the arm only those towards it are possible (see push.LIMITS).
+    exam, rows, began = [t for t in frozen(what) if what != 'front' or t[1][0] < t[0][0]][:10], [], time.time()
     old, table_file = [], os.path.join(ROOT, 'results', f'push_learning_{what}.csv')
     if '--resume' in sys.argv:                  # go on after a crash
         with open(push.TRIES) as f:
@@ -155,7 +156,7 @@ def main():
         mine = [r for r in old if r['seed'] == seed]
         for number in range(tries + 1):
             if number < len(mine):
-                random_task(rng, what)          # the same tasks as without the crash
+                random_task(rng, what, back=True)          # the same tasks as without the crash
                 r = mine[number]
                 model.add(r['start'], r['goal'], np.array(r['push']), r['result'])
                 if number == len(mine) - 1:
@@ -165,7 +166,7 @@ def main():
             if (number in EXAMS or number == tries) and not examined:
                 errors = []
                 for start, goal in exam:
-                    choices = model.choose(start, goal) if model.nets else np.array([FIRST[kind.split()[0]]])
+                    choices = model.choose(start, goal) if model.nets else np.array([FIRST[kind]])
                     errors.append(error(table.push(start, goal, choices)[1]))
                 rows.append([what, seed, number, round(float(np.median(errors)), 2), sum(e <= 10 for e in errors),
                              sum(np.isinf(errors)), len(errors)])
@@ -173,7 +174,7 @@ def main():
                       f'{rows[-1][4]} of {len(errors)} within 10 mm, {rows[-1][5]} failed', flush=True)
                 save_rows(f'push_learning_{what}.csv', ['what', 'seed', 'tries', 'median_mm', 'within_10mm', 'failed', 'of'], rows)
             if number < tries:
-                start, goal = random_task(rng, what)
+                start, goal = random_task(rng, what, back=True)
                 used, result, message = table.push(start, goal, model.choose(start, goal, explore=True))
                 model.add(start, goal, used, result)
                 model.fit()

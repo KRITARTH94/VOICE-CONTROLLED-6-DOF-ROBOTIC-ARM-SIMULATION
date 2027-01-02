@@ -14,7 +14,8 @@ ORDER = [('2 Robot model, 5 Parser, 6 Learning code', 'tests'), ('3 Simulation',
          ('6 Learning', 'check_learning'), ('6 Learning', 'check_obstacle'), ('6 Learning', 'learning_curves'),
          ('6 Learning', 'check_voice_learning'),
          ('9 Planning network', 'check_path_net'), ('9 Planning network', 'check_path_gazebo'),
-         ('10 Learning by doing', 'check_push_side'), ('10 Learning by doing', 'check_adapt'),
+         ('10 Learning by doing', 'check_push_side'), ('10 Learning by doing', 'check_push_front'),
+         ('10 Learning by doing', 'check_push_cube'), ('10 Learning by doing', 'check_adapt'),
          ('11 Free speech', 'check_free_speech'), ('11 Free speech', 'check_llm_live'), ('11 Free speech', 'check_table_tasks'),
          ('12 Learning over time', 'check_learning_over_time'), ('7 and 13 Demos', 'demo')]
 

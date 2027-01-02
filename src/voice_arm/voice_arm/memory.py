@@ -178,10 +178,14 @@ class Memory:
         with self.lock:
             if self.library is None:
                 self.library = self._library()
-                self.shelf = stored_model().pipeline.steps[0][1].transform([simplify(split_words(s)) for s, _ in self.library])
+                simple = [simplify(split_words(s)) for s, _ in self.library]
+                self.shelf = stored_model().pipeline.steps[0][1].transform(simple)
+                self.kinds = stored_model().pipeline.predict_proba(simple).argmax(axis=1)
             vectorizer = stored_model().pipeline.steps[0][1]
             wanted = vectorizer.transform([simplify(split_words(sentence))])
-            near = np.asarray((self.shelf @ wanted.T).todense()).ravel()
+            # Alike in letters, and of a kind that the classifier finds likely. Letters alone would mostly match filler words.
+            likely = stored_model().pipeline.predict_proba([simplify(split_words(sentence))])[0]
+            near = np.asarray((self.shelf @ wanted.T).todense()).ravel() + likely[self.kinds]
             out, used = [], []
             if self.sentences:
                 mine = vectorizer.transform([simplify(split_words(s['sentence'])) for s in self.sentences])
@@ -191,7 +195,7 @@ class Memory:
                 if len(out) >= count:
                     break
                 sentence, steps = self.library[i]
-                if used.count(steps) < 2:               # eight times the same plan would teach the model nothing
+                if used.count(steps) < (2 if steps else 1):               # eight times the same plan would teach the model nothing
                     out.append((sentence, steps))
                     used.append(steps)
             return out[::-1]                            # the most similar one last, right before the question

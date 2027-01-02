@@ -87,21 +87,22 @@ def path_times():
 
 def push_learning():
     """Error on pushes that were never practised, against the number of tries."""
-    rows = read('push_learning_side.csv')
-    figure, axes = plt.subplots(figsize=(7.5, 4))
-    seeds = sorted({r['seed'] for r in rows})
-    curves = {}
-    for i, seed in enumerate(seeds):
-        mine = [r for r in rows if r['seed'] == seed]
-        curves[seed] = column(mine, 'median_mm')
-        axes.plot(column(mine, 'tries'), curves[seed], color=BLUE, alpha=0.4, linewidth=1.4, marker='o', markersize=4,
-                  label='each random seed' if i == 0 else None)
-    if len({len(c) for c in curves.values()}) == 1:
-        axes.plot(column([r for r in rows if r['seed'] == seeds[0]], 'tries'), np.median(list(curves.values()), axis=0), color=BLUE,
-                  linewidth=2.8, label='middle seed')
-    axes.axhline(6, color=ORANGE, linewidth=1.5, linestyle='--', label='target 6 mm')
-    axes.set(xlabel='tries so far', ylabel='median error (mm)', ylim=(0, None), title='Pushing the box: 10 pushes that were never practised')
-    axes.legend(frameon=False)
+    kinds = [(f, t) for f, t in (('side', 'Box, to the side'), ('front', 'Box, back to the arm'), ('cube', 'Cube, to the side'))
+             if os.path.exists(os.path.join(RESULTS, f'push_learning_{f}.csv'))]
+    figure, all_axes = plt.subplots(1, len(kinds), figsize=(3.4 * len(kinds) + 1, 3.6), sharey=True, squeeze=False)
+    for axes, (what, title) in zip(all_axes[0], kinds):
+        rows = read(f'push_learning_{what}.csv')
+        seeds = sorted({r['seed'] for r in rows})
+        curves = [column([r for r in rows if r['seed'] == seed], 'median_mm') for seed in seeds]
+        tries = column([r for r in rows if r['seed'] == seeds[0]], 'tries')
+        for curve in curves:
+            axes.plot(tries[:len(curve)], curve, color=BLUE, alpha=0.4, linewidth=1.4, marker='o', markersize=4)
+        if len({len(c) for c in curves}) == 1:
+            axes.plot(tries, np.median(curves, axis=0), color=BLUE, linewidth=2.8)
+        axes.axhline(6, color=ORANGE, linewidth=1.5, linestyle='--')
+        axes.annotate('target 6 mm', (1, 6), xycoords=('axes fraction', 'data'), xytext=(-2, 4), textcoords='offset points', ha='right', color=ORANGE)
+        axes.set(xlabel='tries so far', ylim=(0, None), title=title)
+    all_axes[0][0].set_ylabel('median error (mm)')
     save(figure, 'push_learning.png')
 
 

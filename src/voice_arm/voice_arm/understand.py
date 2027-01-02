@@ -14,7 +14,7 @@
 from dataclasses import dataclass, replace
 import math
 
-from .abilities import checked
+from .abilities import check, checked, to_command
 from . import names
 from .commands import (Command, DEFAULT_ANGLE, DEFAULT_DISTANCE, DIRECTIONS, JOINTS, SKILL_NAMES,
                        Unclear)
@@ -121,6 +121,17 @@ def read_commands(words):
         raise Unclear('I did not hear a command.')
     parts = split_steps(words)
     commands = [c for part in parts for c in read_step(part)]
+    commands = tidied(commands)
+    if len(commands) > MOST_STEPS:
+        raise Unclear(f'That is too much at once. I can do {MOST_STEPS} steps.')
+    # A lesson is a dialogue, so its commands can't be chained.
+    if len(commands) > 1 and any(c.action in ('learn', 'save', 'forget') for c in commands):
+        raise Unclear('Please say learning commands one at a time.')
+    return commands
+
+
+def tidied(commands):
+    """Two steps that are really one: "take red and put it behind blue" is the same as "put red behind blue"."""
     for i, (first, second) in reversed(list(enumerate(zip(commands, commands[1:])))):
         if first == second and first.action == 'swap':          # "red where blue is, and blue where red is"
             del commands[i]
@@ -129,11 +140,6 @@ def read_commands(words):
             commands[i:i + 2] = [replace(second, target=f'{first.target} {second.target}')]
         elif first.action == 'pick' and second.action == 'stack' and ' ' not in second.target and first.target != second.target:
             commands[i:i + 2] = [replace(second, target=f'{first.target} {second.target}')]
-    if len(commands) > MOST_STEPS:
-        raise Unclear(f'That is too much at once. I can do {MOST_STEPS} steps.')
-    # A lesson is a dialogue, so its commands can't be chained.
-    if len(commands) > 1 and any(c.action in ('learn', 'save', 'forget') for c in commands):
-        raise Unclear('Please say learning commands one at a time.')
     return commands
 
 
@@ -450,7 +456,18 @@ def nothing_forgotten(d, commands):
 
 def said_all(sentence, commands):
     """The same question for a whole sentence and a plan from the language model. Raises Unclear."""
-    nothing_forgotten(Details([w for w in split_words(sentence) if w.text not in FILLER]), commands)
+    nothing_forgotten(Details(how_often([w for w in split_words(sentence) if w.text not in FILLER])[0]), commands)
+
+
+def from_steps(sentence, steps):
+    """The plan of the language model -> commands, after the same checks as every other plan. Raises Unclear. [] means: no command."""
+    try:
+        commands = tidied([to_command(check(step)) for step in steps or []])
+    except (KeyError, TypeError, ValueError):
+        raise Unclear(AGAIN_PLEASE) from None
+    if commands:
+        said_all(sentence, commands)
+    return commands
 
 
 def why_unclear(d):

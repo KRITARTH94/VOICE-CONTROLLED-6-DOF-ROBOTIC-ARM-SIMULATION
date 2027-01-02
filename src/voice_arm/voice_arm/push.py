@@ -24,7 +24,9 @@ NEEDED = 24                     # tries before the networks decide
 # tilt (rad), height (m), sideways (m), speed (m/s), extra length (m)
 # With less than 0.55 rad the last link of the arm reaches the tall box before the fingers do, and only the gripper may touch it.
 LIMITS = {'box': (np.array([0.55, 0.069, -0.03, 0.05, -0.03]), np.array([0.85, 0.110, 0.03, 0.30, 0.03])),
-          'cube': (np.array([0.10, 0.060, -0.01, 0.05, -0.02]), np.array([0.50, 0.072, 0.01, 0.25, 0.02]))}
+          # Pulling it back: the joints reach only up to about 0.6 rad there. Pushing it forward is out of reach.
+          'box front': (np.array([0.50, 0.069, -0.03, 0.05, -0.03]), np.array([0.62, 0.110, 0.03, 0.30, 0.03])),
+          'cube': (np.array([0.10, 0.067, -0.01, 0.05, -0.02]), np.array([0.50, 0.072, 0.01, 0.25, 0.02]))}
 SIDE_ELBOWS = [0.09, -0.33, 1.31, 0, 2.16, 0.09], [0.29, -0.07, 1.06, -0.31, 2.23, 0.55], [0.42, 0.10, 0.90, -0.46, 2.34, 0.79]
 TRIES = os.path.join(os.environ.get('VOICE_ARM_DIR', '.'), 'trained', 'push_tries.jsonl')       # from practising in Gazebo
 MEMORY = os.environ.get('VOICE_ARM_MEMORY') or os.path.join(os.environ.get('VOICE_ARM_DIR', '.'), 'memory')
@@ -34,6 +36,10 @@ MY_TRIES = os.path.join(MEMORY, 'push_tries.jsonl')     # the pushes you asked f
 def kind_of(thing, way):
     """Which model a push belongs to: box or cube, to the side or along the arm's own direction."""
     return f"{'box' if thing == OBSTACLE else 'cube'} {'side' if abs(way[1]) >= abs(way[0]) else 'front'}"
+
+
+def limits_of(kind):
+    return LIMITS.get(kind) or LIMITS[kind.split()[0]]
 
 
 def half_width(thing):
@@ -120,7 +126,7 @@ class PushModel:
     """Five small networks predict what a push will do, and one more how likely it goes wrong."""
 
     def __init__(self, kind, seed=0):
-        self.kind, self.low, self.high = kind, *LIMITS[kind.split()[0]]
+        self.kind, self.low, self.high = kind, *limits_of(kind)
         self.seen, self.results, self.rng = [], [], np.random.default_rng(seed)
         self.nets, self.risk, self.seed = [], None, seed
 
