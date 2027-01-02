@@ -14,6 +14,7 @@ stack            red_cube blue_cube                       put the first cube on 
 put_at           red_cube left_of blue_cube   distance (m)   put it next to something (next_to, left_of, right_of,
                                                           front_of, behind a cube, the wall or the obstacle)
 swap             red_cube blue_cube                       exchange their places
+push             obstacle / red_cube      x y and 5 numbers   push it there without gripping it, see push.py
 tower / line_up                                           with all three cubes
 point_at         red_cube / wall / obstacle               aim the hand at it
 answer           where red_cube / holding / table         say it, nothing moves
@@ -84,6 +85,7 @@ class MotionNode(Node):
             'put_at': lambda r: self.tasks.put_at(r.target, r.values),
             'swap': lambda r: self.tasks.swap(r.target),
             'tower': lambda r: self.tasks.tower(), 'line_up': lambda r: self.tasks.line_up(),
+            'push': lambda r: self.tasks.push(r.target, r.values),
             'point_at': lambda r: self.tasks.point_at(r.target), 'answer': lambda r: self.tasks.answer(r.target),
             'draw': self.draw, 'wave': self.wave, 'wall': self.wall,
             'run_trajectory': self.run_trajectory, 'check_trajectory': self.check_only,

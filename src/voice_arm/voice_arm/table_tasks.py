@@ -2,9 +2,12 @@
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from . import push, shapes
 from .errors import MotionError
 from .objects import CUBE_REST_Z, CUBE_SIZE, CUBES, OBSTACLE, WALLS
+from .path_check import check_trajectory
 from .pick_place import PLACES
+from .planner import GRIPPER
 from .table import SIZES
 
 # The sides of a thing, in the arm's own view: x points away from the arm, y to its left.
@@ -194,6 +197,61 @@ class TableTasks:
         """True if a wall or the box is close to a spot."""
         return any(np.abs(self.table.position(n)[:2] - spot).max() < max(SIZES[n][:2]) / 2 + CUBE_SIZE / 2 + ROOM
                    for n in self.table.poses if n not in CUBES and n in SIZES)
+
+    # --- push ----------------------------------------------------------------------------------
+
+    def push(self, name, values):
+        """Push a thing to (x, y) without gripping it. values: x, y and the five numbers of push.py.
+
+        Only the gripper may touch it, and only this thing. Everything else is checked as always."""
+        if len(values) != 7 or not np.isfinite(values).all():
+            raise MotionError('push needs 7 numbers.')
+        self.hand_must_be_free()
+        name = self.find(name)
+        box = name == OBSTACLE
+        low, high = push.LIMITS['box' if box else 'cube']
+        start, goal = self.table.position(name)[:2], np.array(values[:2])
+        if np.linalg.norm(goal - start) < 0.01 or name in WALLS:
+            raise MotionError('I cannot push it like that.')
+        if name in CUBES and (self.table.on_top_of(name) or abs(self.table.position(name)[2] - CUBE_REST_Z) > 0.01):
+            raise MotionError(f'The {label(name)} does not stand alone on the table.')
+        self._way_is_free(name, start, goal)
+        poses = push.ways_to_push(self.planner.kinematics, self.planner.down, push.half_width(name), start, goal,
+                                  np.clip(values[2:], low, high), (self.driver.q(),))
+        opening, reason = push.OPENING if box else push.CUBE_OPENING, MotionError('I cannot reach that.')
+        for above, *parts in poses:
+            try:
+                self.planner.check_goal(above)
+                paths = [shapes.trajectory(p, push.STEP, self.planner.kinematics.max_velocity) for p in parts]
+                self.planner.allow_touch(name, True, GRIPPER)
+                try:
+                    for path in paths:
+                        check_trajectory(self.planner, path)
+                finally:
+                    self.planner.allow_touch(name, False, GRIPPER)
+                approach = self.planner.plan_joints(self.driver.q(), above)
+            except MotionError as error:
+                reason = error
+                continue
+            self.driver.run(approach)
+            self.driver.move_gripper(opening)
+            for path in paths:
+                self.driver.run(path)
+            self.table.update()
+            return f'I pushed the {label(name)}.'
+        raise reason
+
+    def _way_is_free(self, name, start, goal):
+        """Refuse if the pushed thing itself would run into something, or leave the table."""
+        if not NEAR - 0.05 <= np.hypot(*goal) <= FAR + 0.05 or abs(goal[1]) > ASIDE + 0.04:
+            raise MotionError(f'The {label(name)} would be too far away there.')
+        angle = Rotation.from_quat(self.table.poses[name][1]).as_euler('zyx')[0]
+        for part in np.linspace(0, 1, 12):
+            mine = push.corners(start + (goal - start) * part, angle, SIZES[name], room=0.008)
+            for other, (position, turn) in list(self.table.poses.items()):
+                if other != name and other in SIZES and push.overlap(
+                        mine, push.corners(position[:2], Rotation.from_quat(turn).as_euler('zyx')[0], SIZES[other])):
+                    raise MotionError(f'The {label(other)} is in the way.')
 
     # --- point and tell ------------------------------------------------------------------------
 

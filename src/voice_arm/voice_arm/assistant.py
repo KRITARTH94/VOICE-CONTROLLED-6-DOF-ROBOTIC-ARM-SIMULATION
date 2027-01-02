@@ -13,7 +13,7 @@ from .grammar import UNKNOWN
 from .replies import describe, HELP, in_hindi
 from .understand import understand
 
-SKILL_ACTIONS = ('learn', 'save', 'forget', 'do', 'practise')
+SKILL_ACTIONS = ('push', 'learn', 'save', 'forget', 'do', 'practise')
 NOT_REPEATED = ('repeat', 'help', 'learn', 'save', 'forget', 'answer', 'refine')
 WIDTHS = {'': 0.16, 'bigger': 0.24, 'smaller': 0.096}          # metres, as shapes.py draws them
 

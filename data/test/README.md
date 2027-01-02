@@ -9,6 +9,8 @@ Frozen. They were committed before the training sentences for the same abilities
 | `free.csv` | phase 11: 150 more (half of them for new abilities) and 60 that mean nothing to the arm |
 | `learning.csv` | phase 12: 60 sentences with unusual words, and two other ways to say each |
 | `path_problems.json` | phase 9: 300 blocked paths for the planning network |
+| `path_scenes.json` | phase 9: 24 scenes for the same in Gazebo |
+| `pushes.json` | phase 10: 20 pushes each to the side, along the arm, and with a cube |
 
 **How the expected plan is written.** Steps are separated by `;`. Each step is the command of the robot, its target and its numbers in metres or degrees.
 `x3` at the end: three times. `~slower`, `~faster`: only this once. `draw circle bigger`: larger than usual. `remember tea time = pick red_cube + place left`: a new command with two steps.

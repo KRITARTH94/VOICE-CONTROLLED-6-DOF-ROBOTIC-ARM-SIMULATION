@@ -35,8 +35,9 @@ class Robot:
             if not self.skills.wait_ready(5):
                 return False, 'My learning part is not running.'
             # "do wave at the blue cube" carries the cube name after the skill name
-            target = ' '.join([command.target, *command.values])
-            return self.skills.send(command.action, target, pace=command.pace)
+            target = ' '.join([command.target, *(v for v in command.values if isinstance(v, str))])
+            numbers = [v for v in command.values if not isinstance(v, str)]
+            return self.skills.send(command.action, target, numbers, pace=command.pace)
         # A command sent before the motion node is found would simply get lost.
         if not self.arm.wait_ready(20):
             return False, 'I cannot reach my arm. Is the simulation running?'

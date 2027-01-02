@@ -7,6 +7,8 @@ forget                            end the lesson and throw the recording away
 do         wave                   repeat the skill
 do         wave blue_cube         same shape, but end above the cube
 do         wave   + values x y z  same shape, but end with the tool at this point
+push       obstacle left  + metres   push it, and learn from it (left, right, forward, back, aside)
+practise   push                   push the box a few times, to get better at it
 practise   wave                   improve the skill by trial and error, around objects in the way
 
 This node never moves the arm itself. It hands paths to the motion node, which checks them with
@@ -26,7 +28,7 @@ from sensor_msgs.msg import JointState
 from std_srvs.srv import Trigger
 from voice_arm_interfaces.action import ArmCommand
 
-from . import error_log
+from . import error_log, push
 from .arm_client import ArmClient
 from .clearance import ArmShape
 from .commands import SKILL_NAMES
@@ -41,6 +43,7 @@ from .skill_store import Skill, SkillStore, Version
 from .table import SIZES, Table
 
 ABOVE_CUBE = 0.10           # metres from the cube's centre to the tool at the end of "do ... at the cube"
+PUSH_DISTANCE, PUSHES = 0.10, 6     # metres if you don't say how far; pushes in one practice
 ATTEMPTS = 3                # practice runs with other random numbers if MoveIt rejects the result
 
 
@@ -56,7 +59,9 @@ class SkillNode(Node):
         self.recorder, self.lesson = Recorder(), None
         self.q = None
         self.busy, self.stop_requested = threading.Lock(), threading.Event()
-        self.commands = {'learn': self.learn, 'save': self.save, 'forget': self.forget,
+        self.pushing, self.pushing_ready = {}, threading.Event()
+        threading.Thread(target=self._load_pushing, daemon=True).start()
+        self.commands = {'push': self.push, 'learn': self.learn, 'save': self.save, 'forget': self.forget,
                          'do': self.do, 'practise': self.practise}
         listener.create_subscription(JointState, '/joint_states', self.on_joints, 50)
         listener.start()
@@ -190,7 +195,62 @@ class SkillNode(Node):
 
     # --- practising ----------------------------------------------------------------------------
 
+    # --- pushing -------------------------------------------------------------------------------
+
+    def _load_pushing(self):
+        self.pushing = push.load_models()
+        self.pushing_ready.set()
+
+    def push(self, request):
+        thing, _, way = request.target.partition(' ')
+        if way not in ('left', 'right', 'forward', 'back', 'aside'):
+            raise MotionError('Push it where? Left, right, forward or back?')
+        start = self.table.position(thing)[:2]
+        goal = push.goal_of(start, way, float(request.values[0]) if len(request.values) else PUSH_DISTANCE)
+        result = self._one_push(thing, goal)
+        if result[3]:
+            raise MotionError('It fell over.')
+        return f'I pushed it. It is {1000 * np.hypot(*result[:2]):.0f} millimetres from where you wanted it.'
+
+    def _one_push(self, thing, goal, explore=False):
+        """Push and learn from it. Returns what came out, see push.outcome."""
+        start = self.table.position(thing)[:2]
+        self.pushing_ready.wait(30)
+        kind = push.kind_of(thing, goal - start)
+        model = self.pushing.setdefault(kind, push.PushModel(kind))
+        reason = None
+        for numbers in model.choose(start, goal, explore):
+            self._check_stop()
+            try:
+                self._arm('push', target=thing, values=[*goal, *numbers])
+                break
+            except MotionError as error:
+                reason = error                      # this posture doesn't work, the next one may
+        else:
+            raise reason
+        time.sleep(0.5)
+        position, turn = self.table.poses[thing]
+        result = push.outcome(start, goal, position, Rotation.from_quat(turn).as_matrix())
+        push.remember(kind, start, goal, numbers, result)
+        model.add(start, goal, numbers, result)
+        model.fit()
+        return result
+
+    def practise_pushing(self):
+        """Push the box to and fro."""
+        errors = []
+        for number in range(PUSHES):
+            x, y = self.table.position('obstacle')[:2]
+            way = 'right' if y > 0 else 'left'
+            result = self._one_push('obstacle', push.goal_of((x, y), way, 0.06 + 0.02 * (number % 4)), explore=True)
+            if result[3]:
+                raise MotionError('It fell over.')
+            errors.append(1000 * np.hypot(*result[:2]))
+        return f'I practised {len(errors)} pushes. The last one was {errors[-1]:.0f} millimetres off.'
+
     def practise(self, request):
+        if request.target == 'push' and not self.store.load('push'):
+            return self.practise_pushing()
         skill = self._skill(request.target)
         old = skill.current
         task = Task(self.shape, skill.taught.path(SAMPLES), np.array(old.goal), self._boxes())
@@ -236,11 +296,11 @@ class SkillNode(Node):
         if self.stop_requested.is_set():
             raise Stopped()
 
-    def _arm(self, command, trajectory):
+    def _arm(self, command, trajectory=None, target='', values=()):
         self._check_stop()
         if not self.arm.wait_ready(10):
             raise MotionError('I cannot reach my arm.')
-        ok, message = self.arm.send(command, trajectory=trajectory)
+        ok, message = self.arm.send(command, target, values, trajectory)
         self._check_stop()
         if not ok:
             raise MotionError(message)

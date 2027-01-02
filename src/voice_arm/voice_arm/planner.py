@@ -42,6 +42,7 @@ ATTEMPTS = ((0.015, ('direct', 'network')), (0.010, ('network',)), (0.005, ('net
 FAST_ROOM = 0.010               # with this much room the arm moves twice as fast as the speed setting says
 REPAIR_UPDATES = 20             # of PI2, about a second
 FINGERS = ['left_finger', 'right_finger']
+GRIPPER = [*FINGERS, 'gripper_base']
 # Other starting guesses for the inverse kinematics, all in the same elbow position as home.
 IK_SEEDS = [HOME, [0.025, 0.046, 1.196, 0, 1.899, -1.546], [-0.9, 0.2, 1.1, 0, 1.8, -2.4],
             [0.4, -0.3, 1.0, 0, 2.4, -1.2]]
@@ -264,10 +265,10 @@ class Planner:
                 scene.apply_collision_object(CollisionObject(id=name, operation=CollisionObject.REMOVE))
             del self.boxes[name]
 
-    def allow_touch(self, name, allowed):
-        """Let the fingers touch one object, for gripping it."""
+    def allow_touch(self, name, allowed, links=FINGERS):
+        """Let the fingers touch one object, for gripping it. For pushing: the whole gripper."""
         with self.scene.read_write() as scene:
-            for finger in FINGERS:
+            for finger in links:
                 scene.allowed_collision_matrix.set_entry(finger, name, allowed)
 
     def attach(self, name, q):
