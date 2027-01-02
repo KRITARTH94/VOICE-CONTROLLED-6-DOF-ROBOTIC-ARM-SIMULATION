@@ -1,0 +1,3 @@
+check,result,measured
+answer while the simulation runs,PASS,"5.1 s in the middle, 7.4 s at most (target 8 s)"
+speed of the simulation meanwhile,PASS,0.95 of real time (target 0.7)

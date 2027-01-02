@@ -70,7 +70,7 @@ def play(demo):
 
     demo.title('It refuses what it cannot do safely')
     demo.say('move down thirty eight centimetres', 'hit the table')
-    demo.say('pick up the yellow cube', 'Which cube')
+    demo.say('pick up the yellow cube', 'do not have a yellow cube')
 
     demo.title('Pick and place')
     demo.say('faster', 'Speed')

@@ -29,10 +29,10 @@ def play(demo):
     demo.say('घर जाओ', 'मैं घर आ गया')
     demo.say('haath ko das centimetre left le jao aur phir wapas right das centimetre', 'हो गया')
     demo.say('draw a small star', 'That was a star')
-    demo.say('thoda jaldi karo', 'रफ़्तार')
-    demo.say('laal dibbe ko neele dibbe ke peeche rakho', 'वहाँ')
+    demo.say('thoda jaldi karo', 'गति')
+    demo.say('laal dibbe ko neele dibbe ke aage rakho', 'वहाँ')
     blue = demo.table.position('blue_cube')
-    close_to(demo, 'the red cube stands behind the blue one', 'red_cube', [demo.table.position('red_cube')[0], blue[1]])
+    close_to(demo, 'the red cube stands in front of the blue one', 'red_cube', [demo.table.position('red_cube')[0], blue[1]])
     demo.say('where is the red cube', 'The red cube is')
     demo.say('swap the red and the green cube', 'have changed places')
 
@@ -47,7 +47,7 @@ def play(demo):
     demo.say('yes', 'I learned that')
     demo.say('put it on the left', 'on the table')
     demo.say('please snag the crimson one', 'I have the red cube')
-    demo.say('beech mein rakh do', 'रख दिया')
+    demo.say('daayi taraf rakh do', 'रख दिया')
 
     demo.title('A command that you make up')
     demo.say('when I say tidy up, go home and then open the gripper', 'tidy up means')
@@ -55,9 +55,9 @@ def play(demo):
 
     demo.title('A wall, and the way around it')
     demo.say('move right 20 cm', 'Moved')
-    demo.say('baayi taraf deewar lagao', 'दीवार')
+    demo.say('beech mein deewar lagao', 'दीवार')
     demo.say('neela dibba uthao', 'उठा लिया')
-    demo.say('put it on the right', 'on the table')
+    demo.say('put it on the left', 'on the table')
     demo.say('deewar hatao', 'दीवार')
 
     demo.title('A taught movement goes around the box by itself')

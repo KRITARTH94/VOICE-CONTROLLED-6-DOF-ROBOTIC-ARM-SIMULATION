@@ -22,42 +22,48 @@ SENTENCES = ['could you hand me that crimson thing over there', 'bring yourself 
              'what sits beside the emerald one']
 LIMIT, PACE = 8.0, 0.7
 
-rclpy.init()
-p = Probe()
-p.wait_ready()
-arm = ArmClient(p)
-arm.wait_ready()
-memory, writer = Memory(tempfile.mkdtemp()), PlanWriter()
-memory.warm_up()
-if not writer.wait_ready(300):
-    sys.exit('The language model did not start.')
-moving = True
+
+def main():
+    rclpy.init()
+    p = Probe()
+    p.wait_ready()
+    arm = ArmClient(p)
+    arm.wait_ready()
+    memory, writer = Memory(tempfile.mkdtemp()), PlanWriter()
+    memory.warm_up()
+    if not writer.wait_ready(300):
+        sys.exit('The language model did not start.')
+    moving = [True]
 
 
-def keep_moving():
-    poses = ['upright', 'home']
-    while moving:
-        arm.send('go_to_pose', poses[0])
-        poses.reverse()
+    def keep_moving():
+        poses = ['upright', 'home']
+        while moving[0]:
+            arm.send('go_to_pose', poses[0])
+            poses.reverse()
 
 
-thread = threading.Thread(target=keep_moving, daemon=True)
-thread.start()
-time.sleep(2)
-rows, thinking, simulated = [], 0.0, 0.0
-for sentence in SENTENCES:
-    began, sim = time.monotonic(), p.now()
-    steps = writer.plan(sentence, memory.similar(sentence))
-    seconds = time.monotonic() - began
-    passed = p.now() - sim
-    thinking, simulated = thinking + seconds, simulated + passed
-    rows.append([sentence, round(seconds, 2), round(passed / seconds, 2), steps])
-    print(rows[-1], flush=True)
-moving = False
-thread.join(20)
-writer.close()
-save_rows('llm_live.csv', ['sentence', 'seconds', 'real_time', 'steps'], rows)
-longest = max(r[1] for r in rows)
-finish(p, [('answer while the simulation runs', longest <= LIMIT,
-            f'{statistics.median(r[1] for r in rows):.1f} s in the middle, {longest:.1f} s at most (target {LIMIT:.0f} s)'),
-           ('speed of the simulation meanwhile', simulated / thinking >= PACE, f'{simulated / thinking:.2f} of real time (target {PACE})')])
+    thread = threading.Thread(target=keep_moving, daemon=True)
+    thread.start()
+    time.sleep(2)
+    rows, thinking, simulated = [], 0.0, 0.0
+    for sentence in SENTENCES:
+        began, sim = time.monotonic(), p.now()
+        steps = writer.plan(sentence, memory.similar(sentence))
+        seconds = time.monotonic() - began
+        passed = p.now() - sim
+        thinking, simulated = thinking + seconds, simulated + passed
+        rows.append([sentence, round(seconds, 2), round(passed / seconds, 2), steps])
+        print(rows[-1], flush=True)
+    moving[0] = False
+    thread.join(20)
+    writer.close()
+    save_rows('llm_live.csv', ['sentence', 'seconds', 'real_time', 'steps'], rows)
+    longest = max(r[1] for r in rows)
+    finish(p, [('answer while the simulation runs', longest <= LIMIT,
+                f'{statistics.median(r[1] for r in rows):.1f} s in the middle, {longest:.1f} s at most (target {LIMIT:.0f} s)'),
+               ('speed of the simulation meanwhile', simulated / thinking >= PACE, f'{simulated / thinking:.2f} of real time (target {PACE})')])
+
+
+if __name__ == '__main__':       # the language model starts this file again as its own process
+    main()

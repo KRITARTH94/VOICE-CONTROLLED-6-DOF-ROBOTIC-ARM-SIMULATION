@@ -14,3 +14,4 @@ One file for each error that came up since phase 9, with its cause and what was 
 | [008](008-stuck-at-a-joint-limit.md) | 10 | The arm could never move again after stopping exactly at a joint limit | fixed |
 | [009](009-impossible-test-scenes.md) | 10 | A check wanted a movement to end inside the box | fixed |
 | [010](010-slow-language-model.md) | 11 | The language model needed 15 s, made up long lists and never came back after a timeout | fixed |
+| [011](011-half-made-shared-memory.md) | 13 | The simulation never got ready: a half-made shared memory file blocked every ROS program | fixed |

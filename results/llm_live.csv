@@ -1,0 +1,11 @@
+sentence,seconds,real_time,steps
+could you hand me that crimson thing over there,4.22,0.94,[]
+bring yourself a smidge closer to the table,6.6,0.92,"[{'do': 'move', 'way': 'down', 'cm': 2.0}]"
+mujhe woh aasmani cheez de do,4.74,0.94,[]
+everything back to how it started please,4.14,0.98,"[{'do': 'go', 'pose': 'home'}]"
+the crimson one belongs on top of the navy one,7.42,0.92,"[{'do': 'pick', 'cube': 'red'}, {'do': 'stack', 'top': 'held', 'base': 'blue'}]"
+ज़रा वो लाल वाली चीज़ थमा दो,4.54,0.97,[]
+scoot over to the left by a hand width,5.99,0.97,"[{'do': 'move', 'way': 'left', 'cm': 50}]"
+please let the thing in your claws drop,5.5,0.96,"[{'do': 'answer', 'about': 'holding'}]"
+kindly reorder the cubes so they form a queue,4.41,0.97,[{'do': 'line_up'}]
+what sits beside the emerald one,5.52,0.98,"[{'do': 'answer', 'about': 'green'}]"

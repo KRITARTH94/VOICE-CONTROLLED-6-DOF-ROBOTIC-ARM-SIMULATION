@@ -27,9 +27,6 @@ case "$1" in
     fi
     [ $# -gt 0 ] || set -- voice_arm arm.launch.py gui:=false
     source env.sh
-    # Programs that were killed leave shared memory behind, and then messages of the next start can get lost.
-    # This removes only what no running program uses.
-    fastdds shm clean > logs/shm_clean.log 2>&1 || true
     setsid ros2 launch "$@" > logs/sim.log 2>&1 &
     echo $! > "$pid_file"
     echo "started ros2 launch $* (log: logs/sim.log)" ;;

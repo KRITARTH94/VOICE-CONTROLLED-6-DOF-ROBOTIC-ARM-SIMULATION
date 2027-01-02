@@ -66,7 +66,7 @@ def _describe(command):
     if action == 'remember':
         return f'remember "{target}": ' + ', then '.join(map(describe, values))
     return {'point_at': f'point at {thing(command.target)}', 'tower': 'build a tower', 'line_up': 'put the cubes in a line',
-            'refine': f'make it {target}', 'repeat': 'do that again', 'pick': f'pick up the {target}', 'gripper': f'{target} the gripper', 'draw': f'draw a {target}',
+            'refine': f'make {target}' if ' ' in target else f'make it {target}', 'repeat': 'do that again', 'pick': f'pick up the {target}', 'gripper': f'{target} the gripper', 'draw': f'draw a {target}',
             'set_speed': f'go {target} from now on', 'save': 'save the lesson', 'forget': 'forget the lesson',
             'help': 'say what I can do'}.get(action, f'{action} {target}'.strip())
 

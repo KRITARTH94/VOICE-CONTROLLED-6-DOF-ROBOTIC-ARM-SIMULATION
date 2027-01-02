@@ -23,6 +23,6 @@ After the first answer that took more than 20 s, every later question failed at 
 12 of 45 commands, because `[` or `[]` is a choice about form, not about meaning.
 
 **Fix:** `llm.py`: one thread for writing, a new process after a timeout, a grammar made from `abilities.json` with "nothing" as one of the words to
-choose from, and 44 fixed examples in the part that is read only once. Now 3.2 s in the middle and 6.7 s at most.
+choose from, and 40 fixed examples in the part that is read only once. Now 3.2 s in the middle and 6.7 s at most.
 
 **How to avoid it:** Measure reading and writing separately. Compare once with and once without the forced format.

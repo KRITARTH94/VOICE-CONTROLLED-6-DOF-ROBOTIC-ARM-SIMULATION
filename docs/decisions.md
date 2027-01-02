@@ -25,3 +25,5 @@ One line each: what, and why.
 - 2027-01-02: The language model reads with 4 threads and writes with 1. With 4 sleeping threads writing took 0.37 s per word piece, with one 0.09 s (measured).
 - 2027-01-02: Its output format is a grammar of our own made from `abilities.json`, and "nothing" is one of the choices. With the general JSON grammar it could not end a list.
 - 2027-01-02: While writing a check I saw two of the frozen "everyday" sentences in the output of `head`. I did not use them: their unusual colour word is in no example and in no word list.
+- 2027-01-02: ROS messages use UDP on 127.0.0.1 instead of shared memory (error 011). I did not delete the broken file in `/dev/shm`, because it is outside this project.
+- 2027-01-02: `demo/scripted_demo.py` now expects "I do not have a yellow cube" instead of "Which cube?" for a yellow cube. The arm still refuses, only the answer says more.

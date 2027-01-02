@@ -79,7 +79,7 @@ First look in `logs/`. The simulation writes to `logs/sim.log`, each check to it
 | The language model is slow or the computer is small | Start with `ros2 run voice_arm voice_node --no-llm` |
 | `That path would hit something.` for every push | Fixed: MoveIt saw the box at its old place, and with little tilt the last arm link touched it first ([decisions](decisions.md)) |
 | Every movement was refused after the arm had stopped at a joint limit | Fixed, see [error 008](errors/008-stuck-at-a-joint-limit.md) |
-| `The controller did not answer` for every movement after a crash | Fixed: `scripts/sim.sh` cleans the shared memory of killed programs ([error 005](errors/005-stale-shared-memory.md)) |
+| `The controller did not answer` for every movement, or the simulation never gets ready and `logs/sim.log` has only 7 lines | Fixed: ROS no longer uses shared memory (`config/fastdds.xml`), because killed programs left broken files there ([005](errors/005-stale-shared-memory.md), [011](errors/011-half-made-shared-memory.md)). Other ROS programs on the computer can still be blocked by such a file; a restart of the computer removes it |
 
 All errors that came up since phase 9, with cause and proof, are in [errors/](errors/README.md).
 
