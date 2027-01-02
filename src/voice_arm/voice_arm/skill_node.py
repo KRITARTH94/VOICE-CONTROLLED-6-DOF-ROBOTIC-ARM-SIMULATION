@@ -8,12 +8,15 @@ do         wave                   repeat the skill
 do         wave blue_cube         same shape, but end above the cube
 do         wave   + values x y z  same shape, but end with the tool at this point
 push       obstacle left  + metres   push it, and learn from it (left, right, forward, back, aside)
+refine     wave bigger            change the movement and show it: bigger, smaller, higher, lower, faster, slower
+keep / drop                       keep the changed movement, or the old one
 practise   push                   push the box a few times, to get better at it
 practise   wave                   improve the skill by trial and error, around objects in the way
 
 This node never moves the arm itself. It hands paths to the motion node, which checks them with
 MoveIt before it runs them.
 """
+from dataclasses import replace
 import threading
 import time
 
@@ -25,6 +28,7 @@ from rclpy.executors import ExternalShutdownException, MultiThreadedExecutor
 from rclpy.node import Node
 from scipy.spatial.transform import Rotation
 from sensor_msgs.msg import JointState
+from std_msgs.msg import String
 from std_srvs.srv import Trigger
 from voice_arm_interfaces.action import ArmCommand
 
@@ -37,13 +41,15 @@ from .errors import MotionError, Stopped
 from .kinematics import ARM_JOINTS
 from .listener import Listener
 from .pi2 import practise, SAMPLES
-from .playback import make_trajectory
+from .playback import make_trajectory, safe_duration
 from .recording import Recorder, trim
+from .refine import refined
 from .skill_store import Skill, SkillStore, Version
 from .table import SIZES, Table
 
 ABOVE_CUBE = 0.10           # metres from the cube's centre to the tool at the end of "do ... at the cube"
 PUSH_DISTANCE, PUSHES = 0.10, 6     # metres if you don't say how far; pushes in one practice
+CLEAR = 0.008               # metres of room that a movement needs to everything on the table
 ATTEMPTS = 3                # practice runs with other random numbers if MoveIt rejects the result
 
 
@@ -57,11 +63,13 @@ class SkillNode(Node):
         self.shape = ArmShape()
         self.table = Table(listener)
         self.recorder, self.lesson = Recorder(), None
+        self.proposal = None                                # (name, version) that waits for "keep it"
+        self.says = self.create_publisher(String, '/arm/says', 10)
         self.q = None
         self.busy, self.stop_requested = threading.Lock(), threading.Event()
         self.pushing, self.pushing_ready = {}, threading.Event()
         threading.Thread(target=self._load_pushing, daemon=True).start()
-        self.commands = {'push': self.push, 'learn': self.learn, 'save': self.save, 'forget': self.forget,
+        self.commands = {'push': self.push, 'refine': self.refine, 'keep': self.keep, 'drop': self.drop, 'learn': self.learn, 'save': self.save, 'forget': self.forget,
                          'do': self.do, 'practise': self.practise}
         listener.create_subscription(JointState, '/joint_states', self.on_joints, 50)
         listener.start()
@@ -174,16 +182,96 @@ class SkillNode(Node):
 
     def do(self, request):
         name, _, thing = request.target.partition(' ')
-        version = self._skill(name).current
-        goal = None
+        skill, goal = self._skill(name), None
+        version = skill.for_scene(self._scene()) or skill.current
         if thing:
             goal = self._goal_at(version, self.table.position(thing) + [0, 0, ABOVE_CUBE])
         elif len(request.values):
             if len(request.values) != 3 or not np.isfinite(request.values).all():
                 raise MotionError('A new end point needs three numbers.')
             goal = self._goal_at(version, np.array(request.values))
+        if self._is_clear(version, goal):
+            self._run(version, goal, request.pace)
+            return f'That was {name}.'
+        self.says.publish(String(data='Something is in the way. I practise a way around it.'))
+        found = self._practised(skill, version, goal)
+        if found is None:
+            raise MotionError('Something is in the way, and I found no way around it.')
+        self._run(found, None, request.pace)
+        skill.versions.append(found)
+        self.store.save(skill)
+        return f'That was {name}, around what is in the way.'
+
+    def _run(self, version, goal=None, pace=''):
+        if pace:
+            duration = safe_duration(version.path(200, goal), version.duration) * {'slower': 2.0, 'faster': 0.6}[pace]
+            version = replace(version, duration=duration)
         self._arm('run_trajectory', make_trajectory(version, goal))
-        return f'That was {name}.'
+
+    def _room(self, path):
+        """Smallest distance (m) between the arm and the things on the table along a path."""
+        boxes = self._boxes()
+        return float(self.shape.distances(self.shape.kinematics.frames(path)[0], boxes)[0].min()) if boxes else np.inf
+
+    def _is_clear(self, version, goal=None):
+        """Is there enough room, and does the motion node agree?"""
+        if self._room(version.path(SAMPLES, goal)) < CLEAR:
+            return False
+        try:
+            self._arm('check_trajectory', make_trajectory(version, goal))
+            return True
+        except MotionError as error:
+            if 'hit something' in str(error):
+                return False
+            raise
+
+    def _scene(self):
+        """What stands on the table now, for recognising it later."""
+        out = []
+        tool = self.shape.kinematics.tcp(self.q)[0]
+        for name, (position, turn) in dict(self.table.poses).items():
+            if name in SIZES and np.linalg.norm(position - tool) > 0.03:
+                out.append([name, *(round(float(v), 4) for v in (*position[:2], Rotation.from_quat(turn).as_euler('zyx')[0]))])
+        return out
+
+    def _practised(self, skill, version, goal=None):
+        """A version of this movement that goes around what stands on the table now, or None."""
+        goal = np.array(version.goal if goal is None else goal)
+        task = Task(self.shape, version.path(SAMPLES, goal), goal, self._boxes())
+        for attempt in range(ATTEMPTS):
+            weights, costs = practise(task, np.array(version.weights), version.start, goal,
+                                      seed=1000 + 100 * len(skill.versions) + attempt, stopped=self.stop_requested.is_set)
+            self._check_stop()
+            new = Version('practised', weights.tolist(), version.start, goal.tolist(), version.duration, costs=costs, scene=self._scene())
+            if self._is_clear(new):
+                return new
+        return None
+
+    # --- changing it with words ----------------------------------------------------------------
+
+    def refine(self, request):
+        name, _, word = request.target.partition(' ')
+        skill = self._skill(name)
+        old = self.proposal[1] if self.proposal and self.proposal[0] == name else skill.current
+        new = refined(old, word, self.shape.kinematics)
+        if not self._is_clear(new):
+            raise MotionError('Like that I would hit something.')
+        self._run(new)
+        self.proposal = name, new
+        return 'Shall I keep it like that?'
+
+    def keep(self, _):
+        if self.proposal is None:
+            raise MotionError('There is nothing to keep.')
+        (name, version), self.proposal = self.proposal, None
+        skill = self._skill(name)
+        skill.versions.append(version)
+        self.store.save(skill)
+        return f'I will do {name} like that from now on.'
+
+    def drop(self, _):
+        self.proposal = None
+        return 'Okay, I keep the old way.'
 
     def _goal_at(self, version, position):
         """Joint angles that end at another point, with the gripper turned as it was taught."""

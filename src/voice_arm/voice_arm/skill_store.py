@@ -27,6 +27,7 @@ class Version:
     duration: float                 # seconds
     created: str = field(default_factory=lambda: time.strftime('%Y-%m-%d %H:%M:%S'))
     costs: list = field(default_factory=list)       # learning curve, only after practising
+    scene: list = field(default_factory=list)       # [name, x, y, yaw] of the things it goes around; empty: always usable
 
     def path(self, n, goal=None):
         """The movement as n poses, on request with another goal."""
@@ -41,7 +42,17 @@ class Skill:
 
     @property
     def current(self):
-        return self.versions[-1]
+        """The newest version that is not only for one scene."""
+        return [v for v in self.versions if not v.scene][-1]
+
+    def for_scene(self, scene):
+        """The newest version that was practised for the things that stand there now, or None."""
+        for version in reversed(self.versions):
+            if version.scene and same_scene(version.scene, scene):
+                return version
+            if not version.scene:
+                return None             # taught or changed after that, so the older detours don't fit any more
+        return None
 
     @property
     def taught(self):
@@ -62,6 +73,14 @@ class Skill:
         """Root mean square difference (rad) between the last recording and the taught version."""
         demo = np.array(self.demonstrations[-1])
         return float(np.sqrt(np.mean((self.taught.path(len(demo)) - demo) ** 2)))
+
+
+def same_scene(a, b):
+    """The same things, each within 1.5 cm and 10 degrees."""
+    a, b = sorted(a), sorted(b)
+    return [x[0] for x in a] == [x[0] for x in b] and all(
+        np.hypot(x[1] - y[1], x[2] - y[2]) < 0.015 and abs((x[3] - y[3] + np.pi / 4) % (np.pi / 2) - np.pi / 4) < 0.17
+        for x, y in zip(a, b))
 
 
 class SkillStore:

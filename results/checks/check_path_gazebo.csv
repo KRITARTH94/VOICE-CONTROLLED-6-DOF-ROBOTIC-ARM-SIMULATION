@@ -1,8 +1,8 @@
 check,result,measured
-"RRTConnect, same speed",INFO,"24 of 24 done, median 4.34 s, objects moved 0.03 mm at most, 2.3 mm from the path at most (RRTConnect 24)"
-"blocked scenes, network",PASS,"24 of 24 done, median 2.77 s, objects moved 0.02 mm at most, 2.0 mm from the path at most (network 24)"
-"median time, share of RRTConnect",PASS,64% (target 75%)
-"blocked scenes, full speed where there is room",PASS,"24 of 24 done, median 2.00 s, objects moved 0.03 mm at most, 2.6 mm from the path at most (network 24)"
-"carrying, RRTConnect",INFO,"10 of 10 done, median 3.75 s, objects moved 0.05 mm at most, 2.2 mm from the path at most (RRTConnect 10)"
-carrying a cube,PASS,"10 of 10 done, median 4.95 s, objects moved 0.72 mm at most, 2.8 mm from the path at most (RRTConnect 7, network 3); the cube slipped 560.5 mm at most"
-random weights still arrive,PASS,"6 of 6 done, median 7.06 s, objects moved 0.02 mm at most, 2.0 mm from the path at most (RRTConnect 4, repaired 2)"
+"RRTConnect, same speed",INFO,"24 of 24 done, median 4.47 s, objects moved 0.02 mm at most, 1.9 mm from the path at most (RRTConnect 24)"
+"blocked scenes, network",PASS,"24 of 24 done, median 2.78 s, objects moved 0.02 mm at most, 2.3 mm from the path at most (network 24)"
+"median time, share of RRTConnect",PASS,62% (target 75%)
+"blocked scenes, full speed where there is room",PASS,"24 of 24 done, median 2.02 s, objects moved 0.02 mm at most, 2.6 mm from the path at most (network 24)"
+"carrying, RRTConnect",INFO,"10 of 10 done, median 4.75 s, objects moved 0.02 mm at most, 2.0 mm from the path at most (RRTConnect 10)"
+carrying a cube,PASS,"10 of 10 done, median 1.87 s, objects moved 0.02 mm at most, 2.6 mm from the path at most (network 10); the cube slipped 1.8 mm at most"
+random weights still arrive,PASS,"6 of 6 done, median 8.01 s, objects moved 0.03 mm at most, 3.0 mm from the path at most (RRTConnect 4, repaired 2)"

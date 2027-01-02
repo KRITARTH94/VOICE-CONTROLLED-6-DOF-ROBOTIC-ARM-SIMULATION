@@ -132,7 +132,7 @@ def new_command(words):
     best, reason = None, Unclear('When you say that, what shall I do? For example, when I say tea time, go home.')
     for end in ends:
         steps = [w for w in rest[end:]]
-        if steps and (steps[0].text in GO_ON or intent_model().unknown(steps[:1])):
+        if steps and steps[0].text != ',' and (steps[0].text in GO_ON or intent_model().unknown(steps[:1])):
             continue
         while steps and steps[0].text in (',', 'to', 'then', 'hai', *MEANS):
             steps.pop(0)
@@ -373,6 +373,11 @@ def nothing_forgotten(d, commands):
             left.append(' '.join(numbers) or d.unit)
     if left:
         raise Unclear(f'What about "{left[0]}"? Please say it again in other words.')
+
+
+def said_all(sentence, commands):
+    """The same question for a whole sentence and a plan from the language model. Raises Unclear."""
+    nothing_forgotten(Details([w for w in split_words(sentence) if w.text not in FILLER]), commands)
 
 
 def why_unclear(d):

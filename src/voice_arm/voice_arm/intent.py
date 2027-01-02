@@ -107,8 +107,21 @@ class IntentModel:
         joblib.dump({'pipeline': self.pipeline, 'vocabulary': self.vocabulary}, path, compress=3)
 
 
-@lru_cache(maxsize=1)
+_better = None          # the model after learning from you, see memory.py
+
+
+def use_model(model):
+    """Use another classifier from now on. None: the one that came with the program."""
+    global _better
+    _better = model
+
+
 def intent_model():
+    return _better or stored_model()
+
+
+@lru_cache(maxsize=1)
+def stored_model():
     import joblib
     if not os.path.exists(MODEL_FILE):
         raise FileNotFoundError(f'{MODEL_FILE} is missing. Run scripts/train_commands.sh first.')
