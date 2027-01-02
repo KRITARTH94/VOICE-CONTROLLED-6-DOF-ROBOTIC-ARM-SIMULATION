@@ -1,0 +1,211 @@
+group,part,sentence,expected
+english,old,Would you mind heading back home,go_to_pose home
+english,old,Park yourself at the home position,go_to_pose home
+english,old,Stretch yourself out straight and tall,go_to_pose upright
+english,old,Scoot over to the right by eight centimetres,move_by 0 -0.08 0
+english,old,Come up fifteen centimetres,move_by 0 0 0.15
+english,old,Reach forward another six centimetres,move_by 0.06 0 0
+english,old,Back off by ten centimetres,move_by -0.1 0 0
+english,old,Swing the base round to the left by sixty degrees,move_joint joint_1 60
+english,old,Tilt your wrist down twelve degrees,move_joint joint_5 12
+english,old,Open your fingers,gripper open
+english,old,Clamp the gripper shut,gripper close
+english,old,Could you fetch me the blue cube,pick blue_cube
+english,old,Get the green one off the table,pick green_cube
+english,old,Pick the red cube up and set it down in the middle,pick red_cube; place middle
+english,old,Just put it back down,place
+english,old,Lay it down on your left side,place left
+english,old,Stand the blue cube on the red one,stack blue_cube red_cube
+english,old,Trace a square in the air,draw square
+english,old,Give us a wave,wave
+english,old,Hurry up a bit,set_speed faster
+english,old,Could you go more gently,set_speed slower
+english,old,Same again please,repeat
+english,old,Tell me what you can do,help
+english,old,Build a barrier on the right hand side,wall add right
+english,old,Knock the wall down and go home,wall remove; go_to_pose home
+english,new,Set the green cube beside the red cube,put_at green_cube next_to red_cube
+english,new,Place the blue cube six centimetres to the right of the red cube,put_at blue_cube right_of red_cube 0.06
+english,new,Put the red cube behind the green cube,put_at red_cube behind green_cube
+english,new,Move the green cube in front of the blue cube,put_at green_cube front_of blue_cube
+english,new,Exchange the green cube and the blue cube,swap green_cube blue_cube
+english,new,Make the red and green blocks trade places,swap red_cube green_cube
+english,new,Stack all three cubes on top of each other,tower
+english,new,Arrange the three cubes in a row,line_up
+english,new,Push the yellow box ten centimetres to the left,push obstacle left 0.1
+english,new,Shove the box out of the way,push obstacle aside
+english,new,Draw a star,draw star
+english,new,Draw a figure eight in the air,draw eight
+english,new,Make a small triangle,draw triangle smaller
+english,new,Draw a circle twenty centimetres wide,draw circle 0.2
+english,new,Wave twice,wave x2
+english,new,Move down two centimetres four times,move_by 0 0 -0.02 x4
+english,new,Draw the square again but faster,draw square ~faster
+english,new,Go forward and up together,move_by 0.05 0 0.05
+english,new,Point to the red cube,point_at red_cube
+english,new,Go back to your previous position,go_to_pose previous
+english,new,Where did you put the blue cube,answer where blue_cube
+english,new,Is there anything in your hand,answer holding
+english,new,What can you see on the table,answer table
+english,new,What was the last thing you did,answer last
+english,new,When I say clean up put the red cube on the right,remember clean up = pick red_cube + place right
+hindi,old,चलो अब अपने घर लौट जाओ,go_to_pose home
+hindi,old,एकदम सीधे तन जाओ,go_to_pose upright
+hindi,old,सात सेंटीमीटर दाईं ओर सरको,move_by 0 -0.07 0
+hindi,old,हल्का सा नीचे हो जाओ,move_by 0 0 -0.02
+hindi,old,अठारह सेंटीमीटर ऊपर उठ जाओ,move_by 0 0 0.18
+hindi,old,ज़रा पाँच सेंटीमीटर आगे बढ़ना,move_by 0.05 0 0
+hindi,old,दस सेंटीमीटर पीछे हो जाओ,move_by -0.1 0 0
+hindi,old,आधार को चालीस डिग्री बाईं ओर घुमाओ,move_joint joint_1 40
+hindi,old,कलाई ज़रा पंद्रह डिग्री ऊपर करना,move_joint joint_5 -15
+hindi,old,पंजा ढीला छोड़ दो,gripper open
+hindi,old,मुट्ठी कस लो,gripper close
+hindi,old,लाल डिब्बा मुझे पकड़ा दो,pick red_cube
+hindi,old,हरे वाले को हाथ में ले लो,pick green_cube
+hindi,old,नीला डिब्बा उठाकर दाईं तरफ़ रख देना,pick blue_cube; place right
+hindi,old,इसे अब नीचे उतार दो,place
+hindi,old,इसको बाईं तरफ़ टिका दो,place left
+hindi,old,हरे डिब्बे को नीले डिब्बे के ऊपर चढ़ा दो,stack green_cube blue_cube
+hindi,old,हवा में एक गोल घेरा बनाओ,draw circle
+hindi,old,ज़रा हाथ हिलाकर दिखाना,wave
+hindi,old,फुर्ती से काम करो,set_speed faster
+hindi,old,आराम से चलो ज़रा,set_speed slower
+hindi,old,एक बार और करके दिखाओ,repeat
+hindi,old,तुम्हें कौन कौन से काम आते हैं,help
+hindi,old,बाईं तरफ़ एक दीवार बना दो,wall add left
+hindi,old,सामने से दीवार उठा लो,wall remove
+hindi,new,लाल डिब्बे को हरे डिब्बे के बगल में रखो,put_at red_cube next_to green_cube
+hindi,new,नीले डिब्बे को लाल डिब्बे के दाईं ओर आठ सेंटीमीटर दूर रखो,put_at blue_cube right_of red_cube 0.08
+hindi,new,हरा डिब्बा नीले डिब्बे के पीछे रख दो,put_at green_cube behind blue_cube
+hindi,new,लाल डिब्बा दीवार के सामने रखो,put_at red_cube front_of wall
+hindi,new,लाल और हरे डिब्बे को आपस में बदल दो,swap red_cube green_cube
+hindi,new,नीले और हरे डिब्बे की अदला बदली करो,swap green_cube blue_cube
+hindi,new,तीनों डिब्बों की मीनार खड़ी करो,tower
+hindi,new,सारे डिब्बे एक लाइन में लगा दो,line_up
+hindi,new,पीले बक्से को दाईं ओर दस सेंटीमीटर धकेलो,push obstacle right 0.1
+hindi,new,बक्से को रास्ते से हटा दो,push obstacle aside
+hindi,new,एक तारा बनाओ,draw star
+hindi,new,हवा में तिकोना बनाओ,draw triangle
+hindi,new,बड़ा सा चौकोर बनाओ,draw square bigger
+hindi,new,पंद्रह सेंटीमीटर का गोला बनाओ,draw circle 0.15
+hindi,new,चार बार हाथ हिलाओ,wave x4
+hindi,new,तीन सेंटीमीटर ऊपर जाओ दो बार,move_by 0 0 0.03 x2
+hindi,new,वही काम फिर से करो लेकिन तेज़ी से,repeat ~faster
+hindi,new,एक साथ ऊपर और दाएँ जाओ,move_by 0 -0.05 0.05
+hindi,new,हरे डिब्बे की तरफ़ इशारा करो,point_at green_cube
+hindi,new,जहाँ पहले थे वहीं वापस जाओ,go_to_pose previous
+hindi,new,नीला डिब्बा किधर रखा है,answer where blue_cube
+hindi,new,क्या तुमने कुछ पकड़ रखा है,answer holding
+hindi,new,मेज़ पर क्या क्या रखा है,answer table
+hindi,new,अभी तुमने क्या किया था,answer last
+hindi,new,जब मैं कहूँ शुभ रात्रि तो घर जाओ,remember शुभ रात्रि = go_to_pose home
+mixed,old,bhai ghar laut jao ab,go_to_pose home
+mixed,old,bilkul seedhe ho jao,go_to_pose upright
+mixed,old,chhe centimeter left ko sarko,move_by 0 0.06 0
+mixed,old,halka sa upar uth jao,move_by 0 0 0.02
+mixed,old,neeche aa jao das centi,move_by 0 0 -0.1
+mixed,old,thoda aage badho yaar,move_by 0.02 0 0
+mixed,old,saat cm peeche khisak jao,move_by -0.07 0 0
+mixed,old,base ko right side pe tees degree mod do,move_joint joint_1 -30
+mixed,old,kohni ko bees degree neeche jhukao,move_joint joint_3 20
+mixed,old,apni mutthi khol do,gripper open
+mixed,old,gripper ko tight band karo,gripper close
+mixed,old,woh blue wala dabba le aao,pick blue_cube
+mixed,old,green cube apne haath mein lo,pick green_cube
+mixed,old,red wala utha ke left side pe rakh dena,pick red_cube; place left
+mixed,old,ab isko table pe rakh bhi do,place
+mixed,old,cube ko right ki taraf rakh dena,place right
+mixed,old,hara dabba laal wale ke upar chadha do,stack green_cube red_cube
+mixed,old,air mein ek square banake dikhao,draw square
+mixed,old,zara hello wave karo sabko,wave
+mixed,old,speed thodi badha do,set_speed faster
+mixed,old,"itna fast mat chalo, slow karo",set_speed slower
+mixed,old,ek baar aur same cheez karo,repeat
+mixed,old,apne saare commands batao,help
+mixed,old,daayin side ek deewar khadi karo,wall add right
+mixed,old,wall gira do phir home chale jao,wall remove; go_to_pose home
+mixed,new,laal cube ko neele cube ke paas rakho,put_at red_cube next_to blue_cube
+mixed,new,hara dabba laal dabbe ke left mein das cm door rakho,put_at green_cube left_of red_cube 0.1
+mixed,new,blue cube ko green cube ke peeche rakh do,put_at blue_cube behind green_cube
+mixed,new,red cube ko wall ke aage rakho,put_at red_cube front_of wall
+mixed,new,red aur blue cube ko swap kar do,swap red_cube blue_cube
+mixed,new,hare aur laal dabbe ki jagah exchange karo,swap red_cube green_cube
+mixed,new,teeno dabbe ek ke upar ek rakh do,tower
+mixed,new,saare cubes ko line mein lagao,line_up
+mixed,new,yellow box ko left mein dhakka do,push obstacle left
+mixed,new,box ko pandrah centimeter right push karo,push obstacle right 0.15
+mixed,new,ek star bana ke dikhao,draw star
+mixed,new,hawa mein eight banao,draw eight
+mixed,new,bada wala triangle banao,draw triangle bigger
+mixed,new,chhota square draw karo,draw square smaller
+mixed,new,do baar haath hilao,wave x2
+mixed,new,paanch cm left jao teen baar,move_by 0 0.05 0 x3
+mixed,new,wahi dobara karo par dheere se,repeat ~slower
+mixed,new,upar aur left ek saath jao,move_by 0 0.05 0.05
+mixed,new,red cube ki taraf point karo,point_at red_cube
+mixed,new,pehle wali position pe wapas jao,go_to_pose previous
+mixed,new,green cube kidhar hai,answer where green_cube
+mixed,new,abhi kya pakda hua hai tumne,answer holding
+mixed,new,table pe kya kya pada hai,answer table
+mixed,new,tumne abhi abhi kya kiya,answer last
+mixed,new,jab main bolu party time to dance karo,remember party time = do dance
+unrelated,,The red cube fell behind the sofa,none
+unrelated,,She built a wall around her garden,none
+unrelated,,My left hand is colder than my right hand,none
+unrelated,,He waved at the bus driver,none
+unrelated,,There are three cubes of ice in my glass,none
+unrelated,,The wall in the living room needs paint,none
+unrelated,,मेरे हाथ गंदे हैं धोने जाना है,none
+unrelated,,दीवार पर तस्वीर टंगी है,none
+unrelated,,bachche ne laal cube kho diya,none
+unrelated,,uske haath mein ghadi hai,none
+unrelated,,Can you order a pizza for tonight,none
+unrelated,,Where are my glasses,none
+unrelated,,What did you have for lunch,none
+unrelated,,Push the meeting to Thursday,none
+unrelated,,Draw me a map of the city,none
+unrelated,,When I say something you never listen,none
+unrelated,,The train leaves in ten minutes,none
+unrelated,,Put the milk in the fridge,none
+unrelated,,He is taller than his brother,none
+unrelated,,Turn left at the next traffic light,none
+unrelated,,"Point taken, let's move on to the next topic",none
+unrelated,,We moved to a bigger flat last year,none
+unrelated,,The tower of London is very old,none
+unrelated,,I will be back in a moment,none
+unrelated,,Swap your shift with Rahul,none
+unrelated,,Let us take a short break,none
+unrelated,,How many people live in India,none
+unrelated,,That film was a real star performance,none
+unrelated,,Set an alarm for seven,none
+unrelated,,Remember to buy bread,none
+unrelated,,आज शाम को बारिश होगी,none
+unrelated,,मेरी गाड़ी स्टार्ट नहीं हो रही,none
+unrelated,,ऊपर वाले पड़ोसी बहुत शोर करते हैं,none
+unrelated,,दस मिनट बाद फ़ोन करना,none
+unrelated,,उसने मुझे बड़ा सा तोहफ़ा दिया,none
+unrelated,,चाबी कहाँ रख दी तुमने,none
+unrelated,,तारे आसमान में चमक रहे हैं,none
+unrelated,,थोड़ा नमक और डालो,none
+unrelated,,गाड़ी धीरे चलाया करो बेटा,none
+unrelated,,लाइन में खड़े रहो टिकट मिलेगी,none
+unrelated,,अगले स्टेशन पर उतर जाना,none
+unrelated,,बाएँ वाली दुकान बंद है,none
+unrelated,,मुझे तीन किलो आलू चाहिए,none
+unrelated,,कल परीक्षा है पढ़ाई करो,none
+unrelated,,aaj dinner mein kya hai,none
+unrelated,,mera charger kisne liya,none
+unrelated,,gaadi peeche karo bhai,none
+unrelated,,yaar bahut garmi hai aaj,none
+unrelated,,ticket book kar do kal ki,none
+unrelated,,woh hamesha late aata hai,none
+unrelated,,TV ka remote do,none
+unrelated,,usne phone pe kya bola,none
+unrelated,,train ka time kya hai,none
+unrelated,,do minute ruk kar baat karte hain,none
+unrelated,,paani ki tanki bhar gayi,none
+unrelated,,office se jaldi nikal gaya,none
+unrelated,,meri bike ka tyre puncture hai,none
+unrelated,,chal chai peene chalte hain,none
+unrelated,,ek baat bata tu kal kahan tha,none
+unrelated,,sabzi mein namak kam hai,none

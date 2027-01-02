@@ -1,0 +1,71 @@
+group,sentence,expected
+everyday,could you grab the crimson block for me,pick red_cube
+everyday,I want the red one in your hand,pick red_cube
+everyday,get hold of the blue block,pick blue_cube
+everyday,lift that green thing up,pick green_cube
+everyday,bring the blue cube over to the right side,pick blue_cube; place right
+everyday,shift the green block to the left,pick green_cube; place left
+everyday,drop it over there on the right,place right
+everyday,leave it in the centre,place middle
+everyday,raise your hand by ten centimetres,move_by 0 0 0.1
+everyday,lower yourself a bit,move_by 0 0 -0.02
+everyday,go a little higher,move_by 0 0 0.02
+everyday,slide five centimetres to your left,move_by 0 0.05 0
+everyday,rotate your base anticlockwise by 30 degrees,move_joint joint_1 30
+everyday,swivel the base to the right by forty five degrees,move_joint joint_1 -45
+everyday,release your grip,gripper open
+everyday,"you are too slow, speed it up",set_speed faster
+everyday,"take it easy, not so fast",set_speed slower
+everyday,say hello to everyone,wave
+everyday,put a barrier in the centre,wall add middle
+everyday,get rid of that barrier,wall remove
+everyday,make a round shape in the air,draw circle
+everyday,one more time please,repeat
+everyday,return to your starting position,go_to_pose home
+everyday,go back to where you started,go_to_pose home
+everyday,what are your abilities,help
+everyday,place the red cube on top of the green cube,stack red_cube green_cube
+everyday,freeze,stop
+everyday,zara woh laal wala dabba pakad lo,pick red_cube
+everyday,neela wala mujhe utha ke do,pick blue_cube
+everyday,hare dabbe ko daayin or rakh do,pick green_cube; place right
+everyday,isko idhar beech mein chhod do,place middle
+everyday,thoda sa upar ho jao,move_by 0 0 0.02
+everyday,paanch centimetre baayin taraf khisko,move_by 0 0.05 0
+everyday,apna haath kholo zara,gripper open
+everyday,mutthi band karo,gripper close
+everyday,thoda dheere chalo bhai,set_speed slower
+everyday,jaldi jaldi karo,set_speed faster
+everyday,sabko namaste karo,wave
+everyday,apni jagah par wapas aa jao,go_to_pose home
+everyday,raste mein ek deewar khadi kar do,wall add middle
+everyday,yeh deewar hata do yahan se,wall remove
+everyday,hawa mein gola banao,draw circle
+everyday,phir se wahi karo,repeat
+everyday,tum kya kya kar lete ho,help
+everyday,नीले डिब्बे को लाल डिब्बे के ऊपर रख दो,stack blue_cube red_cube
+everyday,ज़रा दस सेंटीमीटर नीचे आओ,move_by 0 0 -0.1
+everyday,बेस को बीस डिग्री दाईं ओर घुमा दो,move_joint joint_1 -20
+everyday,वो हरा वाला पकड़ लो,pick green_cube
+new,put the red cube next to the blue one,put_at red_cube next_to blue_cube
+new,swap the red and the blue cube,swap red_cube blue_cube
+new,build a tower with all three cubes,tower
+new,line up the cubes,line_up
+new,draw a triangle,draw triangle
+new,draw a bigger circle,draw circle bigger
+new,wave three times,wave x3
+new,move up and left at the same time,move_by 0 0.05 0.05
+new,where is the green cube,answer where green_cube
+new,what are you holding,answer holding
+new,go back to where you were before,go_to_pose previous
+new,point at the blue cube,point_at blue_cube
+new,when I say tea time pick up the red cube and put it on the left,remember tea time = pick red_cube + place left
+new,do that again but slower,repeat ~slower
+new,put the red cube ten centimetres to the left of the green cube,put_at red_cube left_of green_cube 0.1
+new,laal aur neele cube ki jagah badal do,swap red_cube blue_cube
+new,teeno cube ka tower banao,tower
+new,haath ko teen baar hilao,wave x3
+new,laal cube kahan hai,answer where red_cube
+new,tumhare haath mein kya hai,answer holding
+new,chhota sa gola banao,draw circle smaller
+new,hara cube deewar ke peeche rakho,put_at green_cube behind wall

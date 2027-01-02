@@ -1,0 +1,61 @@
+sentence,expected,other,another
+snatch the scarlet block,pick red_cube,snatch up the scarlet cube,please snatch that scarlet one
+bag the navy cube for me,pick blue_cube,bag me the navy block,I want the navy one bagged
+collect the emerald piece,pick green_cube,collect that emerald block,could you collect the emerald cube
+plonk it on the left,place left,plonk that down on the left side,just plonk it to the left
+park it in the centre spot,place middle,park this in the centre,park it right in the middle
+hoist yourself five centimetres,move_by 0 0 0.05,hoist up five centimetres,do a five centimetre hoist
+sink by three centimetres,move_by 0 0 -0.03,sink three centimetres please,sink down three centimetres
+nudge rightwards,move_by 0 -0.05 0,give a nudge to the right,nudge over right
+budge left by four centimetres,move_by 0 0.04 0,budge four centimetres left,budge over to the left four centimetres
+scooch forward a bit,move_by 0.02 0 0,scooch a little forward,scooch slightly ahead
+twirl the base left forty degrees,move_joint joint_1 40,twirl your base forty degrees to the left,base twirl left forty degrees
+crank the elbow up ten degrees,move_joint joint_3 -10,crank your elbow ten degrees up,elbow crank up by ten degrees
+unhand it,gripper open,unhand that thing,unhand whatever you hold
+clutch tightly,gripper close,clutch it tight,clutch firmly now
+step on it,set_speed faster,step on the gas,come on step on it
+chill out with the pace,set_speed slower,chill a little,chill with that speed
+encore,repeat,encore please,give me an encore
+off to base camp,go_to_pose home,back to base camp,return to base camp
+attention soldier,go_to_pose upright,stand to attention,at attention now
+greet the crowd,wave,greet the audience,greet all the people
+erect a partition on the right,wall add right,put a partition on the right,partition on the right side please
+demolish the partition,wall remove,demolish that wall,"please demolish it, the partition"
+sketch a ring,draw circle,sketch me a ring in the air,"a ring please, sketch it"
+sketch a box shape,draw square,sketch the box outline,sketch a boxy outline
+pile the scarlet cube onto the navy cube,stack red_cube blue_cube,pile scarlet on navy,pile up the scarlet block on the navy block
+make a skyscraper,tower,build me a skyscraper,skyscraper out of the cubes please
+queue up the cubes,line_up,make the cubes queue up,put all the cubes in a queue
+bulldoze the yellow box to the left,push obstacle left,bulldoze that box left,bulldoze the box over to the left side
+aim at the emerald cube,point_at green_cube,take aim at the emerald block,aim your hand at the emerald one
+rewind to the last position,go_to_pose previous,rewind your position,rewind to where you stood
+laal tukda dabocho,pick red_cube,laal wala tukda daboch lo,zara laal tukde ko dabocho
+neela guta uthaiyo,pick blue_cube,neele gute ko uthaiyo,woh neela guta uthaiyo zara
+hari goti le lo,pick green_cube,hari wali goti utha lo,mujhe hari goti chahiye
+baayin taraf patak do,place left,isko baayin taraf patko,patak do ise baayin or
+beech mein tika de,place middle,isko beech mein tika,tika de ise beech mein
+paanch centimeter uchko,move_by 0 0 0.05,uchko paanch centimeter,zara paanch cm uchak jao
+teen centimeter jhuk jao,move_by 0 0 -0.03,jhuko teen centimeter,thoda jhuk jao teen centimeter
+daayen ko ragdo,move_by 0 -0.05 0,daayen taraf ragdo,zara daayen ragad lo
+apna panja pasaro,gripper open,panja pasar do,zara panja pasaro na
+panja bheench lo,gripper close,panja bheencho,kas ke panja bheench lo
+gaadi bhagao,set_speed faster,bhagao zara,thoda aur bhagao
+aaram farmao,set_speed slower,thoda aaram farmao,aaram farmate hue chalo
+phir ho jaye,repeat,ek aur ho jaye,phir se ho jaye wahi
+apne thikane pe jao,go_to_pose home,thikane pe laut jao,wapas thikane chalo
+savdhan ho jao,go_to_pose upright,savdhan khade raho,ab savdhan
+sabko tata karo,wave,tata bolo sabko,zara tata kar do
+daayen ek aad bana do,wall add right,daayen taraf aad lagao,ek aad daayen mein khadi karo
+aad tod do,wall remove,woh aad hata do,aad ko gira do
+ek chhalla banao,draw circle,hawa mein chhalla banao,chhalla bana ke dikhao
+ek imarat banao cubes ki,tower,cubes ki imarat khadi karo,teeno cubes se imarat banao
+सुर्ख़ डिब्बा उठाओ,pick red_cube,सुर्ख़ वाला उठा लो,मुझे सुर्ख़ डिब्बा दो
+आसमानी डिब्बा पकड़ो,pick blue_cube,आसमानी वाला पकड़ लो,ज़रा आसमानी डिब्बे को पकड़ो
+इसे बाईं बगल में सरका के धर दो,place left,इसे बाईं ओर धर दो,बाईं तरफ़ धर दे इसे
+बीचोंबीच धर दो,place middle,इसे बीचोंबीच धर दे,बीचोंबीच रख के छोड़ दो
+चार सेंटीमीटर उछलो,move_by 0 0 0.04,उछलो चार सेंटीमीटर,ज़रा चार सेंटीमीटर उछल जाओ
+डेरे पर लौटो,go_to_pose home,अपने डेरे पर जाओ,डेरे पर वापस चलो
+फुर्ती दिखाओ,set_speed faster,थोड़ी फुर्ती दिखाओ,फुर्ती दिखाओ ज़रा भाई
+सुस्ताओ थोड़ा,set_speed slower,ज़रा सुस्ताओ,थोड़ा सुस्ता के चलो
+आड़ गिरा दो,wall remove,वह आड़ गिराओ,आड़ को हटा दो
+हरे डिब्बे को निशाना बनाओ,point_at green_cube,हरे वाले पर निशाना लगाओ,निशाना हरे डिब्बे पर लगाओ
