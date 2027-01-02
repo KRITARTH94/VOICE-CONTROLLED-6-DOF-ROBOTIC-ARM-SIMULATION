@@ -1,0 +1,5 @@
+check,result,measured
+taught movement with the box in the way,PASS,"5 of 5 scenes done without ""practise"", nothing moved more than 0.01 mm"
+the same scene again,PASS,"5 of 5 done at once, with the remembered version"
+six words,PASS,"bigger size +35%, smaller size -30%, higher height +20%, lower height -20%, faster time -23%, slower time +39% (target 15%)"
+keep it,PASS,"""I will do swing like that from now on."""

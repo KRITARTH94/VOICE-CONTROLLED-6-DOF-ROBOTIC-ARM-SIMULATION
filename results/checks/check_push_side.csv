@@ -1,0 +1,5 @@
+check,result,measured
+20 new pushes (side),PASS,"median error 1.5 mm (target 6), 20 of 20 within 10 mm (target 17), 0 fell over (target 1 at most), 0 failed, 239 tries learned from"
+nothing else was moved (side),PASS,0.01 mm at most
+"""push the box 12 cm to the right""",PASS,"""I pushed it. It is 0 millimetres from where you wanted it."", 0.1 mm off, 1 try remembered"
+a push off the table is refused,PASS,"""I cannot reach that."""

@@ -19,3 +19,5 @@ One line each: what, and why.
 - 2027-01-02: "Forget my data" deletes `memory/` (sentences, words, commands, sounds, your pushes). Movements that you taught stay in `skills/`, because you made them on purpose.
 - Free speech: 805 more example sentences (`data/commands/more.csv`, from my own templates) and three more tuning sets. The frozen sentences were only counted, never read while tuning.
 - A sentence that starts like a question ("is the red cube on the left") never starts a movement. "Don't go so fast" keeps meaning stop in Hindi ("mat chalo"), because one stop too many is safer.
+- One of the 240 push tries was removed from `trained/push_tries.jsonl`: it has no result, because the arm was stuck at a joint limit then (error 008), so it says nothing about pushing.
+- 2027-01-02: "Bigger" and "smaller" scale the weights of a movement. If that changes its size by less than 15% (a long way with nearly no shape), the path is scaled about its middle instead.

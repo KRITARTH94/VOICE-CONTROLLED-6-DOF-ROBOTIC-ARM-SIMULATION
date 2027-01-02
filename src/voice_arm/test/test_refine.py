@@ -35,6 +35,29 @@ def test_each_word(word):
     assert sign * (after[what] / before[what] - 1) >= 0.15
 
 
+def one_way():
+    """A wide swing that ends on the other side: all way and nearly no shape."""
+    down = ARM.tcp(np.array([-0.491, -0.334, 0.840, 0.0, 2.635, -2.062]))[1]
+    q, out = np.array([-0.491, -0.334, 0.840, 0.0, 2.635, -2.062]), []
+    for s in dmp.min_jerk(np.linspace(0, 1, 400)):
+        q = ARM.inverse(np.array([0.42, -0.18 + 0.36 * s, 0.30]), down, q)
+        out.append(q)
+    return Version('taught', dmp.fit([np.array(out)]).tolist(), out[0].tolist(), out[-1].tolist(), 6.0)
+
+
+@pytest.mark.parametrize('word, sign', [('bigger', 1), ('smaller', -1)])
+def test_size_of_a_movement_that_ends_somewhere_else(word, sign):
+    old = one_way()
+    assert sign * (measure(refined(old, word, ARM))['size'] / measure(old)['size'] - 1) >= 0.15
+
+
+def test_no_faster_than_the_joints_allow():
+    old = one_way()
+    old.duration = 0.1
+    with pytest.raises(MotionError, match='any faster'):
+        refined(old, 'faster', ARM)
+
+
 def test_unknown_word():
     with pytest.raises(MotionError):
         refined(movement(), 'greener', ARM)

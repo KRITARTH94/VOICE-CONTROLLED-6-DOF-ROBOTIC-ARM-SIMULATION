@@ -1,0 +1,6 @@
+scene,x,y,done,message,moved_mm,again,message_again,versions
+1,0.42,0.0,True,"That was swing, around what is in the way.",0.01,True,That was swing.,2
+2,0.45,0.06,True,"That was swing, around what is in the way.",0.01,True,That was swing.,3
+3,0.4,-0.06,True,"That was swing, around what is in the way.",0.01,True,That was swing.,4
+4,0.47,0.02,True,"That was swing, around what is in the way.",0.0,True,That was swing.,5
+5,0.43,0.1,True,"That was swing, around what is in the way.",0.0,True,That was swing.,6

@@ -12,9 +12,10 @@ import rclpy
 
 from probe import finish, Probe, save_rows, SkillNodeProcess
 from voice_arm.arm_client import ArmClient
+from voice_arm.clearance import ArmShape
 from voice_arm.gazebo import add_obstacle, remove_model, set_pose
 from voice_arm.kinematics import ArmKinematics
-from voice_arm.objects import CUBE_REST_Z, CUBES, OBSTACLE, WALLS
+from voice_arm.objects import CUBE_REST_Z, CUBES, OBSTACLE, OBSTACLE_SIZE, TABLE_TOP, WALLS
 from voice_arm.skill_store import SkillStore
 
 rclpy.init()
@@ -31,12 +32,12 @@ for name in list(p.objects):
 for name, (x, y) in {'green_cube': (0.30, 0.34), 'blue_cube': (0.30, -0.34), 'red_cube': (0.25, 0.38)}.items():
     set_pose(name, x, y, CUBE_REST_Z + 0.001)           # away from the swing
 arm.send('gripper', 'open')
-arm.send('set_speed', values=[1.0])
+arm.send('set_speed', values=[0.5])         # the speed after the start, as somebody would teach it
 arm.send('go_to_pose', 'home')
 arm.send('move_to', values=[0.42, -0.20, 0.24])
 START = p.q().copy()
 skills.send('learn', 'swing')
-for step in ([0, 0.40, 0], [0, -0.20, 0.06]):
+for step in ([0, 0.40, 0], [0, 0, 0.06]):        # it ends on the left, because no way leads to an end inside the box
     ok, message = arm.send('move_by', values=step)
     if not ok:
         raise SystemExit(f'teaching: {message}')
@@ -65,9 +66,19 @@ def measure(version, t, q, path):
     return float(np.ptp(part[:, 1])), float(part[:, 2].mean()), float(t[last] - t[begin])
 
 
+def room(path, x, y):
+    """Smallest distance (mm) between the arm and the box along some poses."""
+    box = [(np.array([x, y, TABLE_TOP + OBSTACLE_SIZE[2] / 2]), np.eye(3), OBSTACLE_SIZE)]
+    return 1000 * float(shape.distances(model.frames(np.atleast_2d(path))[0], box)[0].min())
+
+
+shape, taught = ArmShape(), SkillStore(folder).load('swing').current
 # --- five scenes ---------------------------------------------------------------------------------
 for number, (x, y) in enumerate([(0.42, 0.00), (0.45, 0.06), (0.40, -0.06), (0.47, 0.02), (0.43, 0.10)], 1):
     arm.send('go_to_joints', values=START)
+    ends, way = min(room(taught.start, x, y), room(taught.goal, x, y)), room(taught.path(100), x, y)
+    if ends < 8 or way > 0:
+        raise SystemExit(f'scene {number} tests nothing: {ends:.0f} mm of room at the ends, {way:.0f} mm on the taught way')
     add_obstacle(x, y)
     p.sleep(1.0)
     before = {n: v.copy() for n, v in p.objects.items()}

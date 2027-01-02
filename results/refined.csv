@@ -1,0 +1,7 @@
+word,what,before,after,change_percent,message,enough
+bigger,size,0.3997,0.5397,35.0,Shall I keep it like that?,True
+smaller,size,0.3998,0.2799,-30.0,Shall I keep it like that?,True
+higher,height,0.2504,0.3004,20.0,Shall I keep it like that?,True
+lower,height,0.2508,0.2009,-19.9,Shall I keep it like that?,True
+faster,time,3.52,2.72,-22.7,Shall I keep it like that?,True
+slower,time,3.5,4.86,38.9,Shall I keep it like that?,True
