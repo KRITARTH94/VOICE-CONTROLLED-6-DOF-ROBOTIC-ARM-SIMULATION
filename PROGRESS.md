@@ -1,5 +1,11 @@
 # Progress
 
+## Phase 9: A neural network that plans the path (IN PROGRESS)
+
+**Next step:** move the prototype into `training/` and `voice_arm/path_net.py`, train 3 seeds, then build it into `planner.py`.
+
+- Done first: Gazebo requests are repeated up to 4 times; every refused movement and every error of a node is written to `logs/errors/`.
+
 ## Phase 1: Check the VM and install (PASSED)
 
 | Item | Found |

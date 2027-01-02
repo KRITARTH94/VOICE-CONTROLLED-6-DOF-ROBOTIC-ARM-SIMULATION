@@ -22,3 +22,6 @@ export.log
 
 # what the engines heard in my recordings, also people in the background
 results/my_voice_engines_all.csv
+
+# what the arm learned from me
+memory/

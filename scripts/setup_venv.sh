@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Creates .venv for the speech packages. No root needed.
+# Creates .venv for the Python packages. No root needed.
+#   scripts/setup_venv.sh          what the robot programs need (requirements.txt)
+#   scripts/setup_venv.sh train    also PyTorch and Typst, for training and the report
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -10,5 +12,6 @@ cd "$(dirname "$0")/.."
 constraints=$(mktemp); trap 'rm -f "$constraints"' EXIT
 /usr/bin/python3 -c 'import numpy; print(f"numpy=={numpy.__version__}")' > "$constraints"
 .venv/bin/pip install -c "$constraints" -r requirements.txt
+[ "${1:-}" != train ] || .venv/bin/pip install -c "$constraints" -r requirements-train.txt
 
 touch .venv/COLCON_IGNORE   # colcon must not search the venv for packages

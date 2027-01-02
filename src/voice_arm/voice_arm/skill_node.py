@@ -26,6 +26,7 @@ from sensor_msgs.msg import JointState
 from std_srvs.srv import Trigger
 from voice_arm_interfaces.action import ArmCommand
 
+from . import error_log
 from .arm_client import ArmClient
 from .clearance import ArmShape
 from .commands import SKILL_NAMES
@@ -88,11 +89,13 @@ class SkillNode(Node):
             result.success = True
         except MotionError as error:
             result.message = str(error)
+            error_log.write('skills', error_log.describe_request(goal.request), error)
         except Stopped:
             result.message = 'Halted.'
         except Exception as error:      # a bug must not leave the caller without an answer
             self.get_logger().error(f'{goal.request.command} failed: {error!r}')
             result.message = 'Something went wrong inside me. Please check the log.'
+            error_log.write('skills', error_log.describe_request(goal.request), result.message, error)
         finally:
             self.busy.release()
         self.get_logger().info(f'{goal.request.command} {goal.request.target}: {result.message}')

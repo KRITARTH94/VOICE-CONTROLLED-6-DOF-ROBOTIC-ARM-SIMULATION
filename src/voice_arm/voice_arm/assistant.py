@@ -6,6 +6,7 @@ from collections import deque
 import itertools
 import threading
 
+from . import error_log
 from .commands import Command, Unclear
 from .grammar import UNKNOWN
 from .replies import describe, HELP, in_hindi
@@ -109,6 +110,7 @@ class Assistant:
                     ok, message = (True, HELP) if command.action == 'help' else self.robot.execute(command)
                 except Exception as error:
                     ok, message = False, f'Something went wrong: {error}'
+                    error_log.write('voice', describe(command), message, error)
                 if generation != self.generation:
                     break               # the reply to "stop" was already given
                 results.append(self._answer(message, hindi))
