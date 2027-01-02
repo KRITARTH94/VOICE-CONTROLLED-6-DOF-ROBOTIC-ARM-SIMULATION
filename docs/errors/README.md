@@ -11,3 +11,4 @@ One file for each error that came up since phase 9, with its cause and what was 
 | [005](005-stale-shared-memory.md) | 9 | "The controller did not answer" for every movement: shared memory of killed programs | fixed |
 | [006](006-carried-cube-in-the-wrong-place.md) | 9 | MoveIt saw the carried cube in the wrong place, so free paths were refused | fixed |
 | [007](007-comma-after-a-new-name.md) | 12 | "When I say tea time, ..." failed because of the comma | fixed |
+| [008](008-stuck-at-a-joint-limit.md) | 10 | The arm could never move again after stopping exactly at a joint limit | fixed |

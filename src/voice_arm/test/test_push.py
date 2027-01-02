@@ -55,3 +55,12 @@ def test_it_learns_from_tries():
 
 def test_aside():
     assert push.goal_of((0.35, 0.05), 'aside', 0.1)[1] > 0.1 and push.goal_of((0.35, -0.05), 'aside', 0.1)[1] < -0.1
+
+
+def test_an_arm_at_its_limit_can_move_again():
+    arm = ArmKinematics()
+    q = np.array(HOME)
+    q[2] = arm.upper[2] + 2e-6              # what the joint sensors say after stopping at the limit
+    assert (arm.just_inside(q) < arm.upper).all() and np.abs(arm.just_inside(q) - q).max() < 2e-4
+    q[2] = arm.upper[2] + 0.1
+    assert arm.just_inside(q)[2] == q[2]    # a real error is not hidden

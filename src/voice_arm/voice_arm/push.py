@@ -19,6 +19,7 @@ CUBE_OPENING = 0.012            # the same for a cube
 FINGER = 0.015                  # half the depth of a finger
 STEP = 0.02                     # seconds between two poses of a path
 ABOVE = 0.10
+ROOM = 0.02                     # rad that a push stays away from the joint limits
 NEEDED = 24                     # tries before the networks decide
 # tilt (rad), height (m), sideways (m), speed (m/s), extra length (m)
 # With less than 0.55 rad the last link of the arm reaches the tall box before the fingers do, and only the gripper may touch it.
@@ -26,7 +27,8 @@ LIMITS = {'box': (np.array([0.55, 0.069, -0.03, 0.05, -0.03]), np.array([0.85, 0
           'cube': (np.array([0.10, 0.060, -0.01, 0.05, -0.02]), np.array([0.50, 0.072, 0.01, 0.25, 0.02]))}
 SIDE_ELBOWS = [0.09, -0.33, 1.31, 0, 2.16, 0.09], [0.29, -0.07, 1.06, -0.31, 2.23, 0.55], [0.42, 0.10, 0.90, -0.46, 2.34, 0.79]
 TRIES = os.path.join(os.environ.get('VOICE_ARM_DIR', '.'), 'trained', 'push_tries.jsonl')       # from practising in Gazebo
-MY_TRIES = os.path.join(os.environ.get('VOICE_ARM_DIR', '.'), 'memory', 'push_tries.jsonl')     # the pushes you asked for
+MEMORY = os.environ.get('VOICE_ARM_MEMORY') or os.path.join(os.environ.get('VOICE_ARM_DIR', '.'), 'memory')
+MY_TRIES = os.path.join(MEMORY, 'push_tries.jsonl')     # the pushes you asked for
 
 
 def kind_of(thing, way):
@@ -55,7 +57,7 @@ def line(arm, q, a, b, hand, speed):
     out = []
     for part in x ** 3 * (10 - 15 * x + 6 * x * x):
         q = arm.inverse(a + (b - a) * part, hand, q)
-        if q is None or out and np.abs(q - out[-1]).max() > 0.3:
+        if q is None or out and np.abs(q - out[-1]).max() > 0.3 or (q < arm.lower + ROOM).any() or (q > arm.upper - ROOM).any():
             return None
         out.append(q)
     return np.array(out)
@@ -189,9 +191,9 @@ def load_models(files=(TRIES, MY_TRIES), seed=0):
     return models
 
 
-def remember(kind, start, goal, push, result, file=MY_TRIES):
+def remember(kind, start, goal, push, result, file=MY_TRIES, **more):
     os.makedirs(os.path.dirname(file), exist_ok=True)
-    row = {'kind': kind, 'start': np.round(start, 5).tolist(), 'goal': np.round(goal, 5).tolist(),
+    row = {**more, 'kind': kind, 'start': np.round(start, 5).tolist(), 'goal': np.round(goal, 5).tolist(),
            'push': np.round(push, 5).tolist(), 'result': result and [round(float(v), 5) for v in result[:3]] + [result[3]]}
     with open(file, 'a') as f:
         f.write(json.dumps(row) + '\n')

@@ -15,6 +15,7 @@ from dataclasses import dataclass, replace
 import math
 
 from .abilities import checked
+from . import names
 from .commands import (Command, DEFAULT_ANGLE, DEFAULT_DISTANCE, DIRECTIONS, JOINTS, SKILL_NAMES,
                        Unclear)
 from .intent import counts, intent_model
@@ -94,6 +95,7 @@ def says_stop(words):
 def read_commands(words):
     if says_stop(words):
         return [Command('stop')]
+    words = names.mark(words)
     new = new_command(words)
     if new:
         return [new]
@@ -333,6 +335,8 @@ def read_plain(words):
     intent, sure = intent_model().classify(words)
     if names_box(d) and not d.colours and 'out_of_way' in d.flags and not intent_model().unknown(words):
         intent, sure = 'push', True
+    if names.is_lesson(words):
+        intent, sure = 'learn', True
     if intent == 'none' or not sure:
         raise Unclear(why_unclear(d))
     commands = BUILD[intent](d)
@@ -692,6 +696,8 @@ def wave(d):
 
 def skill(action):
     def build(d):
+        if action == 'learn' and not d.skills:
+            return [Command('learn', names.new_name(d.words))]
         need(d.skills, 'Which skill do you mean? For example, wave, dance or sweep.')
         need(len(set(d.skills)) == 1 or d.skills[-1] == 'draw', 'One skill at a time, please.')
         need(not d.other_colour, 'I have a red, a green and a blue cube.')

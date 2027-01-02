@@ -11,6 +11,7 @@ from functools import lru_cache
 import glob
 import os
 
+from .commands import SKILL_NAMES
 from .words import DATA, FILLER, split_words
 
 MODEL_FILE = os.path.join(os.environ.get('VOICE_ARM_DIR', '.'), 'trained', 'commands.joblib')
@@ -46,6 +47,8 @@ def simplify(words):
             token = next(PLACEHOLDERS[k] for k in PLACEHOLDERS if k in kinds)
         elif kinds.get('flag') in FLAG_WORDS:
             token = FLAG_WORDS[kinds['flag']]
+        elif 'skill' in kinds and kinds['skill'] not in SKILL_NAMES:
+            token = 'dance'                     # a name that you made up
         else:
             token = word.text
         if token and not (token == 'xnum' and out[-1:] == ['xnum']):

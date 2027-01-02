@@ -64,7 +64,7 @@ PHRASES = [
     ('turn joint seven left ten degrees', None), ('open the door', None), ('close your eyes', None),
     ('pick up the cube', None), ('pick up the yellow cube', None), ('pick up the red ball', None),
     ('pick up the red green cube', None), ('put it down on the moon', None), ('learn', None),
-    ('learn banana', None), ('do wave at the yellow cube', None), ('do the dishes', None),
+    ('learn banana', [C('learn', 'banana')]), ('learn red', None), ('do wave at the yellow cube', None), ('do the dishes', None),
     ('go home then', None), ('then go home', [HOME]), ('go home then banana', None),
     ('banana then go home', None), ('go home then stand up then go home', [HOME, UP, HOME]),
     ('learn wave then save it', None), ('the red cube is nice', None), ('i went home', None),

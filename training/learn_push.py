@@ -1,12 +1,13 @@
 """The arm learns to push the tall box (too wide for the gripper) by trying it in Gazebo.
 
     python training/learn_push.py --freeze          make data/test/pushes.json (only once, before the first try)
-    python training/learn_push.py [side|front|cube] [tries]     3 seeds, needs a running simulation
+    python training/learn_push.py [side|front|cube] [tries] [--resume]     3 seeds, needs a running simulation
 
 Every try goes through the `push` command of the motion node, so MoveIt checks it. After 0, 24, 48 and 80 tries
 the networks do 10 of the frozen pushes, from which they never learn. Results: results/push_learning_<what>.csv.
 All tries together go into trained/push_tries.jsonl, and the skill node learns from them when it starts.
 """
+import csv
 import json
 import os
 import sys
@@ -142,10 +143,26 @@ def main():
     table = Table('green_cube' if what == 'cube' else OBSTACLE)
     kind = 'cube side' if what == 'cube' else f'box {what}'
     exam, rows, began = frozen(what)[:10], [], time.time()
+    old, table_file = [], os.path.join(ROOT, 'results', f'push_learning_{what}.csv')
+    if '--resume' in sys.argv:                  # go on after a crash
+        with open(push.TRIES) as f:
+            old = [r for r in map(json.loads, f) if r['kind'] == kind]
+        with open(table_file) as f:
+            rows = [[r['what'], int(r['seed']), int(r['tries']), float(r['median_mm']), int(r['within_10mm']), int(r['failed']), int(r['of'])]
+                    for r in csv.DictReader(f)]
     for seed in (0, 1, 2):
         model, rng = push.PushModel(kind, seed), np.random.default_rng(100 + seed)
+        mine = [r for r in old if r['seed'] == seed]
         for number in range(tries + 1):
-            if number in EXAMS or number == tries:
+            if number < len(mine):
+                random_task(rng, what)          # the same tasks as without the crash
+                r = mine[number]
+                model.add(r['start'], r['goal'], np.array(r['push']), r['result'])
+                if number == len(mine) - 1:
+                    model.fit()
+                continue
+            examined = [what, seed, number] in [r[:3] for r in rows]
+            if (number in EXAMS or number == tries) and not examined:
                 errors = []
                 for start, goal in exam:
                     choices = model.choose(start, goal) if model.nets else np.array([FIRST[kind.split()[0]]])
@@ -160,7 +177,7 @@ def main():
                 used, result, message = table.push(start, goal, model.choose(start, goal, explore=True))
                 model.add(start, goal, used, result)
                 model.fit()
-                push.remember(kind, start, goal, used, result, push.TRIES)
+                push.remember(kind, start, goal, used, result, push.TRIES, seed=seed)
                 if result is None:
                     print('   not possible:', message, flush=True)
     table.done()

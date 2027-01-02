@@ -91,6 +91,12 @@ class ArmKinematics:
         tip = links['tcp'][0][0]
         return np.array([np.r_[np.cross(a[0], tip - p[0]), a[0]] for p, a in axes]).T
 
+    def just_inside(self, q):
+        """A measured pose that is a hair beyond a joint limit, put back to it. MoveIt plans nothing from outside, so
+        an arm that stopped exactly at a limit could never move again. More than 0.01 rad is a real error and stays."""
+        inside = np.clip(q, self.lower + 1e-4, self.upper - 1e-4)
+        return np.where(np.abs(inside - q) < 0.01, inside, q)
+
     def inverse(self, position, rotation, start, tolerance=1e-5, max_steps=200):
         """Joint angles that put the tool at a pose, searching from `start`. None if not found."""
         q = np.array(start, float)

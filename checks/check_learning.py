@@ -113,7 +113,7 @@ results.append(('second demonstration', len(skill.demonstrations) == len(skill.v
                 f'"{message}", older version kept'))
 
 # --- refusals that must not move the arm --------------------------------------------------------
-answers = [skills.send('do', 'dance'), skills.send('save'), skills.send('learn', 'sleep')]
+answers = [skills.send('do', 'dance'), skills.send('save'), skills.send('learn', '../sleep')]
 skills.send('learn', 'dance')
 answers += [skills.send('do', 'swing'), skills.send('save')]
 results.append(('impossible requests', not any(ok for ok, _ in answers),

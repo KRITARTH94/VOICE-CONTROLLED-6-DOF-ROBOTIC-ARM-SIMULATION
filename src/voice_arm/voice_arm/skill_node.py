@@ -32,7 +32,7 @@ from std_msgs.msg import String
 from std_srvs.srv import Trigger
 from voice_arm_interfaces.action import ArmCommand
 
-from . import error_log, push
+from . import error_log, names, push
 from .arm_client import ArmClient
 from .clearance import ArmShape
 from .commands import SKILL_NAMES
@@ -98,7 +98,7 @@ class SkillNode(Node):
             action = self.commands.get(goal.request.command)
             if action is None:
                 raise MotionError(f'I do not know the command {goal.request.command}.')
-            result.message = action(goal.request)
+            result.message = action(goal.request).replace('_', ' ')
             result.success = True
         except MotionError as error:
             result.message = str(error)
@@ -141,8 +141,8 @@ class SkillNode(Node):
     def learn(self, request):
         if self.lesson:
             raise MotionError(f'We are still in the lesson for {self.lesson}. Say save it, or forget it.')
-        if request.target not in SKILL_NAMES:
-            raise MotionError(f'{request.target or "That"} is not one of my skill names.')
+        if request.target not in SKILL_NAMES and not names.ALLOWED.fullmatch(request.target):
+            raise MotionError(f'{request.target or "That"} is no name for a movement.')
         self.lesson = request.target
         self.recorder.start()
         return f'Show me {self.lesson}. Say save it when you are done.'
@@ -375,7 +375,7 @@ class SkillNode(Node):
     def _skill(self, name):
         if self.lesson:
             raise MotionError(f'Please finish the lesson for {self.lesson} first.')
-        skill = self.store.load(name) if name in SKILL_NAMES else None
+        skill = self.store.load(name) if name in SKILL_NAMES or names.ALLOWED.fullmatch(name) else None
         if skill is None:
             raise MotionError(f'I have not learned {name or "that"} yet.')
         return skill

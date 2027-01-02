@@ -139,6 +139,7 @@ class Planner:
 
     def plan_joints(self, start, goal):
         """A motion to joint angles: straight there if the way is free, otherwise around the obstacles."""
+        start = self.kinematics.just_inside(start)
         self.check_goal(goal)
         for margin, ways in ATTEMPTS:
             self._grow_boxes(margin)
@@ -215,6 +216,7 @@ class Planner:
 
     def plan_line(self, start, position, rotation=None):
         """A straight line of the tool to a new position, keeping its orientation by default."""
+        start = self.kinematics.just_inside(start)
         if rotation is None:
             rotation = self.kinematics.tcp(start)[1]
         goal = self.solve_ik(position, rotation, start)

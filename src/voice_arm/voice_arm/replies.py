@@ -220,6 +220,7 @@ HINDI = [(re.compile(pattern), hindi) for pattern, hindi in [
     ('I did this: (?P<plan>.+)\\.', 'मैंने यह किया: {plan}।'),
     ('I have not done anything yet\\.', 'मैंने अभी कुछ नहीं किया।'),
     # learning
+    ('(.+) is no name for a movement\\.', 'यह किसी हरकत का नाम नहीं हो सकता।'),
     ('I cannot do it any faster\\.', 'इससे तेज़ नहीं हो सकता।'),
     ('I can make it bigger.*', 'मैं इसे बड़ा, छोटा, ऊँचा, नीचा, तेज़ या धीमा कर सकता हूँ।'),
     ('That was (.+), around what is in the way\\.', 'यह {0} था, रास्ते की चीज़ से बचकर।'),

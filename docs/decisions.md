@@ -14,3 +14,6 @@ One line each: what, and why.
 - 2027-01-02: If a sentence holds a number, thing or direction that the plan doesn't use, the arm asks instead of doing half of it.
 - 2027-01-02: "Slowly" means 40% of the speed setting, only for this command.
 - **Tilt of the hand while pushing: 0.55 to 0.85 rad, not 0.3 to 0.6.** With less tilt the last arm link (`link8`) is up to 45 mm ahead of the fingertips and touches the 30 cm tall box first. Only the gripper may touch it, so MoveIt refuses such a push (12 of 12 refused at 0.3 rad, 0 of 12 at 0.55). The numbers of the prototype were measured without this check and can't be compared directly.
+- 2027-01-02: Learned movements may have any name of one or two words (phase 12). So `check_learning.py` no longer expects "learn sleep" to be refused; it tries the name `../sleep` instead, which would leave the folder.
+- 2027-01-02: A lesson is also used for sentences that are close to it (similarity at least 0.55), but only if the rules refuse the sentence and every colour, direction and number agrees. The value was chosen with own development sentences.
+- 2027-01-02: "Forget my data" deletes `memory/` (sentences, words, commands, sounds, your pushes). Movements that you taught stay in `skills/`, because you made them on purpose.
