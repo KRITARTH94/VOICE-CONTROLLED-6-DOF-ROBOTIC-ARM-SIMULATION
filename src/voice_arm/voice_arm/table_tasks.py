@@ -5,7 +5,7 @@ from scipy.spatial.transform import Rotation
 from . import push, shapes
 from .errors import MotionError
 from .objects import CUBE_REST_Z, CUBE_SIZE, CUBES, OBSTACLE, WALLS
-from .path_check import check_trajectory
+from .path_check import check_limits, dense_path
 from .pick_place import PLACES
 from .planner import GRIPPER
 from .table import SIZES
@@ -225,10 +225,10 @@ class TableTasks:
                 paths = [shapes.trajectory(p, push.STEP, self.planner.kinematics.max_velocity) for p in parts]
                 self.planner.allow_touch(name, True, GRIPPER)
                 try:
-                    for path in paths:
-                        check_trajectory(self.planner, path)
+                    self._check_push(name, paths, start, goal)
                 finally:
                     self.planner.allow_touch(name, False, GRIPPER)
+                    self.table.update()
                 approach = self.planner.plan_joints(self.driver.q(), above)
             except MotionError as error:
                 reason = error
@@ -240,6 +240,22 @@ class TableTasks:
             self.table.update()
             return f'I pushed the {label(name)}.'
         raise reason
+
+    def _check_push(self, name, paths, start, goal):
+        """Like every path: limits, speed, collisions. But in MoveIt's picture the pushed thing moves along
+        with the hand. Otherwise the wrist would "hit" it where it no longer is."""
+        position, turn = self.table.position(name), self.table.poses[name][1]
+        way, moved = (goal - start) / np.linalg.norm(goal - start), 0.0
+        face = start @ way - push.half_width(name) - push.FINGER
+        for path in paths:
+            poses = dense_path(check_limits(self.planner, path))
+            for i in range(0, len(poses), 4):
+                some = poses[i:i + 5]
+                tools = self.planner.kinematics.frames(some)[0]['tcp'][0]
+                moved = max(moved, float((tools[:, :2] @ way).max() - face))
+                self.planner.set_box(name, [*(position[:2] + moved * way), position[2]], turn, SIZES[name])
+                if self.planner.first_collision(some) is not None:
+                    raise MotionError('That path would hit something.')
 
     def _way_is_free(self, name, start, goal):
         """Refuse if the pushed thing itself would run into something, or leave the table."""

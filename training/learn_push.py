@@ -27,7 +27,7 @@ from voice_arm.objects import CUBE_REST_Z, CUBES, OBSTACLE, OBSTACLE_SIZE, TABLE
 
 EXAMS = 0, 24, 48, 80
 FROZEN = os.path.join(ROOT, 'data', 'test', 'pushes.json')
-FIRST = {'box': [0.35, 0.085, 0.0, 0.10, 0.0], 'cube': [0.30, 0.066, 0.0, 0.10, 0.0]}       # before anything is learned
+FIRST = {'box': [0.65, 0.085, 0.0, 0.10, 0.0], 'cube': [0.30, 0.066, 0.0, 0.10, 0.0]}       # before anything is learned
 ASIDE = {'green_cube': (0.52, 0.28), 'blue_cube': (0.52, -0.28), 'red_cube': (0.56, 0.20)}  # the cubes wait here
 
 
@@ -98,6 +98,10 @@ class Table:
         message = ''
         for numbers in choices:
             ok, message = self.arm.send('push', self.thing, [*goal, *numbers])
+            if not ok and 'no path' in message:         # the thing was just put down right beside the hand
+                self.arm.send('go_to_pose', 'home')
+                self.put(*start)
+                ok, message = self.arm.send('push', self.thing, [*goal, *numbers])
             if ok:
                 self.probe.sleep(0.6)
                 turn = Rotation.from_quat(self.turned[self.thing]).as_matrix()

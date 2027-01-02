@@ -13,3 +13,4 @@ One line each: what, and why.
 - 2027-01-02: `data/commands/dev/` holds own sentences for tuning the rules, so that the frozen tests in `data/test/` are never used for that.
 - 2027-01-02: If a sentence holds a number, thing or direction that the plan doesn't use, the arm asks instead of doing half of it.
 - 2027-01-02: "Slowly" means 40% of the speed setting, only for this command.
+- **Tilt of the hand while pushing: 0.55 to 0.85 rad, not 0.3 to 0.6.** With less tilt the last arm link (`link8`) is up to 45 mm ahead of the fingertips and touches the 30 cm tall box first. Only the gripper may touch it, so MoveIt refuses such a push (12 of 12 refused at 0.3 rad, 0 of 12 at 0.55). The numbers of the prototype were measured without this check and can't be compared directly.

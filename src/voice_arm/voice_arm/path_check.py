@@ -18,6 +18,13 @@ def dense_path(q):
 
 def check_trajectory(planner, trajectory):
     """Raise MotionError unless joint limits, speeds and collisions are all fine."""
+    q = check_limits(planner, trajectory)
+    if planner.first_collision(dense_path(q)) is not None:
+        raise MotionError('That path would hit something.')
+
+
+def check_limits(planner, trajectory):
+    """Everything except collisions. Returns the poses (N, 6)."""
     if list(trajectory.joint_names) != ARM_JOINTS or len(trajectory.points) < 2:
         raise MotionError('That path is not complete.')
     q = np.array([p.positions for p in trajectory.points])
@@ -31,5 +38,4 @@ def check_trajectory(planner, trajectory):
     speed = np.abs(np.diff(q, axis=0)) / np.diff(t)[:, None]
     if (speed > arm.max_velocity).any():
         raise MotionError('That path is too fast for my joints.')
-    if planner.first_collision(dense_path(q)) is not None:
-        raise MotionError('That path would hit something.')
+    return q

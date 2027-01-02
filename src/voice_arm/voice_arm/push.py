@@ -21,7 +21,8 @@ STEP = 0.02                     # seconds between two poses of a path
 ABOVE = 0.10
 NEEDED = 24                     # tries before the networks decide
 # tilt (rad), height (m), sideways (m), speed (m/s), extra length (m)
-LIMITS = {'box': (np.array([0.30, 0.069, -0.03, 0.05, -0.03]), np.array([0.60, 0.110, 0.03, 0.30, 0.03])),
+# With less than 0.55 rad the last link of the arm reaches the tall box before the fingers do, and only the gripper may touch it.
+LIMITS = {'box': (np.array([0.55, 0.069, -0.03, 0.05, -0.03]), np.array([0.85, 0.110, 0.03, 0.30, 0.03])),
           'cube': (np.array([0.10, 0.060, -0.01, 0.05, -0.02]), np.array([0.50, 0.072, 0.01, 0.25, 0.02]))}
 SIDE_ELBOWS = [0.09, -0.33, 1.31, 0, 2.16, 0.09], [0.29, -0.07, 1.06, -0.31, 2.23, 0.55], [0.42, 0.10, 0.90, -0.46, 2.34, 0.79]
 TRIES = os.path.join(os.environ.get('VOICE_ARM_DIR', '.'), 'trained', 'push_tries.jsonl')       # from practising in Gazebo

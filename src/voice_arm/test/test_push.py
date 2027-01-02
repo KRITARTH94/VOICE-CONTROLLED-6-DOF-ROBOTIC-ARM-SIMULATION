@@ -19,7 +19,7 @@ def test_the_hand_goes_straight_behind_the_box():
     arm = ArmKinematics()
     down = arm.tcp(np.array(HOME))[1]
     start, goal = np.array([0.35, 0.08]), np.array([0.35, -0.04])
-    above, _, path, _, _ = next(push.ways_to_push(arm, down, 0.04, start, goal, [0.35, 0.085, 0.01, 0.1, 0.0]))
+    above, _, path, _, _ = next(push.ways_to_push(arm, down, 0.04, start, goal, [0.65, 0.085, 0.01, 0.1, 0.0]))
     tool = arm.frames(path)[0]['tcp'][0]
     assert np.allclose(tool[:, 2], 0.085, atol=1e-3) and np.ptp(tool[:, 0]) < 1e-3
     assert abs(tool[-1, 1] - (-0.04 + 0.04 + push.FINGER)) < 1e-3            # the front of the fingers stops at the box's side
