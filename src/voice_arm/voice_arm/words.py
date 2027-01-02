@@ -64,7 +64,7 @@ def fold(word):
 
 
 # Words that change nothing.
-FILLER = {fold(w) for w in 'the please robot now ok okay kripya zara plz कृपया अब ab अच्छा achha acha '
+FILLER = {fold(w) for w in 'neatly nicely kindly properly exactly simply carefully the please robot now ok okay kripya zara plz कृपया अब ab अच्छा achha acha '
           'द da just can could would you um uh'.split()}
 
 
@@ -142,6 +142,9 @@ def word_list():
     return WordList()
 
 
+ENGLISH_ONLY = {'pile': 'heap', 'piled': 'heap', 'piles': 'heap', 'whats': 'what', "what's": 'what'}     # "pile" would be "peele", yellow
+
+
 def split_words(sentence):
     """Sentence -> list of Word. Commas become words of their own, other punctuation goes away."""
     text = unicodedata.normalize('NFC', sentence).lower().translate(DIGITS)
@@ -150,7 +153,7 @@ def split_words(sentence):
     text = re.sub(r'(?<!\d)\.|\.(?!\d)|[!?;:"।|()]', ' ', text)
     text = re.sub(r'(?<!\d),|,(?!\d)', ' , ', text)
     look_up = word_list().look_up
-    return [Word(',') if t == ',' else look_up(t) for t in text.split()]
+    return [Word(',') if t == ',' else look_up(ENGLISH_ONLY.get(t, t)) for t in text.split()]
 
 
 def read_number(words):
@@ -185,6 +188,9 @@ def _value(words):
         if whole is None or not digits or any(d is None or d > 9 or d % 1 for d in digits):
             return None
         return whole + float('0.' + ''.join(str(int(d)) for d in digits))
+    if len(texts) > 3 and texts[-3:] == ['and', 'a', 'half']:           # "twelve and a half"
+        whole = _value(words[:-3])
+        return whole + 0.5 if whole is not None and whole % 1 == 0 else None
     hundreds = [i for i, w in enumerate(words) if w.get('number') == '100']
     if hundreds:
         i = hundreds[0]

@@ -1,0 +1,122 @@
+sentence,expected
+scoop up the green one,pick green_cube
+snatch the blue block,pick blue_cube
+would you be so kind and take the red block,pick red_cube
+let me have the blue one,pick blue_cube
+get me that red thing,pick red_cube
+I need the green block,pick green_cube
+you can put that down now,place
+just leave it there on the left,place left
+dump it on the right,place right
+get the red one out of the middle and to the left,pick red_cube; place left
+take the blue one over to the right please,pick blue_cube; place right
+could the green one go to the middle,pick green_cube; place middle
+stick the red one on the green one,stack red_cube green_cube
+pop the blue cube on top of the green one,stack blue_cube green_cube
+green goes on red,stack green_cube red_cube
+shove the red cube right up against the wall,none
+get the red one next to the blue one,put_at red_cube next_to blue_cube
+the red cube goes behind the blue cube,put_at red_cube behind blue_cube
+swap blue and red around,swap red_cube blue_cube
+make the red and blue cubes change positions,swap red_cube blue_cube
+build me a tower out of these,tower
+stack them all up,tower
+tidy the cubes into a line,line_up
+put everything in one row,line_up
+can you move that yellow box a bit to the left,push obstacle left
+clear the box out of the way,push obstacle aside
+which way is the blue cube point at it,point_at blue_cube
+draw me a star would you,draw star
+do a big circle,draw circle bigger
+a square please,draw square
+say hello,wave
+put the wall up in the middle,wall add middle
+wall on the left please,wall add left
+get that wall out of there,wall remove
+that wall should disappear,wall remove
+off you go home,go_to_pose home
+go back to the beginning,go_to_pose home
+straighten up,go_to_pose upright
+return to where you just were,go_to_pose previous
+raise your hand ten centimetres,move_by 0 0 0.1
+hand up,move_by 0 0 0.05
+a bit lower,move_by 0 0 -0.02
+little bit to the left,move_by 0 0.02 0
+ten centimetres up,move_by 0 0 0.1
+go further down by two centimetres,move_by 0 0 -0.02
+move in by five centimetres,none
+elevate the arm by eight centimetres,move_by 0 0 0.08
+spin the base right sixty degrees,move_joint joint_1 -60
+bend your elbow ten degrees down,move_joint joint_3 10
+open wide,gripper open
+open up,gripper open
+close it,gripper close
+grip tight,gripper close
+slow down a little please,set_speed slower
+not so fast,set_speed slower
+can you speed it up,set_speed faster
+again please,repeat
+and again,repeat
+two more times please,repeat x2
+what do you know how to do,help
+I don't know what to say help me,help
+are your fingers holding anything,answer holding
+what was that you just did,answer last
+where have you put the green cube,answer where green_cube
+whats on the table,answer table
+ज़रा वो हरा वाला पकड़ना,pick green_cube
+मुझे लाल वाला दे दो,pick red_cube
+इसे कहीं बीच में टिका दो,place middle
+नीले को उठा के दाईं तरफ़ कर दो,pick blue_cube; place right
+हरा डिब्बा नीले के आगे रख दो,put_at green_cube front_of blue_cube
+लाल को नीले की जगह और नीले को लाल की जगह रख दो,swap red_cube blue_cube
+डिब्बों से एक ऊँचा टावर बना दो,tower
+बक्से को थोड़ा परे करो,push obstacle aside
+हाथ से एक तारा बनाओ,draw star
+सबको हाय बोलो,wave
+ये दीवार हटनी चाहिए,wall remove
+वापस वहीं जाओ जहाँ से शुरू किया था,go_to_pose home
+थोड़ा और नीचे,move_by 0 0 -0.02
+दस सेंटीमीटर और दाएँ,move_by 0 -0.1 0
+बहुत तेज़ चल रहे हो,set_speed slower
+एक बार फिर,repeat
+तुम क्या कुछ कर लेते हो,help
+हाथ में क्या पकड़ रखा है,answer holding
+red wala de do,pick red_cube
+green ko pakad ke left mein rakho,pick green_cube; place left
+isko right side mein laga do,place right
+blue ko green pe rakh do,stack blue_cube green_cube
+lal ko neele ke saath mein rakho,put_at red_cube next_to blue_cube
+sab ko ek line mein lagao,line_up
+box ko side karo,push obstacle aside
+chhota sa square bana do,draw square smaller
+hello bolo sabko,wave
+ek wall bana do left mein,wall add left
+seedhe ho jao,go_to_pose upright
+thoda sa aur aage,move_by 0.02 0 0
+haath band karo,gripper close
+dheere karo thoda,set_speed slower
+blue wala kahan rakha tune,answer where blue_cube
+I was just talking to my friend,none
+she moved to the left side of the street,none
+the red car is faster,none
+I will be home at ten,none
+mummy ne laal saree pehni hai,none
+the children built a tower of blocks yesterday,none
+what a beautiful star,none
+can we go to the park,none
+put it on my card,none
+I am holding a cup of tea,none
+green tea is healthy,none
+blue is my favourite colour,none
+keep the change,none
+close your eyes,none
+open your mouth,none
+raise your voice,none
+lower the price,none
+don't forget the milk,none
+एक कप चाय दे दो,none
+नीली कमीज़ अच्छी है,none
+हरी सब्ज़ी खाओ,none
+सीधे जाकर दाएँ मुड़ना,none
+ten minute ruk ke aata hoon,stop

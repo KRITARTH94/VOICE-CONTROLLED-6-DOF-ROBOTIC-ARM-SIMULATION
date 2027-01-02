@@ -1,0 +1,136 @@
+sentence,expected
+can you get hold of the green cube,pick green_cube
+I'd like you to lift the blue cube off the table,pick blue_cube
+let's have the red cube in the gripper,pick red_cube
+red cube please,pick red_cube
+go and get the green one for me,pick green_cube
+lower it back onto the table,place
+set it down gently somewhere on the right,place right ~slower
+drop whatever you are holding,place
+leave the cube in the middle of the table,place middle
+take the green cube and leave it on the left side,pick green_cube; place left
+bring the red cube to the right hand side,pick red_cube; place right
+move the blue cube to the centre,pick blue_cube; place middle
+the green cube should be on the left,pick green_cube; place left
+I want the blue cube on top of the red cube,stack blue_cube red_cube
+balance the green cube on the red one,stack green_cube red_cube
+park the red cube behind the green cube,put_at red_cube behind green_cube
+the blue cube belongs in front of the red one,put_at blue_cube front_of red_cube
+have the red cube sit right beside the wall,put_at red_cube next_to wall
+put the green cube five centimetres to the right of the red cube,put_at green_cube right_of red_cube 0.05
+red and green should trade places,swap red_cube green_cube
+exchange blue with green,swap green_cube blue_cube
+pile up all the cubes,tower
+make one high stack out of the three cubes,tower
+get the cubes lined up neatly,line_up
+slide the yellow box ten centimetres to the left,push obstacle left 0.1
+give the box a shove to the right,push obstacle right
+get the box out of my way,push obstacle aside
+which one is the green cube point to it,point_at green_cube
+show me where the blue cube is with your hand,point_at blue_cube
+trace a circle in the air,draw circle
+can you sketch a triangle,draw triangle
+make a huge star shape,draw star bigger
+I would love to see a figure eight,draw eight
+say hi to everybody,wave
+give us a little wave,wave
+wave goodbye twice,wave x2
+build a barrier in the middle,wall add middle
+I need a wall on the right side,wall add right
+the wall can go now,wall remove
+get rid of that wall,wall remove
+go back to your home position,go_to_pose home
+return to the starting pose,go_to_pose home
+take me back to the last position,go_to_pose previous
+a touch higher please,move_by 0 0 0.02
+go up by seven centimetres,move_by 0 0 0.07
+shift yourself four centimetres to the left,move_by 0 0.04 0
+come down another three centimetres,move_by 0 0 -0.03
+reach forward a little,move_by 0.02 0 0
+pull back six centimetres,move_by -0.06 0 0
+rotate your base forty five degrees to the right,move_joint joint_1 -45
+swivel the base to the left,move_joint joint_1 10
+tilt the wrist down by fifteen degrees,move_joint joint_5 15
+open up your fingers,gripper open
+let go,gripper open
+clamp your fingers together,gripper close
+you are too fast,set_speed slower
+pick up the pace,set_speed faster
+take it easy from now on,set_speed slower
+one more time,repeat
+the same again please,repeat
+do that three more times,repeat x3
+tell me what you are able to do,help
+do you have anything in your hand right now,answer holding
+what did you do a moment ago,answer last
+where did the red cube go,answer where red_cube
+what things are lying on the table,answer table
+लाल वाला डिब्बा मुझे पकड़ कर दिखाओ,pick red_cube
+हरे डिब्बे को उठा लीजिए,pick green_cube
+ज़रा नीला डिब्बा तो उठाना,pick blue_cube
+इसे दाईं तरफ़ छोड़ दो,place right
+जो हाथ में है उसे नीचे रख दो,place
+लाल डिब्बा ले जाकर बाईं ओर रख दो,pick red_cube; place left
+नीला डिब्बा बीच में होना चाहिए,pick blue_cube; place middle
+हरे डिब्बे को लाल के ऊपर चढ़ा दो,stack green_cube red_cube
+नीला डिब्बा दीवार के पीछे छुपा दो,put_at blue_cube behind wall
+लाल और हरे डिब्बे की अदला बदली कर दो,swap red_cube green_cube
+तीनों डिब्बे एक के ऊपर एक रखो,tower
+सब डिब्बे एक लाइन में सजा दो,line_up
+बक्से को थोड़ा दाईं तरफ़ खिसका दो,push obstacle right
+लाल डिब्बा किधर रखा है,answer where red_cube
+तुम्हारे हाथ में अभी कुछ है क्या,answer holding
+एक बड़ा सा गोला बनाकर दिखाओ,draw circle bigger
+सबको नमस्ते बोलो,wave
+बीच वाली दीवार गिरा दो,wall remove
+दाईं तरफ़ एक दीवार खड़ी कर दो,wall add right
+वापस अपने घर चले जाओ,go_to_pose home
+हाथ पाँच सेंटीमीटर और ऊपर ले जाओ,move_by 0 0 0.05
+थोड़ा सा पीछे हट जाओ,move_by -0.02 0 0
+मुट्ठी खोल दो,gripper open
+पंजा कस कर बंद करो,gripper close
+अपनी रफ़्तार थोड़ी बढ़ाओ,set_speed faster
+वही काम फिर से करके दिखाओ,repeat
+laal wala cube utha ke dikhao,pick red_cube
+green dibba pakad lo na,pick green_cube
+blue cube ko uthakar right mein rakh do,pick blue_cube; place right
+yeh cube left side pe chhod do,place left
+red cube ko blue ke upar chadha do,stack red_cube blue_cube
+green cube ko red ke bagal mein laga do,put_at green_cube next_to red_cube
+box ko left taraf dhakka maro,push obstacle left
+sab cubes ka ek tower khada karo,tower
+cubes ko ek seedhi line mein lagao,line_up
+blue aur red cube ko aapas mein badal do,swap red_cube blue_cube
+ek star bana ke dikhao hawa mein,draw star
+sabko bye bolo,wave
+ghar wapas aa jao,go_to_pose home
+thoda neeche aao,move_by 0 0 -0.02
+haath teen centimetre aage badhao,move_by 0.03 0 0
+base ko tees degree right ghuma do,move_joint joint_1 -30
+gripper dheela chhodo,gripper open
+abhi kya kiya tumne,answer last
+table pe kya kya rakha hai,answer table
+green cube kahan gaya,answer where green_cube
+tumhe kya kya aata hai,help
+wall ko wahan se hata do,wall remove
+ek baar aur karo,repeat
+don't pick up the red cube,none
+I already put the green one away,none
+the blue cube is my favourite,none
+do you like cubes,none
+my wall at home needs paint,none
+what colour is the sky,none
+turn on the kitchen light,none
+call my sister,none
+can you hear me,none
+I have to go home soon,none
+who opened the window,none
+it is getting dark outside,none
+bahar baarish ho rahi hai,none
+mujhe ghar jaana hai,none
+aaj khane mein kya hai,none
+मेरा हाथ दुख रहा है,none
+कल मैं बाज़ार जाऊँगा,none
+यह डिब्बा मैंने कल खरीदा था,none
+gaadi ki speed kitni thi,none
+the line at the bank was very long,none

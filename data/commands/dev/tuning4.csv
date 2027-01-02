@@ -1,0 +1,127 @@
+sentence,expected
+pick up the green cube slowly and then wave,pick green_cube ~slower; wave
+first open the gripper then go up ten centimetres,gripper open; move_by 0 0 0.1
+after that go home,go_to_pose home
+go home and then stand up,go_to_pose home; go_to_pose upright
+draw two circles,draw circle x2
+draw a circle three times,draw circle x3
+wave your hand three times please,wave x3
+make a small square and then a big one,draw square smaller; refine bigger
+put the red cube to the left of the wall,put_at red_cube left_of wall
+put the cube you are holding next to the green one,put_at next_to green_cube
+place it behind the red cube,put_at behind red_cube
+set it down in front of the box,put_at front_of obstacle
+stack the blue cube on the green cube and go home,stack blue_cube green_cube; go_to_pose home
+take blue from the table,pick blue_cube
+not the red one the blue one,none
+pick up the cube on the left,none
+pick up the box,none
+pick up both cubes,none
+move the base,none
+turn the elbow sideways,none
+go up twelve and a half centimetres,move_by 0 0 0.125
+go down 30 millimetres,move_by 0 0 -0.03
+move half a centimetre to the right,move_by 0 -0.005 0
+turn joint three up by ten degrees,move_joint joint_3 -10
+rotate the gripper left by ninety degrees,move_joint joint_6 -90
+turn your hand a bit to the right,move_joint joint_6 5
+bend the elbow down twenty five degrees,move_joint joint_3 25
+move the wall to the right,none
+put a wall between the cubes,none
+add a wall on the left and another one on the right,none
+is there a wall on the table,answer table
+what is next to the blue cube,none
+is the red cube on the left,answer where red_cube
+what did you just pick up,answer last
+are you still holding the blue cube,answer holding
+push the red cube to the left,push red_cube left
+push the blue cube away from you,push blue_cube forward
+pull the box closer,push obstacle back
+push the box fifteen centimetres to the left and go home,push obstacle left 0.15; go_to_pose home
+point to the wall,point_at wall
+point at the red cube and then at the blue cube,point_at red_cube; point_at blue_cube
+draw a triangle with sides of twelve centimetres,draw triangle 0.12
+draw something nice,none
+draw a house,none
+swap the red cube,none
+build a tower and then wave,tower; wave
+put all cubes in the middle,none
+put them in a row,line_up
+make a line,line_up
+go faster please,set_speed faster
+wave faster,wave ~faster
+pick the blue cube up quickly,pick blue_cube ~faster
+go back,move_by -0.05 0 0
+come back home,go_to_pose home
+home sweet home,none
+close the gripper and lift it up,gripper close; move_by 0 0 0.05
+up,none
+left,none
+go left and right,move_by 0 0.05 0; move_by 0 -0.05 0
+lift the red cube five centimetres,none
+hold it,none
+hold on,stop
+stay where you are,stop
+लाल डिब्बा उठाकर नीले के पास रखो,put_at red_cube next_to blue_cube
+पहले हाथ खोलो फिर ऊपर जाओ,gripper open; move_by 0 0 0.05
+डेढ़ सेंटीमीटर नीचे जाओ,move_by 0 0 -0.015
+ढाई सेंटीमीटर बाएँ जाओ,move_by 0 0.025 0
+बेस को नब्बे डिग्री दाईं तरफ़ घुमाओ,move_joint joint_1 -90
+कोहनी थोड़ी ऊपर करो,move_joint joint_3 -5
+इसे हरे डिब्बे के ऊपर रखो,stack green_cube
+इसको लाल डिब्बे के पीछे रख दो,put_at behind red_cube
+बीच की दीवार के पीछे लाल डिब्बा रखो,put_at red_cube behind wall
+दीवार के बाईं तरफ़ नीला डिब्बा रखो,put_at blue_cube left_of wall
+हाथ में जो है वह लाल है क्या,answer holding
+तीन बार गोला बनाओ,draw circle x3
+धीरे से लाल डिब्बा उठाओ,pick red_cube ~slower
+जल्दी से घर जाओ,go_to_pose home ~faster
+पीला डिब्बा उठाओ,none
+काला डिब्बा उठाओ,none
+डिब्बा उठाओ,none
+लाल और नीला डिब्बा उठाओ,none
+बक्सा दाईं तरफ़ दस सेंटीमीटर धकेलो,push obstacle right 0.1
+बक्से को आगे धकेलो,push obstacle forward
+मेरी तरफ़ बक्सा खिसकाओ,none
+red cube uthao aur ghar jao,pick red_cube; go_to_pose home
+pehle gripper kholo uske baad neeche jao,gripper open; move_by 0 0 -0.05
+blue cube ko wall ke right mein rakho,put_at blue_cube right_of wall
+isko blue cube ke saamne rakho,put_at front_of blue_cube
+green cube ko beech mein rakh ke ghar jao,pick green_cube; place middle; go_to_pose home
+do baar star banao,draw star x2
+das centimetre ka square banao,draw square 0.1
+gripper ko 45 degree left ghumao,move_joint joint_6 -45
+deewar ki taraf ishara karo,point_at wall
+deewar kahan hai,answer where wall
+box kahan hai,answer where obstacle
+laal cube box ke peeche rakho,put_at red_cube behind obstacle
+tower banao phir haath hilao,tower; wave
+abhi nahi baad mein,none
+theek hai,none
+bahut accha,none
+shabash,none
+kya baat hai,none
+cube gir gaya,none
+deewar bahut badi hai,none
+thank you very much,none
+good job,none
+that was wrong,none
+I said the green one,pick green_cube
+the cube fell down,none
+move on,none
+go away,none
+go for it,none
+give me five,none
+take your time,none
+put some music on,none
+pick a number,none
+open the red box,none
+close the red box,none
+turn around,none
+turn it off,none
+what is a tower,none
+where are you from,none
+where is my phone,none
+what do you have for lunch,none
+show me your hand,none
+can I hold your hand,none

@@ -11,7 +11,7 @@ direction,left,left leftward leftwards,बाएँ बायें बाईं
 direction,right,right rightward rightwards,दाएँ दायें दाईं दायीं दाएं दाये दाँए दांए दाँयें दाहिने दाहिनी दाहिना daayen daaen dayen daaye daayein daayi daayin daen daahine dahine dahini daahini राइट राईट
 direction,forward,forward forwards ahead,आगे aage age फॉरवर्ड फ़ॉरवर्ड फारवर्ड
 direction,back,back backward backwards,पीछे peeche piche peechhe pichhe बैक बैकवर्ड
-direction,up,up upward upwards raise rise climb ascend lift,ऊपर उपर upar uper oopar ooper अप
+direction,up,up higher elevate upward upwards raise rise climb ascend lift,ऊपर उपर upar uper oopar ooper अप
 direction,down,down downward downwards lower descend sink,नीचे निचे neeche niche neechey nichay डाउन
 place,middle,middle center centre,बीच बिच beech bich मध्य madhya मिडल सेंटर
 joint,joint_1,base,आधार aadhaar aadhar adhar बेस
@@ -27,7 +27,7 @@ word,cube,cube cubes block box brick,डिब्बा डिब्बे ड�
 word,obstacle,,बक्सा बक्से बॉक्स baksa bakse baxa
 word,wall,wall walls barrier,दीवार दिवार दीवाल दीवारें deewar diwar deewaar divar deewal वॉल वाल
 word,home,home,घर ghar होम
-word,upright,upright straight stand vertical standing,सीधे सीधा सीधी खड़े खड़ा खड़ी seedhe seedha seedhi sidhe sidha khade khada khadi स्टैंड
+word,upright,upright straighten straight stand vertical standing,सीधे सीधा सीधी खड़े खड़ा खड़ी seedhe seedha seedhi sidhe sidha khade khada khadi स्टैंड
 word,circle,circle circular round,गोला गोल गोले gola gol gole सर्कल सर्किल
 word,triangle,triangle triangular,त्रिकोण तिकोना तिकोनी तिकोन trikon tikona tikoni tikon ट्रायंगल ट्राएंगल
 word,star,star,तारा तारे सितारा tara taara sitara स्टार
@@ -36,12 +36,12 @@ word,bigger,big bigger large larger huge wide wider giant,बड़ा बड़
 word,smaller,small smaller mini,छोटा छोटी छोटे chhota chota chhoti choti chhote chote स्मॉल
 word,square,square,चौकोर वर्ग chaukor chokor chaukaur varg स्क्वायर स्क्वेयर
 word,wave,wave waving,वेव
-word,greet,hello hi bye goodbye greet greeting welcome,अलविदा alvida सलाम स्वागत नमस्ते नमस्कार namaste namaskar हेलो हैलो बाय
+word,greet,hello hi bye goodbye greet greeting welcome,हाय अलविदा alvida सलाम स्वागत नमस्ते नमस्कार namaste namaskar हेलो हैलो बाय
 word,shake_hand,,हिलाओ हिला हिलाकर हिलाके हिलाना हिलाते hilao hila hilakar hilake hilana hilate
 word,speed,speed pace,रफ़्तार रफ्तार गति raftaar raftar gati स्पीड
-word,fast,fast faster quick quicker quickly hurry accelerate,तेज़ तेज तेज़ी जल्दी tez tej tezi tezz jaldi फास्ट फ़ास्ट फास्टर
-word,slow,slow slower slowly gently,धीरे धीमे धीमा धीमी आहिस्ता आराम इत्मीनान dheere dhire dheeme dheema dhima aahista aaram araam स्लो स्लोअर स्लोली
-word,little,bit little slightly tiny,थोड़ा थोड़ी थोड़े ज़रा जरा thoda thodi thode zara jara thora
+word,fast,rush fast faster quick quicker quickly hurry accelerate,तेज़ तेज तेज़ी जल्दी tez tej tezi tezz jaldi फास्ट फ़ास्ट फास्टर
+word,slow,easy slow slower slowly gently,धीरे धीमे धीमा धीमी आहिस्ता आराम इत्मीनान dheere dhire dheeme dheema dhima aahista aaram araam स्लो स्लोअर स्लोली
+word,little,bit touch little slightly tiny,थोड़ा थोड़ी थोड़े ज़रा जरा thoda thodi thode zara jara thora
 word,again,again repeat once more,दोबारा दुबारा वापिस dobara dubara dobaara दोहराओ dohrao रिपीट अगेन
 word,wala,one,वाला वाले वाली wala wale wali vala vale
 word,on_hindi,,पर पे par pe per
@@ -52,8 +52,8 @@ word,near,next beside near besides alongside adjacent,पास बगल paas p
 word,behind,behind,
 word,front,front,सामने samne saamne
 word,swap,swap swapped exchange switch interchange trade,बदल बदलो बदली अदला badal badlo badli adla स्वैप एक्सचेंज
-word,tower,tower,मीनार टावर meenar minar minaar
-word,line,line row align,लाइन कतार पंक्ति line kataar katar pankti रो
+word,tower,tower heap,मीनार टावर meenar minar minaar
+word,line,line lined row align,लाइन कतार पंक्ति line kataar katar pankti रो
 word,all,all three every everything both,तीनों तीनो सारे सभी सब teeno teenon saare sare sabhi sab
 word,where,where locate,कहाँ कहां किधर kahan kaha kidhar
 word,what,what which,क्या कौन kya kaun
@@ -64,8 +64,8 @@ word,times,times time,बार दफ़ा दफा baar bar dafa
 word,once,once,
 word,twice,twice,
 word,thrice,thrice,
-word,out_of_way,aside away way,रास्ते raste raaste kinare किनारे साइड side
-word,put,put place set keep drop stack,रख रखो रखना रखिए रखकर रखें rakh rakho rakhna rakhiye rakhe rakhdo rakhde प्लेस पुट
+word,out_of_way,aside away way,परे pare रास्ते raste raaste kinare किनारे साइड side
+word,put,put place set keep drop stack park leave,चढ़ा चढ़ाओ चढ़ाना chadha chadhao chadhana रख रखो रखना रखिए रखकर रखें rakh rakho rakhna rakhiye rakhe rakhdo rakhde प्लेस पुट
 word,negation,not never dont don't doesn't won't cannot,मत नहीं नही mat nahi nahin nai
 word,go,move go shift slide,हिलो हिलना चलो हिल hilo hilna hil chalo मूव
 word,stop,stop halt freeze,रुको रुक रुकना रुकिए रुकिये रुका रोको रोक रोकना रोकिए रोकें रूको रूक ठहरो ठहर स्टॉप स्टाप हॉल्ट ruko ruk rukna rukiye rukja rukjao rukko rooko rook roko rok rokna rokiye roken thehro thahro tehro thehar

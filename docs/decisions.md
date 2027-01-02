@@ -17,3 +17,5 @@ One line each: what, and why.
 - 2027-01-02: Learned movements may have any name of one or two words (phase 12). So `check_learning.py` no longer expects "learn sleep" to be refused; it tries the name `../sleep` instead, which would leave the folder.
 - 2027-01-02: A lesson is also used for sentences that are close to it (similarity at least 0.55), but only if the rules refuse the sentence and every colour, direction and number agrees. The value was chosen with own development sentences.
 - 2027-01-02: "Forget my data" deletes `memory/` (sentences, words, commands, sounds, your pushes). Movements that you taught stay in `skills/`, because you made them on purpose.
+- Free speech: 805 more example sentences (`data/commands/more.csv`, from my own templates) and three more tuning sets. The frozen sentences were only counted, never read while tuning.
+- A sentence that starts like a question ("is the red cube on the left") never starts a movement. "Don't go so fast" keeps meaning stop in Hindi ("mat chalo"), because one stop too many is safer.

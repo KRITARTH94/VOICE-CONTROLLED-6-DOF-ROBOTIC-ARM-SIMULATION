@@ -58,7 +58,7 @@ when I say bedtime go home and close the gripper,remember bedtime = go_to_pose h
 pick up the big cube,none
 pick up the red cube and the blue cube,none
 move left and right,"move_by 0 0.05 0; move_by 0 -0.05 0"
-draw five circles,none
+draw five circles,draw circle x5
 put the red cube on the left and the green cube,none
 go to the left side by nine cm and then wave,move_by 0 0.09 0; wave
 घर की तरफ़ लौट चलो,go_to_pose home

@@ -1,0 +1,878 @@
+intent,sentence
+close,bring your fingers together
+close,clamp your fingers together
+close,get a firm grip
+close,gripper ko kas ke band karo
+close,make a fist
+close,mutthi bana lo
+close,press the gripper shut
+close,tighten your hand
+close,ungliyan band karo
+close,उँगलियाँ बंद कर लो
+close,पंजा कस लो
+close,मुट्ठी बना लो
+draw,I would love to see a circle
+draw,I would love to see a star
+draw,a small triangle please
+draw,a small triangle please please
+draw,chhota sa gola bana ke dikhao
+draw,ek bada sa star bana do
+draw,ek triangle bana ke dikhao
+draw,go round in a circle
+draw,hawa mein circle khincho
+draw,let me see a square in the air
+draw,paint a star in the air
+draw,show me a nice triangle
+draw,show me a nice triangle please
+draw,sketch a figure eight
+draw,sketch a figure eight please
+draw,trace a big circle
+draw,trace a big circle please
+draw,trace the outline of a star
+draw,write an eight in the air
+draw,your hand should follow a circle
+draw,your hand should follow a circle please
+draw,आठ का आकार बनाओ
+draw,एक तारा बनाकर दिखाओ
+draw,हवा में एक चौकोर खींचो
+draw,हाथ से गोला घुमाकर दिखाओ
+faster,do not be so slow
+faster,get a move on
+faster,hurry up a bit
+faster,itna slow kyun chal rahe ho
+faster,more speed please
+faster,more speed please please
+faster,pick up the pace
+faster,put more speed into it
+faster,put more speed into it please
+faster,speed aur badha do
+faster,step on it
+faster,step on it please
+faster,thoda jaldi karo
+faster,you are too slow
+faster,इतना धीरे क्यों चल रहे हो
+faster,ज़रा जल्दी जल्दी करो
+faster,रफ़्तार बढ़ा दो
+help,explain what you can do
+help,explain what you can do please
+help,give me some examples of commands
+help,give me some examples of commands please
+help,how can I use you
+help,main kya kya bol sakta hoon
+help,tell me what you are able to do
+help,tum kis kaam aate ho
+help,tum kis kaam aate ho please
+help,tumhe kaun kaun se kaam aate hain
+help,what are your abilities
+help,what can I ask you to do
+help,which commands do you know
+help,which commands do you know please
+help,कौन से काम कर लेते हो
+help,तुम्हें क्या क्या आता है
+help,मैं तुमसे क्या क्या करवा सकता हूँ
+holding,are you carrying anything
+holding,haath khali hai kya
+holding,haath khali hai kya please
+holding,have you got anything in your hand
+holding,is there something in your gripper
+holding,is your hand empty
+holding,is your hand empty please
+holding,kuch pakda hai kya
+holding,tumne kaun sa cube pakda hai
+holding,which cube are you holding
+holding,क्या तुमने कुछ पकड़ा हुआ है
+holding,हाथ खाली है क्या
+home,apni starting position par jao
+home,back to the start pose
+home,finish up and go home
+home,go to where you rest
+home,go to your starting position
+home,kaam khatam ghar jao
+home,park yourself at home
+home,rest position please
+home,return to base position home
+home,return to the starting pose
+home,take your home position
+home,wapas home position pe aa jao
+home,you can go home now
+home,अपनी शुरू वाली जगह पर जाओ
+home,आराम वाली जगह पर लौट जाओ
+home,वापस घर लौट आओ
+last,aakhri kaam kya tha
+last,aakhri kaam kya tha please
+last,abhi abhi kya kiya tha
+last,tell me about your last action
+last,what did I make you do
+last,what did I make you do please
+last,what did you do a moment ago
+last,what did you do a moment ago please
+last,what was your last move
+last,what was your last move please
+last,which action did you just finish
+last,which action did you just finish please
+last,अभी अभी क्या किया तुमने
+last,आख़िरी काम क्या था
+line_up,I want the cubes lined up
+line_up,dibbon ko line se laga do
+line_up,dibbon ko line se laga do please
+line_up,get all the cubes lined up
+line_up,get the cubes lined up
+line_up,have the cubes form a line
+line_up,lay the cubes out in a row
+line_up,lined up cubes please
+line_up,lined up cubes please please
+line_up,make the cubes stand in a line
+line_up,put all cubes side by side
+line_up,sare cubes ek seedh mein rakho
+line_up,set up the three cubes in one line
+line_up,sort the cubes into a row
+line_up,sort the cubes into a row please
+line_up,teeno dibbe line mein saja do
+line_up,डिब्बों को एक सीध में लगा दो
+line_up,तीनों डिब्बे कतार में सजाओ
+line_up,सारे डिब्बे लाइन से लगा दो
+move,a little further left
+move,a little further left please
+move,a touch higher please
+move,a touch lower
+move,a touch lower please
+move,bring your hand down a bit
+move,come closer to me by three centimetres
+move,come closer to me by three centimetres please
+move,come down another three centimetres
+move,do centimetre peeche hato
+move,further back please
+move,further up
+move,go another five centimetres up
+move,go further forward by two centimetres
+move,go further forward by two centimetres please
+move,haath thoda aur upar karo
+move,lift yourself four centimetres
+move,paanch centimetre aur aage badho
+move,paanch centimetre aur aage badho please
+move,pull back six centimetres
+move,reach forward a little
+move,shift yourself to the left
+move,shift yourself to the left please
+move,slightly more to the right
+move,slightly more to the right please
+move,your hand should go ten centimetres higher
+move,zara sa right khisko
+move,ज़रा सा दाईं तरफ़ खिसको
+move,तीन सेंटीमीटर और नीचे आ जाओ
+move,थोड़ा आगे बढ़ जाओ
+move,थोड़ा सा पीछे हट जाओ
+move,हाथ थोड़ा और ऊपर करो
+none,I already put the blue one away
+none,I already put the red one away
+none,I am going home now
+none,I bought a box of sweets
+none,I have to go home soon
+none,I painted my wall
+none,aaj mausam accha hai
+none,are you at home
+none,bahar baarish ho rahi hai
+none,can you hear me
+none,chai bana do mere liye
+none,darwaza khol do
+none,do not touch the green box
+none,do not touch the green cube
+none,do not touch the green one
+none,do you like cubes
+none,drop me at the station
+none,gaadi ki speed kitni thi
+none,he went home yesterday
+none,how old are you
+none,is the blue box heavy
+none,is the green brick heavy
+none,is the red one heavy
+none,khana kab banega
+none,light band kar do
+none,line mein khade raho bhai
+none,meri deewar gandi hai
+none,mujhe ghar jaana hai
+none,my wall at home needs paint
+none,open the fridge
+none,paani ki bottle la do
+none,phone utha lo
+none,pick up the kids from school
+none,pick up the phone
+none,play the next song
+none,please close the window
+none,put the kettle on
+none,put your shoes on
+none,stand in line at the shop
+none,the blue brick is nice
+none,the box arrived by post
+none,the green brick is nice
+none,the green one is my favourite
+none,the line at the bank was long
+none,the red box is my favourite
+none,the red brick is my favourite
+none,the star of the movie was great
+none,the tower in the city is very high
+none,the window is open
+none,time to sleep
+none,turn left at the next street
+none,turn on the light
+none,turn the volume up
+none,wave after wave hit the beach
+none,we should build a wall around the garden
+none,what is the time
+none,who made the blue cube
+none,who made the green block
+none,who opened the door
+none,yeh dibba kitne ka hai
+none,गाड़ी तेज़ चल रही थी
+none,चाय बना दो
+none,दरवाज़ा खोलो
+none,दीवार पर तस्वीर लगी है
+none,फ़ोन उठाओ
+none,बत्ती बंद करो
+none,मुझे घर जाना है
+none,मेरा हाथ दुख रहा है
+none,यह डिब्बा मैंने कल खरीदा था
+none,हम घर जा रहे हैं
+open,free your hand
+open,free your hand please
+open,gripper ko khol dena
+open,gripper ko khol dena please
+open,let go
+open,let go of it
+open,let go of it please
+open,let it go
+open,loosen your grip
+open,open up your fingers
+open,pakad dheeli karo
+open,pakad dheeli karo please
+open,spread your fingers
+open,spread your fingers please
+open,undo your grip
+open,ungliyan kholo
+open,ungliyan kholo please
+open,उँगलियाँ फैला दो
+open,पंजा खोल दो
+open,मुट्ठी ढीली करो
+pick,I would like to have the blue box
+pick,I would like to have the green box
+pick,I would like to have the red one
+pick,blue box please
+pick,blue cube haath mein lo
+pick,blue cube le aao
+pick,blue wala pakdo zara
+pick,collect the blue cube
+pick,collect the green brick
+pick,collect the green one
+pick,fetch me the green block
+pick,fetch me the red cube
+pick,get hold of the blue box
+pick,get hold of the blue one
+pick,get hold of the red block
+pick,get your fingers around the green block
+pick,get your fingers around the green one
+pick,get your fingers around the red brick
+pick,go and get the green one for me
+pick,go for the blue block
+pick,go for the green brick
+pick,go for the red brick
+pick,green block uthake dikhana
+pick,green cube haath mein lo
+pick,green cube le aao
+pick,grip the green box
+pick,grip the red cube
+pick,grip the red one
+pick,hand me the blue one
+pick,hand me the green cube
+pick,hand me the red one
+pick,hare dibba mujhe chahiye
+pick,hare dibbe ko thaam lo
+pick,hare wala utha lena
+pick,hold the green brick for me
+pick,hold the red block for me
+pick,hold the red brick for me
+pick,laal dibba mujhe chahiye
+pick,laal wala utha lena
+pick,let us have the blue block in the gripper
+pick,let us have the red block in the gripper
+pick,let us have the red cube in the gripper
+pick,lift the red box off the table
+pick,lift the red brick off the table
+pick,lift the red cube off the table
+pick,lift up the blue box
+pick,lift up the green box
+pick,lift up the red block
+pick,neele dibba mujhe chahiye
+pick,neele dibbe ko thaam lo
+pick,neele wala utha lena
+pick,pass me the green cube
+pick,pass me the red cube
+pick,pass me the red one
+pick,reach out and take the green block
+pick,reach out and take the red box
+pick,red block please
+pick,red block uthake dikhana
+pick,red cube haath mein lo
+pick,red cube le aao
+pick,red one please
+pick,red wala pakdo zara
+pick,the blue box should be in your hand
+pick,the green cube should be in your hand
+pick,the red box should be in your hand
+pick,your next job is to grab the green block
+pick,your next job is to grab the green brick
+pick,your next job is to grab the green one
+pick,ज़रा नीले डिब्बा उठाना तो
+pick,ज़रा लाल डिब्बा उठाना तो
+pick,ज़रा हरे डिब्बा उठाना तो
+pick,मुझे नीले डिब्बा चाहिए
+pick,मुझे हरे डिब्बा चाहिए
+pick,लाल डिब्बा पकड़ के रखो
+pick,लाल वाला डिब्बा हाथ में ले आओ
+pick,हरे डिब्बा पकड़ के रखो
+pick,हरे डिब्बे को मेज़ से उठा लीजिए
+pick,हरे वाला डिब्बा हाथ में ले आओ
+pick,हरे वाले को थाम लो
+place,I want to see the blue one on the left
+place,I want to see the green cube on the left
+place,I want to see the red cube on the left
+place,blue cube ko left side le jao
+place,bring the green box to the right hand side
+place,bring the green brick to the right hand side
+place,bring the red cube to the right hand side
+place,carry the blue box over to the left
+place,carry the green block over to the left
+place,carry the green cube over to the left
+place,drop what you are holding
+place,drop what you are holding please
+place,drop whatever is in your hand
+place,get the green one over to the left
+place,get the red box over to the left
+place,get the red brick over to the left
+place,green cube right mein chahiye mujhe
+place,hare dibba beech mein hona chahiye
+place,isko table pe chhod do
+place,jo haath mein hai woh neeche rakh do
+place,jo haath mein hai woh neeche rakh do please
+place,laal dibba beech mein hona chahiye
+place,laal dibbe ko daayen taraf pahuncha do
+place,lay it down gently
+place,leave it in the middle
+place,leave it there on the right
+place,leave the cube on the left side
+place,lower it onto the table
+place,neele dibbe ko daayen taraf pahuncha do
+place,put whatever you have down
+place,red cube ko left side le jao
+place,red cube right mein chahiye mujhe
+place,release it on the right side
+place,relocate the blue box to the middle
+place,relocate the blue cube to the middle
+place,relocate the green one to the middle
+place,rest it on the table
+place,rest it on the table please
+place,set it back down
+place,set it back down please
+place,shift the blue box to the right side
+place,shift the green block to the right side
+place,shift the green box to the right side
+place,the blue block should be on the right
+place,the blue brick has to go to the left
+place,the blue cube has to go to the left
+place,the blue one belongs in the middle
+place,the green block belongs in the middle
+place,the green block should be on the right
+place,the green brick belongs in the middle
+place,the red brick should be on the right
+place,the red one has to go to the left
+place,transfer the blue cube to the centre
+place,transfer the green brick to the centre
+place,transfer the green cube to the centre
+place,इसे बाईं ओर छोड़ दो
+place,नीचे रख दो जो हाथ में है
+place,नीले डिब्बा बीच में होना चाहिए
+place,नीले डिब्बा ले जाकर बीच में रख दो
+place,नीले डिब्बे को दाईं ओर पहुँचा दो
+place,लाल डिब्बा बाईं तरफ़ होना चाहिए
+place,लाल डिब्बा बीच में होना चाहिए
+place,लाल डिब्बा ले जाकर बीच में रख दो
+place,हरे डिब्बा बाईं तरफ़ होना चाहिए
+place,हरे डिब्बा ले जाकर बीच में रख दो
+place,हरे डिब्बे को दाईं ओर पहुँचा दो
+place,हाथ वाली चीज़ नीचे रख दो
+point,aim the gripper at the blue one
+point,aim the gripper at the red one
+point,blue cube ki taraf haath karo
+point,direct your hand at the green cube
+point,direct your hand at the green one
+point,green cube ki taraf haath karo
+point,haath se dikhao green wala kaun sa hai
+point,haath se dikhao red wala kaun sa hai
+point,let me see which one is blue
+point,let me see which one is red
+point,point towards the box
+point,point towards the box please
+point,show me the blue cube with your finger
+point,show me the green cube with your finger
+point,show me the green one with your finger
+point,use your hand to show me the blue brick
+point,use your hand to show me the green brick
+point,use your hand to show me the green cube
+point,which one is the blue brick
+point,which one is the green block
+point,which one is the red cube
+point,उँगली से नीले डिब्बा दिखाओ
+point,उँगली से लाल डिब्बा दिखाओ
+point,उँगली से हरे डिब्बा दिखाओ
+point,नीले डिब्बे की ओर हाथ करो
+point,लाल डिब्बे की ओर हाथ करो
+point,हाथ से बताओ नीले वाला कौन सा है
+point,हाथ से बताओ लाल वाला कौन सा है
+point,हाथ से बताओ हरे वाला कौन सा है
+previous,go where you were a moment ago
+previous,go where you were a moment ago please
+previous,jahan the wahin wapas jao
+previous,last position pe wapas jao
+previous,return to the last pose
+previous,take me back to the last position
+previous,undo that movement
+previous,जहाँ अभी थे वहीं जाओ
+previous,पिछली जगह वापस चलो
+push,I want the box further left
+push,box ko dhakka dekar left karo
+push,box ko side mein kar do
+push,box mere raaste mein hai hatao ise
+push,drive the green block to the left without gripping it
+push,drive the green one to the left without gripping it
+push,drive the red box to the left without gripping it
+push,get that box out of here
+push,get the box further to the right
+push,get the box out of my way
+push,give the box a push to the left
+push,give the box a push to the left please
+push,move the yellow box out of my way
+push,nudge the box right
+push,nudge the box right please
+push,peele box ko right side sarkao
+push,press against the box until it moves to the left
+push,shove the yellow box right
+push,shove the yellow box right please
+push,slide the blue cube to the right without picking it up
+push,slide the box to the left side
+push,slide the box to the left side please
+push,slide the red cube to the right without picking it up
+push,slide the yellow box over to the right
+push,the box is in my way push it aside
+push,the box must go to the left
+push,yellow box ko thoda right khiskao
+push,yellow box ko thoda right khiskao please
+push,पीले बक्से को दाईं ओर सरका दो
+push,बक्सा रास्ते से हटा दो
+push,बक्से को एक तरफ़ कर दो
+push,बक्से को धक्का देकर बाईं तरफ़ करो
+put_at,I want the blue box right next to the green one
+put_at,I want the blue cube right next to the red one
+put_at,I want the red cube right next to the green one
+put_at,blue cube ko red ke bagal mein laga do
+put_at,blue cube red ke paas hona chahiye
+put_at,blue wale ko red ke peeche le jao
+put_at,bring the green block close to the red one
+put_at,bring the green box close to the blue one
+put_at,bring the red one close to the green one
+put_at,green cube ko blue ke bagal mein laga do
+put_at,green cube red ke paas hona chahiye
+put_at,hare dibbe ko deewar ke peeche chhupa do
+put_at,have the blue box sit right beside the red one
+put_at,have the blue one sit right beside the red one
+put_at,have the green box stand behind the wall
+put_at,have the green cube stand behind the wall
+put_at,have the red block sit right beside the green one
+put_at,have the red one stand behind the wall
+put_at,hide the blue block behind the green one
+put_at,hide the blue block behind the red one
+put_at,hide the blue cube behind the wall
+put_at,hide the green cube behind the wall
+put_at,hide the green one behind the blue one
+put_at,hide the red block behind the wall
+put_at,leave the blue cube near the red one
+put_at,leave the green block near the red one
+put_at,leave the green one near the red one
+put_at,line the blue block up beside the green one
+put_at,line the green block up beside the red one
+put_at,line the green box up beside the red one
+put_at,neele dibbe ko deewar ke peeche chhupa do
+put_at,park the blue block behind the red block
+put_at,park the green block behind the blue block
+put_at,park the green cube behind the blue cube
+put_at,park the green one next to the wall
+put_at,park the red block next to the wall
+put_at,park the red brick next to the wall
+put_at,red cube green ke paas hona chahiye
+put_at,red cube ko green ke bagal mein laga do
+put_at,red wale ko green ke peeche le jao
+put_at,the blue brick belongs in front of the red one
+put_at,the blue cube should be beside the red one
+put_at,the blue one belongs in front of the red one
+put_at,the blue one should be beside the green one
+put_at,the green block goes to the left of the red one
+put_at,the green one goes to the left of the blue one
+put_at,the red block belongs in front of the green one
+put_at,the red brick should be beside the green one
+put_at,the red cube goes to the left of the green one
+put_at,नीले डिब्बा लाल के पास होना चाहिए
+put_at,नीले डिब्बा लाल के सामने लगा दो
+put_at,नीले डिब्बा हरे के पास होना चाहिए
+put_at,नीले डिब्बे को दीवार के पीछे छुपाओ
+put_at,लाल को नीले के बगल में बिठा दो
+put_at,लाल डिब्बा नीले के पास होना चाहिए
+put_at,हरे को नीले के बगल में बिठा दो
+put_at,हरे डिब्बा नीले के सामने लगा दो
+put_at,हरे डिब्बे को दीवार के पीछे छुपाओ
+repeat,I want to see that again
+repeat,do the same once more
+repeat,do the same once more please
+repeat,ek baar phir
+repeat,once more from the top
+repeat,one more time
+repeat,one more time please
+repeat,one more time please please
+repeat,run that again
+repeat,same cheez dobara karo
+repeat,same thing again
+repeat,the same again please
+repeat,wahi kaam ek baar aur karo
+repeat,wahi kaam ek baar aur karo please
+repeat,एक बार और
+repeat,यही काम दोबारा करो
+repeat,वैसे ही फिर से करो
+slower,aaram se chalo
+slower,do not rush
+slower,easy does it
+slower,itni jaldi mat karo
+slower,less speed please
+slower,no need to hurry
+slower,reduce your pace
+slower,reduce your pace please
+slower,speed kam rakho
+slower,speed kam rakho please
+slower,take it easy
+slower,take it easy from now on
+slower,take it easy from now on please
+slower,thoda slow chalna
+slower,you are too fast
+slower,you are too fast please
+slower,you move too quickly
+slower,आराम से चलो
+slower,इतनी जल्दी मत करो
+slower,ज़रा धीमे चला करो
+slower,रफ़्तार कम रखो
+stack,I want to see green on red
+stack,I want to see red on blue
+stack,I want to see red on green
+stack,balance the blue box on the green one
+stack,balance the green one on the red one
+stack,blue ke upar green cube chahiye
+stack,blue wala green wale par chadhao
+stack,blue wala red wale par chadhao
+stack,green cube ko blue ke upar chadha do
+stack,green ke upar blue cube chahiye
+stack,green on top of blue please
+stack,green on top of red please
+stack,green wala red wale par chadhao
+stack,have the green cube sit on the blue one
+stack,have the green one sit on the blue one
+stack,have the red box sit on the green one
+stack,laal dibbe ko hare ke upar laga do
+stack,laal dibbe ko neele ke upar laga do
+stack,neele dibbe ko laal ke upar laga do
+stack,pile the green one onto the red one
+stack,pile the red block onto the green one
+stack,pile the red cube onto the green one
+stack,place blue over green
+stack,place green over red
+stack,place red over blue
+stack,red cube ko blue ke upar chadha do
+stack,red cube ko green ke upar chadha do
+stack,red ke upar blue cube chahiye
+stack,red on top of blue please
+stack,set the green one down on the blue one
+stack,set the red block down on the blue block
+stack,set the red cube down on the blue cube
+stack,the blue block goes on top of the red one
+stack,the green brick goes on top of the red one
+stack,the green cube goes on top of the red one
+stack,use the green block as a base for the blue one and put it on top
+stack,use the green one as a base for the blue one and put it on top
+stack,use the red cube as a base for the blue one and put it on top
+stack,नीले डिब्बे के ऊपर लाल डिब्बा होना चाहिए
+stack,लाल को नीले के ऊपर सजा दो
+stack,लाल डिब्बा हरे वाले पर चढ़ाओ
+stack,लाल डिब्बे के ऊपर नीले डिब्बा होना चाहिए
+stack,लाल डिब्बे को नीले के ऊपर चढ़ा दो
+stack,लाल डिब्बे को हरे के ऊपर चढ़ा दो
+stack,हरे को नीले के ऊपर सजा दो
+stack,हरे को लाल के ऊपर सजा दो
+stack,हरे डिब्बा नीले वाले पर चढ़ाओ
+stack,हरे डिब्बे के ऊपर नीले डिब्बा होना चाहिए
+stack,हरे डिब्बे को नीले के ऊपर चढ़ा दो
+swap,blue aur green ko aapas mein badal do
+swap,blue aur red ki jagah badal dena
+swap,blue aur red ko aapas mein badal do
+swap,blue goes where red is and the other way round
+swap,green and blue should trade places
+swap,green aur blue ko aapas mein badal do
+swap,green aur red ki jagah badal dena
+swap,laal aur hare ki adla badli karo
+swap,let blue and green change places
+swap,let red and blue change places
+swap,let red and green change places
+swap,make the blue and the green box switch spots
+swap,make the green and the blue cube switch spots
+swap,make the red and the blue brick switch spots
+swap,red and blue should trade places
+swap,red and green should trade places
+swap,red aur green ki jagah badal dena
+swap,red goes where green is and the other way round
+swap,नीले और हरे की अदला बदली करो
+swap,नीले की जगह हरे और हरे की जगह नीले
+swap,लाल और नीले की अदला बदली करो
+swap,लाल और नीले डिब्बे आपस में बदल दो
+swap,लाल और हरे डिब्बे आपस में बदल दो
+swap,लाल की जगह नीले और नीले की जगह लाल
+swap,लाल की जगह हरे और हरे की जगह लाल
+swap,हरे और नीले की अदला बदली करो
+swap,हरे और नीले डिब्बे आपस में बदल दो
+table,list everything on the table
+table,name the things on the table
+table,table par kaun kaun si cheezein hain
+table,table pe kya kya pada hai
+table,tell me what stands on the table
+table,what things are lying on the table
+table,which things can you see on the table
+table,मेज़ पर कौन कौन सी चीज़ें हैं
+table,मेज़ पर क्या क्या रखा है
+tower,I want a tower made of cubes
+tower,assemble a tower
+tower,assemble a tower please
+tower,cubes ka tower khada kar do
+tower,heap the cubes on top of each other
+tower,make a high stack out of the three cubes
+tower,make a stack of all the cubes
+tower,make one high stack
+tower,make one high stack please
+tower,one big stack please
+tower,one big stack please please
+tower,pile all three on top of each other
+tower,pile all three on top of each other please
+tower,pile the cubes up
+tower,pile up all the cubes
+tower,pile up all the cubes please
+tower,put all the cubes on top of one another
+tower,put all the cubes on top of one another please
+tower,sab dibbe ek ke upar ek rakh do
+tower,stack everything up
+tower,teeno cubes ko ek dusre ke upar chadhao
+tower,teeno cubes ko ek dusre ke upar chadhao please
+tower,एक के ऊपर एक सारे डिब्बे रखो
+tower,डिब्बों की मीनार खड़ी कर दो
+tower,तीनों को एक दूसरे के ऊपर चढ़ा दो
+tower,सब डिब्बों का ढेर बनाओ
+turn,base ko left taraf ghuma dena
+turn,crank the elbow up twenty degrees
+turn,fold the elbow down
+turn,give the base a quarter turn of ninety degrees to the left
+turn,haath ko tees degree right ghumao
+turn,haath ko tees degree right ghumao please
+turn,kalai ko thoda upar karo
+turn,kalai ko thoda upar karo please
+turn,lean the shoulder forward down ten degrees
+turn,spin the hand to the right thirty degrees
+turn,swing the base round to the right by twenty degrees
+turn,swivel the base to the left
+turn,swivel the base to the left please
+turn,tilt the wrist down by fifteen degrees
+turn,कंधे को दस डिग्री नीचे झुकाओ
+turn,कोहनी को ऊपर मोड़ दो
+upright,become vertical
+upright,ekdum seedhe ho jao
+upright,ekdum seedhe ho jao please
+upright,get up straight
+upright,point your whole arm at the ceiling
+upright,poora khada ho jao
+upright,stand as tall as you can
+upright,stand as tall as you can please
+upright,stretch up to your full height
+upright,stretch up to your full height please
+upright,एकदम सीधा हो जाओ
+upright,पूरे सीधे खड़े हो जाओ
+wall_add,I need a wall on the left
+wall_add,beech mein ek wall khadi kar do
+wall_add,build a barrier on the right
+wall_add,ek deewar right side mein khadi karo
+wall_add,left mein wall chahiye
+wall_add,put up a barrier in the middle
+wall_add,set up a wall on the left side
+wall_add,stand a wall on the right
+wall_add,stand a wall on the right please
+wall_add,there should be a wall in the middle
+wall_add,बाईं तरफ़ एक दीवार खड़ी करो
+wall_add,बीच में दीवार चाहिए
+wall_remove,ab wall ki zaroorat nahi hata do
+wall_remove,deewar tod do
+wall_remove,get the wall out of here
+wall_remove,knock the wall away
+wall_remove,lose the wall
+wall_remove,no wall please take it away
+wall_remove,tear down the wall
+wall_remove,the wall can go
+wall_remove,the wall is not needed any more remove it
+wall_remove,the wall is not needed any more remove it please
+wall_remove,wall ko gayab kar do
+wall_remove,दीवार अब नहीं चाहिए हटा दो
+wall_remove,दीवार को गायब कर दो
+wave,be polite and say hello
+wave,give us a little wave
+wave,greet our guests
+wave,greet our guests please
+wave,haath hila ke bye bolo
+wave,mehmaano ko namaste bolo
+wave,sabko hello bolo
+wave,sabko hello bolo please
+wave,say bye to everyone
+wave,show them how you wave
+wave,show them how you wave please
+wave,tata bye bye karo
+wave,tata bye bye karo please
+wave,wave at the people
+wave,wave at the people please
+wave,wave to my friends
+wave,टाटा करो
+wave,मेहमानों को नमस्ते करो
+wave,सबको हाथ हिलाकर दिखाओ
+where,I can not find the green cube
+where,I can not find the red block
+where,green cube kidhar hai
+where,green cube kis taraf rakha hai
+where,hare dibba kahan gaya
+where,how far away is the green box
+where,how far away is the green brick
+where,how far away is the red cube
+where,in which place is the blue cube
+where,in which place is the blue one
+where,in which place is the green one
+where,neele dibba kahan gaya
+where,red cube kidhar hai
+where,tell me the position of the green block
+where,tell me the position of the green one
+where,tell me the position of the red brick
+where,where did the blue brick go
+where,where did the green block go
+where,where did the green brick go
+where,नीले डिब्बा किधर गया
+where,नीले डिब्बा किस तरफ़ है
+where,लाल डिब्बा कहाँ रखा है
+where,लाल डिब्बा किधर गया
+where,लाल डिब्बा किस तरफ़ है
+where,हरे डिब्बा कहाँ रखा है
+where,हरे डिब्बा किधर गया
+where,हरे डिब्बा किस तरफ़ है
+turn,turn your hand a bit to the right
+turn,turn your hand to the left a little
+turn,twist your hand a little to the left
+turn,turn the wrist a tiny bit up
+holding,are you still holding the blue cube
+holding,are you still holding something
+holding,do you still have the red cube in your hand
+holding,is the cube in your hand red
+holding,हाथ में जो है वह लाल है क्या
+holding,tumhare haath mein abhi bhi cube hai kya
+push,push the blue cube away from you
+push,push the box away from you
+push,pull the box closer
+push,bring the yellow box closer
+push,drag the box closer to you
+none,can I hold your hand
+none,can I have your number
+none,may I come in
+none,hold my hand
+none,I want to hold your hand
+table,is there a wall on the table
+table,is there anything on the table
+table,are there any cubes on the table
+where,is the red cube on the left
+where,is the green cube still in the middle
+where,is the box on the right side
+none,what is next to the blue cube
+none,which cube is next to the wall
+put_at,beech ki deewar ke peeche laal dibba rakho
+put_at,दीवार के पीछे लाल डिब्बा रखो
+put_at,दीवार के पीछे नीला डिब्बा रख दो
+stack,इसे हरे डिब्बे के ऊपर रखो
+stack,इसको नीले वाले के ऊपर रख दो
+stack,isko green cube ke upar rakh do
+tower,build me a tower
+tower,build me a nice tower from these
+tower,build something high out of the cubes
+tower,make me a tower out of these three
+tower,stack these up
+tower,stack them on top of each other
+line_up,put everything in a row
+line_up,put everything in one line
+line_up,tidy everything into a row
+line_up,put these in a straight line
+home,go back to the beginning
+home,go back to the start
+home,back to the beginning please
+home,start position
+home,शुरू की जगह पर वापस जाओ
+upright,straighten up
+upright,straighten yourself
+upright,straighten your arm
+previous,return to where you just were
+previous,return to the place where you were before
+previous,go back to where you just came from
+move,elevate the arm by eight centimetres
+move,elevate your hand a little
+move,raise the arm by five centimetres
+move,lower the arm by four centimetres
+open,open wide
+open,open up
+open,open it
+open,open up wide
+close,close it
+close,close up
+close,shut it
+table,what is on the table
+table,so what is on the table now
+push,बक्से को थोड़ा परे करो
+push,डिब्बा परे हटा दो बक्सा
+push,bakse ko pare karo
+push,baksa ek taraf kar do
+wave,सबको हाय बोलो
+wave,सबको बाय बोलो
+wave,hi bolo
+wave,mujhe hello bolo
+repeat,एक बार फिर
+repeat,ek baar phir se
+repeat,ek aur baar
+slower,slow down a little
+slower,slow down a bit please
+slower,slow down
+put_at,laal ko neele ke saath mein rakho
+put_at,हरे को लाल के साथ में रखो
+put_at,green cube ko blue ke saath rakh do
+place,pick it up and leave it on the left
+none,I do not know
+none,I don't know what to say
+none,nobody knows
+place,laal cube ko pakadke left mein rakho
+place,हरे डिब्बे को पकड़कर बीच में रख दो
+place,neele wale ko pakadkar right mein rakho
+place,green ko pakadke beech mein rakh do
+none,hello robot
+none,hello my friend
+none,hi how are you
+none,hello how are you today
+none,hi everyone
+none,good morning
+none,नमस्ते जी कैसे हो
+none,namaste kaise ho aap
